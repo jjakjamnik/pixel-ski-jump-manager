@@ -88,7 +88,7 @@ export const RANDOM_EVENT_RULES = Object.freeze({
   },
   trainer_argument: {
     maxOccurrences: 1, withinSeasons: 2,
-    moraleChange: -1.50, formChange: -1.50
+    moraleChange: -1.00, formChange: -1.00
   },
   lost_equipment: {
     maxOccurrences: 1, withinSeasons: 3, formChange: -1.00
