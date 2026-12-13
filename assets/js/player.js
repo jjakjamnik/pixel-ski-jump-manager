@@ -11,26 +11,13 @@ const showError = (text) => {
 };
 
 const skillLevels = [
-  [1, "Beznadziejny"],
-  [2, "Tragiczny"],
-  [3, "Mizerny"],
-  [4, "Fatalny"],
-  [5, "Nędzny"],
-  [6, "Kiepski"],
-  [7, "Słaby"],
-  [8, "Przeciętny"],
-  [9, "Zadowalający"],
-  [10, "Obiecujący"],
-  [11, "Solidny"],
-  [12, "Finezyjny"],
-  [13, "Zdumiewający"],
-  [14, "Znakomity"],
-  [15, "Fantastyczny"],
-  [16, "Mistrzowski"],
-  [17, "Nadzwyczajny"],
-  [18, "Nieziemski"],
-  [19, "Genialny"],
-  [20, "Perfekcyjny"]
+  [1, "Beznadziejny"], [2, "Tragiczny"], [3, "Mizerny"],
+  [4, "Fatalny"], [5, "Nędzny"], [6, "Kiepski"],
+  [7, "Słaby"], [8, "Przeciętny"], [9, "Zadowalający"],
+  [10, "Obiecujący"], [11, "Solidny"], [12, "Finezyjny"],
+  [13, "Zdumiewający"], [14, "Znakomity"], [15, "Fantastyczny"],
+  [16, "Mistrzowski"], [17, "Nadzwyczajny"], [18, "Nieziemski"],
+  [19, "Genialny"], [20, "Perfekcyjny"]
 ];
 
 function getSkillLevel(value) {
@@ -44,27 +31,13 @@ function getSkillLevel(value) {
 }
 
 const nationalityFlags = {
-  "Austria": "🇦🇹",
-  "Bułgaria": "🇧🇬",
-  "Czechy": "🇨🇿",
-  "Estonia": "🇪🇪",
-  "Finlandia": "🇫🇮",
-  "Francja": "🇫🇷",
-  "Japonia": "🇯🇵",
-  "Kanada": "🇨🇦",
-  "Kazachstan": "🇰🇿",
-  "Korea Południowa": "🇰🇷",
-  "Niemcy": "🇩🇪",
-  "Norwegia": "🇳🇴",
-  "Polska": "🇵🇱",
-  "Rumunia": "🇷🇴",
-  "Rosja": "🇷🇺",
-  "Słowenia": "🇸🇮",
-  "Szwajcaria": "🇨🇭",
-  "Turcja": "🇹🇷",
-  "Ukraina": "🇺🇦",
-  "USA": "🇺🇸",
-  "Włochy": "🇮🇹"
+  "Austria": "🇦🇹", "Bułgaria": "🇧🇬", "Czechy": "🇨🇿",
+  "Estonia": "🇪🇪", "Finlandia": "🇫🇮", "Francja": "🇫🇷",
+  "Japonia": "🇯🇵", "Kanada": "🇨🇦", "Kazachstan": "🇰🇿",
+  "Korea Południowa": "🇰🇷", "Niemcy": "🇩🇪", "Norwegia": "🇳🇴",
+  "Polska": "🇵🇱", "Rumunia": "🇷🇴", "Rosja": "🇷🇺",
+  "Słowenia": "🇸🇮", "Szwajcaria": "🇨🇭", "Turcja": "🇹🇷",
+  "Ukraina": "🇺🇦", "USA": "🇺🇸", "Włochy": "🇮🇹"
 };
 
 function updateProfileTable(player) {
@@ -78,87 +51,7 @@ function updateProfileTable(player) {
   setText("#player-last-name", player.last_name);
   setText("#player-id", String(player.id).padStart(3, "0"));
   setText("#player-age", String(player.age));
-  const balanceCell = document.querySelector("#player-balance");
-  if (balanceCell) balanceCell.textContent = `${new Intl.NumberFormat("pl-PL").format(Number(player.balance ?? 0))}import { supabase } from "./supabase-client.js";
-import { calculateGearBonus, GEAR_ITEMS } from "./gear.js";
 
-const showError = (text) => {
-  const content = document.querySelector("#TRESC .ZAWARTOSC");
-  if (!content) return;
-  const notice = document.createElement("p");
-  notice.textContent = text;
-  notice.style.color = "#a00000";
-  content.prepend(notice);
-};
-
-const skillLevels = [
-  [1, "Beznadziejny"],
-  [2, "Tragiczny"],
-  [3, "Mizerny"],
-  [4, "Fatalny"],
-  [5, "Nędzny"],
-  [6, "Kiepski"],
-  [7, "Słaby"],
-  [8, "Przeciętny"],
-  [9, "Zadowalający"],
-  [10, "Obiecujący"],
-  [11, "Solidny"],
-  [12, "Finezyjny"],
-  [13, "Zdumiewający"],
-  [14, "Znakomity"],
-  [15, "Fantastyczny"],
-  [16, "Mistrzowski"],
-  [17, "Nadzwyczajny"],
-  [18, "Nieziemski"],
-  [19, "Genialny"],
-  [20, "Perfekcyjny"]
-];
-
-function getSkillLevel(value) {
-  const skill = Number(value);
-  let name = "Początkowy";
-  for (const [threshold, levelName] of skillLevels) {
-    if (skill < threshold) break;
-    name = levelName;
-  }
-  return name;
-}
-
-const nationalityFlags = {
-  "Austria": "🇦🇹",
-  "Bułgaria": "🇧🇬",
-  "Czechy": "🇨🇿",
-  "Estonia": "🇪🇪",
-  "Finlandia": "🇫🇮",
-  "Francja": "🇫🇷",
-  "Japonia": "🇯🇵",
-  "Kanada": "🇨🇦",
-  "Kazachstan": "🇰🇿",
-  "Korea Południowa": "🇰🇷",
-  "Niemcy": "🇩🇪",
-  "Norwegia": "🇳🇴",
-  "Polska": "🇵🇱",
-  "Rumunia": "🇷🇴",
-  "Rosja": "🇷🇺",
-  "Słowenia": "🇸🇮",
-  "Szwajcaria": "🇨🇭",
-  "Turcja": "🇹🇷",
-  "Ukraina": "🇺🇦",
-  "USA": "🇺🇸",
-  "Włochy": "🇮🇹"
-};
-
-function updateProfileTable(player) {
-  const setText = (selector, value) => {
-    const element = document.querySelector(selector);
-    if (element) element.textContent = value ?? "—";
-  };
-
-  setText("#player-name", `${player.first_name} ${player.last_name}`);
-  setText("#player-first-name", player.first_name);
-  setText("#player-last-name", player.last_name);
-  setText("#player-id", String(player.id).padStart(3, "0"));
-  ;
   const nationalityCell = document.querySelector("#player-nationality");
   if (nationalityCell) {
     const country = String(player.nationality || "").trim();
@@ -166,51 +59,48 @@ function updateProfileTable(player) {
     nationalityCell.textContent = flag ? `${flag} ${country}` : country || "—";
     nationalityCell.setAttribute("aria-label", country || "Brak narodowości");
   }
+
   setText("#player-skill-technique", getSkillLevel(player.skill_technique));
   setText("#player-skill-condition", getSkillLevel(player.skill_condition));
   setText("#player-skill-takeoff", getSkillLevel(player.skill_takeoff));
   setText("#player-skill-landing", getSkillLevel(player.skill_landing));
 
-  const gearItems = GEAR_ITEMS.map((item) => [
-    item.key,
-    item.field,
-    item.key === "helmet" ? ".gear-head img[alt=\"Kask\"]" :
-      item.key === "goggles" ? ".gear-head img[alt=\"Gogle\"]" :
-      item.key === "suit" ? ".gear-suit img" :
-      item.key === "pants" ? ".gear-pants img" : ".gear-skis img",
-    item.label
-  ]);
-  for (const [, field, selector, label] of gearItems) {
-    const image = document.querySelector(selector);
-    if (image) {
-      const level = Number(player[field] ?? 0);
-      image.dataset.gearLevel = String(level);
-      image.title = `${label} — poziom ${level}`;
-      image.setAttribute("aria-label", `${label}, poziom ${level}`);
-    }
+  const gearSelectors = {
+    helmet: ".gear-head img[alt=\"Kask\"]",
+    goggles: ".gear-head img[alt=\"Gogle\"]",
+    suit: ".gear-suit img",
+    pants: ".gear-pants img",
+    skis: ".gear-skis img"
+  };
+
+  for (const item of GEAR_ITEMS) {
+    const image = document.querySelector(gearSelectors[item.key]);
+    if (!image) continue;
+    const level = Number(player[item.field] ?? 0);
+    image.dataset.gearLevel = String(level);
+    image.title = `${item.label} — poziom ${level}`;
+    image.setAttribute("aria-label", `${item.label}, poziom ${level}`);
   }
 
   const outfitRating = document.querySelector("#player-gear-rating");
   if (outfitRating) {
     const bonus = calculateGearBonus(player);
-    const formatted = bonus.toLocaleString("pl-PL", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const formatted = bonus.toLocaleString("pl-PL", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
     outfitRating.textContent = `+${formatted}%`;
     outfitRating.setAttribute("aria-label", `Bonus aerodynamiczny stroju: ${formatted} procent`);
   }
 
-  const logout = document.querySelector("#logout-button");
-  logout?.addEventListener("click", async (event) => {
-    event.preventDefault();
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      showError("Nie udało się wylogować: " + error.message);
-      return;
-    }
-    window.location.href = "../index.html";
-  });
+  const balanceCell = document.querySelector("#player-balance");
+  if (balanceCell) {
+    const balance = new Intl.NumberFormat("pl-PL").format(Number(player.balance ?? 0));
+    balanceCell.textContent = `${balance}$`;
+  }
 }
 
-(async () => {
+async function initProfile() {
   const { data: { session }, error: sessionError } = await supabase.auth.getSession();
   if (sessionError || !session?.user) {
     window.location.href = "../index.html";
@@ -229,4 +119,21 @@ function updateProfileTable(player) {
   }
 
   updateProfileTable(player);
-})();
+
+  const logout = document.querySelector("#logout-button");
+  logout?.addEventListener("click", async (event) => {
+    event.preventDefault();
+    logout.setAttribute("aria-disabled", "true");
+    const { error: logoutError } = await supabase.auth.signOut();
+    if (logoutError) {
+      logout.removeAttribute("aria-disabled");
+      showError("Nie udało się wylogować: " + logoutError.message);
+      return;
+    }
+    window.location.href = "../index.html";
+  });
+}
+
+initProfile().catch((error) => {
+  showError("Nie udało się uruchomić profilu: " + (error?.message || "nieznany błąd"));
+});
