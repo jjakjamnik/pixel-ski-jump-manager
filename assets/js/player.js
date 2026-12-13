@@ -13,6 +13,9 @@ function updateProfileTable(player) {
   const table = document.querySelector("#TRESC .ZAWARTOSC table");
   if (!table) return;
 
+  const playerId = document.querySelector("#player-id");
+  if (playerId) playerId.textContent = String(player.id);
+
   const rows = Array.from(table.querySelectorAll("tr"));
   const heading = rows.find((row) => row.textContent.includes("Zawodnik:"));
   if (heading) {
