@@ -112,7 +112,8 @@ async function init() {
 
   // Stare podpisy cen w statycznej galerii nie są źródłem cen transakcyjnych.
   content.querySelectorAll("tr").forEach((row) => {
-    if (/\\d[\\d.]*\\s*\\$/.test(row.textContent || "")) row.hidden = true;
+    const rowText = row.textContent || "";
+    if (rowText.includes("$") && [...rowText].some((char) => char >= "0" && char <= "9")) row.hidden = true;
   });
 
   await refresh();
