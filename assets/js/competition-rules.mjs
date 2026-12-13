@@ -87,14 +87,14 @@ export const RANDOM_EVENT_RULES = Object.freeze({
     absenceWeekends: 4, moraleChange: -3.00, formChange: -3.00
   },
   trainer_argument: {
-    maxOccurrences: 1, withinSeasons: 2,
+    targetOccurrences: 1, withinSeasons: 2,
     moraleChange: -1.00, formChange: -1.00
   },
   lost_equipment: {
     targetOccurrences: 1, withinSeasons: 3, formChange: -1.00
   },
   sponsor_payment: {
-    maxOccurrences: 1, withinSeasons: 2,
+    targetOccurrences: 1, withinSeasons: 2,
     balanceChange: 25000, moraleChange: 2.00
   }
 });
