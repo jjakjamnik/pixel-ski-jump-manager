@@ -16,10 +16,43 @@
 <div class="MENU"><div class="NAGLOWEK">Sklep</div><div class="ZAWARTOSC"><ul><li><a href="kombinezon.html">Kombinezon »</a></li><li><a href="spodnie.html">Spodnie »</a></li><li><a href="narty.html">Narty »</a></li><li><a href="kask.html">Kask »</a></li><li><a href="gogle.html">Gogle »</a></li></ul></div></div>
 </div>
 <div id="TRESC"><div class="NAGLOWEK">Zawodnik » Trening</div><div class="ZAWARTOSC">
-<h1>Trening</h1>
-<p>Moduł treningu jest przygotowany jako miejsce na przyszłą mechanikę rozwoju zawodnika. Zgodnie z założeniami projektu trening będzie rozliczany w tygodniowym cyklu.</p>
-<p>Na tym etapie nie ma jeszcze aktywnego wyboru treningu ani naliczania postępów.</p>
+<h1>Trening zawodnika</h1>
+<p>Trening odbywa się raz w tygodniu — w środę o godzinie 03:00. W każdym tygodniu możesz wybrać jedną z czterech umiejętności.</p>
+<p>Każda umiejętność rozwija się niezależnie. Pełna ścieżka rozwoju obejmuje 70 jednostek treningowych, a przyrost zależy od aktualnego etapu oraz wieku zawodnika.</p>
+
+<div id="training-message" role="status">Wczytywanie danych treningowych...</div>
+
+<h2>Postęp umiejętności</h2>
+<table class="training-table">
+  <thead>
+    <tr><th>Umiejętność</th><th>Wartość</th><th>Poziom</th><th>Postęp treningów</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>Technika</th><td id="training-value-technique">—</td><td id="training-level-technique">—</td><td id="training-step-technique">—</td></tr>
+    <tr><th>Odbicie</th><td id="training-value-takeoff">—</td><td id="training-level-takeoff">—</td><td id="training-step-takeoff">—</td></tr>
+    <tr><th>Lądowanie</th><td id="training-value-landing">—</td><td id="training-level-landing">—</td><td id="training-step-landing">—</td></tr>
+    <tr><th>Kondycja</th><td id="training-value-condition">—</td><td id="training-level-condition">—</td><td id="training-step-condition">—</td></tr>
+  </tbody>
+</table>
+
+<h2>Wybór treningu na najbliższy termin</h2>
+<p id="training-selection-status">Nie wybrano jeszcze umiejętności.</p>
+<form id="training-form">
+  <p>
+    <label for="training-skill">Wybierz umiejętność:</label><br />
+    <select id="training-skill" name="training_skill" required>
+      <option value="technique">Technika</option>
+      <option value="takeoff">Odbicie</option>
+      <option value="landing">Lądowanie</option>
+      <option value="condition">Kondycja</option>
+    </select>
+  </p>
+  <p><button type="submit" id="training-submit">Zapisz wybór treningu</button></p>
+</form>
+
+<p id="training-last-result"></p>
 </div></div>
 <div id="STOPKA">© Pixel Ski Jump Manager</div>
 </div></div>
+<script type="module" src="../assets/js/training.js"></script>
 </body></html>
