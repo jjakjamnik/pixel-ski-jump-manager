@@ -23,6 +23,7 @@ function createPanel() {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "shop-buy-button";
+  button.hidden = true;
 
   panel.append(title, balance, current, message, button);
   content.prepend(panel);
