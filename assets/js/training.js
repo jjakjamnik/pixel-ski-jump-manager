@@ -49,7 +49,19 @@ function levelName(step) {
   return current;
 }
 
+function trainingEfficiency(age) {
+  if (age <= 18) return 100;
+  if (age <= 22) return 90;
+  if (age <= 26) return 80;
+  if (age <= 30) return 70;
+  if (age <= 34) return 60;
+  if (age <= 38) return 50;
+  return 40;
+}
+
 function renderPlayer(player) {
+  document.querySelector("#training-efficiency").textContent =
+    `Efektywność treningu dla wieku ${player.age} lat: ${trainingEfficiency(Number(player.age))}%.`;
   for (const key of Object.keys(skillNames)) {
     const value = Number(player[`skill_${key}`]);
     const step = Number(player[`training_${key}_step`] || 0);
