@@ -75,11 +75,11 @@ export const LIVE_TIMELINE = Object.freeze([
 
 export const RANDOM_EVENT_RULES = Object.freeze({
   ankle_sprain: {
-    maxOccurrences: 2, withinSeasons: 3, absenceWeekends: 1,
+    targetOccurrences: 2, withinSeasons: 3, absenceWeekends: 1,
     moraleChange: -1.00, formChange: -1.00
   },
   quadriceps_strain: {
-    maxOccurrences: 1, withinSeasons: 3, absenceWeekends: 2,
+    targetOccurrences: 1, withinSeasons: 3, absenceWeekends: 2,
     moraleChange: -2.00, formChange: -2.00
   },
   acl_tear: {
@@ -91,7 +91,7 @@ export const RANDOM_EVENT_RULES = Object.freeze({
     moraleChange: -1.00, formChange: -1.00
   },
   lost_equipment: {
-    maxOccurrences: 1, withinSeasons: 3, formChange: -1.00
+    targetOccurrences: 1, withinSeasons: 3, formChange: -1.00
   },
   sponsor_payment: {
     maxOccurrences: 1, withinSeasons: 2,
