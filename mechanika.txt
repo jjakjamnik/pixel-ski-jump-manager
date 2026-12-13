@@ -1,0 +1,520 @@
+Mechanika 1 - Czas w grze, a czas rzeczywisty
+W tej grze czas jest powiązany z rzeczywistym dniem tygodnia. W zależności od dnia, różne wydarzenia mają miejsce, a każde z nich ma wpływ na postać w grze. Poniżej przedstawiono szczegółowy harmonogram wydarzeń w grze, a także ich wpływ na gracza.
+
+Harmonogram tygodniowy
+Dzień	Godzina	Wydarzenie	Wpływ
+Poniedziałek	00:00	Tygodniowy Update	Wpływ na wszystkie możliwe czynniki
+Wtorek	-	-	-
+Środa	03:00	Trening	Wpływ na umiejętności zawodnika
+Czwartek	-	-	-
+Piątek	16:00	Kwalifikacje	Wpływ na wiele czynników
+Sobota	16:00	Sobotni Konkurs	Wpływ na wiele czynników
+Niedziela	16:00	Niedzielny Konkurs	Wpływ na wiele czynników
+
+Mechanika 2 - Zawodnik
+Zawodnik w grze posiada swoje unikalne dane osobowe, numer ID, a także statystyki, które wpływają na jego ogólny potencjał. Poniżej znajdują się kluczowe elementy, które składają się na profil zawodnika.
+
+Dane Zawodnika
+Element	Opis
+Imię	Unikalne imię zawodnika
+Nazwisko	Unikalne nazwisko zawodnika
+ID	Numer ID zawodnika w bazie danych
+Wiek	Wiek zawodnika
+Narodowość	Narodowość zawodnika
+Umiejętności	Opisane w mechanice "Umiejętności", składające się z 4 elementów
+Stan finansów	Opisany w zakładce "Ekonomia"
+Fan Club	Wpływ na morale i finanse, opisane w zakładce "Ekonomia"
+
+Mechanika 3 - Potencjał Całkowity Zawodnika
+Potencjał całkowity zawodnika zależy od wielu czynników, które sumują się w określoną wartość. Poniżej znajduje się szczegółowy podział, który określa procentowy wpływ poszczególnych składowych na całkowity potencjał zawodnika.
+
+Składowe Potencjału Zawodnika
+Element	Procentowy wpływ
+Umiejętności	60%
+Strój	25%
+Forma	15%
+Morale	5%
+Składowe Umiejętności
+Umiejętność	Procentowy wpływ na umiejętności
+Technika	15%
+Odbicie	15%
+Lądowanie	15%
+Kondycja	15%
+
+Mechanika 4 - Trening
+Umiejętności zawodnika są opisane za pomocą 20 poziomów. Podane wartości są kolejnymi wyznacznikami jednostek treningowych przy 100% efektywności treningu (która zależy od wieku zawodnika).
+
+Jeden trening to jedna jednostka treningowa. Trening odbywa się raz w tygodniu – w środę o godzinie 03:00. Trenować można tylko jedną z czterech głównych umiejętności zawodnika: technikę, odbicie, lądowanie lub kondycję.
+
+Jednostki Treningowe
+Poziom jednostki treningowej	Wartość jednostki treningowej
+1. Jednostka treningowa	0.50
+2. Jednostki treningowe	1.00 (Beznadziejny)
+3. Jednostki treningowe	1.50
+4. Jednostki treningowe	2.00 (Tragiczny)
+5. Jednostki treningowe	2.50
+6. Jednostki treningowe	3.00 (Mizerny)
+7. Jednostki treningowe	3.50
+8. Jednostki treningowe	4.00 (Fatalny)
+9. Jednostki treningowe	4.50
+10. Jednostka treningowa	5.00 (Nędzny)
+11. Jednostki treningowe	5.33
+12. Jednostki treningowe	5.66
+13. Jednostki treningowe	6.00 (Kiepski)
+14. Jednostki treningowe	6.33
+15. Jednostki treningowe	6.66
+16. Jednostki treningowe	7.00 (Słaby)
+17. Jednostki treningowe	7.33
+18. Jednostki treningowe	7.66
+19. Jednostki treningowe	8.00 (Przeciętny)
+20. Jednostka treningowa	8.33
+21. Jednostki treningowe	8.66
+22. Jednostki treningowe	9.00 (Zadowalający)
+23. Jednostki treningowe	9.33
+24. Jednostki treningowe	9.66
+25. Jednostki treningowe	10.00 (Obiecujący)
+26. Jednostki treningowe	10.25
+27. Jednostki treningowe	10.50
+28. Jednostki treningowe	10.75
+29. Jednostki treningowe	11.00 (Solidny)
+30. Jednostki treningowe	11.25
+31. Jednostki treningowe	11.50
+32. Jednostki treningowe	11.75
+33. Jednostki treningowe	12.00 (Finezyjny)
+34. Jednostki treningowe	12.25
+35. Jednostki treningowe	12.50
+36. Jednostki treningowe	12.75
+37. Jednostki treningowe	13.00 (Zdumiewający)
+38. Jednostki treningowe	13.25
+39. Jednostki treningowe	13.50
+40. Jednostki treningowe	13.75
+41. Jednostki treningowe	14.00 (Znakomity)
+42. Jednostki treningowe	14.25
+43. Jednostki treningowe	14.50
+44. Jednostki treningowe	14.75
+45. Jednostki treningowe	15.00 (Fantastyczny)
+46. Jednostki treningowe	15.20
+47. Jednostki treningowe	15.40
+48. Jednostki treningowe	15.60
+49. Jednostki treningowe	15.80
+50. Jednostki treningowe	16.00 (Mistrzowski)
+51. Jednostki treningowe	16.20
+52. Jednostki treningowe	16.40
+53. Jednostki treningowe	16.60
+54. Jednostki treningowe	16.80
+55. Jednostki treningowe	17.00 (Nadzwyczajny)
+56. Jednostki treningowe	17.20
+57. Jednostki treningowe	17.40
+58. Jednostki treningowe	17.60
+59. Jednostki treningowe	17.80
+60. Jednostki treningowe	18.00 (Nieziemski)
+61. Jednostki treningowe	18.20
+62. Jednostki treningowe	18.40
+63. Jednostki treningowe	18.60
+64. Jednostki treningowe	18.80
+65. Jednostki treningowe	19.00 (Genialny)
+66. Jednostki treningowe	19.20
+67. Jednostki treningowe	19.40
+68. Jednostki treningowe	19.60
+69. Jednostki treningowe	19.80
+70. Jednostki treningowe	20.00 (Perfekcyjny)
+Domyślne Umiejętności Zawodnika Przy Rejestracji
+Domyślne statystyki zawodnika przy rejestracji to suma 20.00. W losowym rozłożeniu na cztery elementy umiejętności zawodnika:
+
+Technika (zakres: 3.00 do 6.00)
+Odbicie (zakres: 3.00 do 6.00)
+Lądowanie (zakres: 3.00 do 6.00)
+Kondycja (zakres: 3.00 do 6.00)
+Przykładowe statystyki domyślnego, świeżo zarejestrowanego gracza:
+Technika = 4.50
+Odbicie = 5.50
+Lądowanie = 6.00
+Kondycja = 4.00
+Suma = 20.00
+
+Zależność wieku a efektywność treningu
+Efektywność treningu w zależności od wieku zawodnika (dla jednej jednostki treningowej w tygodniu):
+
+Wiek	Efektywność treningu
+15 - 18	100%
+19 - 22	90%
+23 - 26	80%
+27 - 30	70%
+31 - 34	60%
+35 - 38	50%
+39+	40%
+
+MECHANIKA 5 - STRÓJ
+Strój zawodnika składa się na 25% całkowitego potencjału zawodnika i obejmuje 5 elementów, które można kupić w wirtualnym sklepie za wirtualną gotówkę:
+
+Element Stroju	Wartość w Całkowitym Potencjale
+Kask	5%
+Gogle	5%
+Kombinezon	30%
+Spodnie	30%
+Narty	30%
+Każdy z elementów stroju posiada 5 poziomów "Aerodynamiki", które zwiększają ocenę za strój:
+
+Poziom	Bonus
+Domyślny (Startowy)	0%
+Poziom 1	+5% do ogólnej oceny za strój
+Poziom 2	+10% do ogólnej oceny za strój
+Poziom 3	+15% do ogólnej oceny za strój
+Poziom 4	+20% do ogólnej oceny za strój
+
+MECHANIKA 6 - FORMA
+FORMA JEST JEDNĄ ZE SKŁADOWYCH CAŁKOWITEGO POTENCJAŁU ZAWODNIKA (15%). NA FORMĘ WPŁYWAJĄ MIEJSCA ZAJMOWANE PODCZAS ZAWODÓW. PODCZAS TENDECJI ZWYŻKOWEJ FORMA ROŚNIE I ADEKWATNIE PODCZAS TENDENCJI ZNIŻKOWEJ FORMA SPADA.
+
+Poziom	Opis	Bonus do Potencjału
+Wysoka forma	Wysokie pozycje w zawodach	+10%
+Średnia forma	Średnia pozycja w zawodach	+5%
+Niska forma	Podstawowe pozycje w zawodach	+0%
+
+MECHANIKA 7 - MORALE
+Morale jest jedną ze składowych całkowitego potencjału zawodnika (5%). Na morale wpływają wyniki zawodów, a także inne czynniki związane z postawą zawodnika w różnych sytuacjach. Morale składa się z 7 poziomów, które mają wpływ na ogólny potencjał zawodnika. Oto szczegółowy opis poziomów morale:
+
+Poziomy Morale
+Poziom	Opis	Bonus do Potencjału
+Wzorowe (7.00)	+10% do całkowitego potencjału zawodnika	+10%
+Bardzo Dobre (6.00)	+5% do całkowitego potencjału zawodnika	+5%
+Dobre (5.00)	+3% do całkowitego potencjału zawodnika	+3%
+Przeciętne (4.00)	+0% do całkowitego potencjału zawodnika	+0%
+Złe (3.00)	-3% do całkowitego potencjału zawodnika	-3%
+Bardzo Złe (2.00)	-5% do całkowitego potencjału zawodnika	-5%
+Tragiczne (1.00)	-10% do całkowitego potencjału zawodnika	-10%
+Bonusy do Morale
+Wydarzenie	Zmiana w Morale
+Zwycięstwo w Zawodach (Sobota lub Niedziela)	+1.00
+Zwycięstwo w Kwalifikacjach (Piątek)	+0.50
+Za każdą wyższą pozycję w następnych zawodach (Sobota lub Niedziela)	+0.25
+Za występ w kraju ojczystym	+0.25
+Za każdą niższą pozycję w następnych zawodach (Sobota lub Niedziela)	-0.25
+Brak Kwalifikacji (poza Top 50 w Piątek)	-0.75
+Brak awansu do Top 30 w zawodach (Sobota lub Niedziela)	-0.50
+
+MECHANIKA 8 - WEEKEND KONKURSOWY I CAŁY PUCHAR ŚWIATA
+W systemie rozgrywek Pucharu Świata zawodnicy rywalizują w trzech głównych etapach: kwalifikacjach, zawodach sobotnich i zawodach niedzielnych. Każdy etap ma swoje zasady i wpływ na ogólne klasyfikacje zawodników.
+
+Piątek (Kwalifikacje)
+Czas	Opis
+16:00	Startuje 72 zawodników w jednej serii kwalifikacyjnej. 50 najlepszych awansuje do zawodów w sobotę i niedzielę.
+Sobota (Zawody Sobotnie)
+Czas	Opis
+16:00	W I serii konkursu startuje 50 najlepszych zawodników wyłonionych z piątkowych kwalifikacji. Do II serii awansuje 30 najlepszych po I serii sobotnich zawodów.
+Niedziela (Zawody Niedzielne)
+Czas	Opis
+16:00	W I serii konkursu startuje 50 najlepszych zawodników wyłonionych z piątkowych kwalifikacji. Do II serii awansuje 30 najlepszych po I serii niedzielnych zawodów.
+Transmisja Live
+Wszystkie kwalifikacje i zawody są transmitowane na żywo z bieżącym komentarzem, zawierającym najważniejsze informacje, takie jak odległość, wiatr, noty jury oraz aktualną pozycję zawodnika w konkursie. Szczegóły dotyczące transmisji można znaleźć w zakładce "Live".
+
+Sezon
+Okres	Opis
+Pełny sezon	Trwa 20 tygodni w czasie rzeczywistym
+Przerwa między sezonami	2 tygodnie
+
+MECHANIKA 9 - ZASADY OCENIANIA
+ZAWODNICY OTRZYMUJĄ PUNKTY ZA 3 ELEMENTY:
+
+PUNKTY ZA ODLEGŁOŚĆ - 60% ŁĄCZNEJ NOTY
+PUNKTY ZA WIATR
+PUNKTY JURY
+PUNKTY ZA ODLEGŁOŚĆ
+W ZALEŻNOŚCI OD PUNKTU K NA SKOCZNIACH RÓŻNIE LICZONE SĄ PUNKTY:
+
+SKOCZNIE OD K-90 DO K-100: 60.0 pkt za odległość określoną punktem K. Za każdy 1.0m odległości dodajemy lub odejmujemy 2.0 pkt.
+SKOCZNIE OD K-110 DO K-140: 60.0 pkt za odległość określoną punktem K. Za każdy 1.0m odległości dodajemy lub odejmujemy 1.8 pkt.
+SKOCZNIE OD K-180 DO K-250: 60.0 pkt za odległość określoną punktem K. Za każdy 1.0m odległości dodajemy lub odejmujemy 1.2 pkt.
+PUNKTY ZA WIATR
+WIATR WIEJE W ZAKRESIE -2.0m/s DO +2.0m/s. KAŻDE 0.1m/s OZNACZA DODANE LUB ODJĘTE 1.5 pkt.
+
+WIATR O WARTOŚCI 0.0 NIE ZMIENIA NOTY (0.0 pkt za 0.0 wiatru).
+
+WIATR JEST GENEROWANY LOSOWO W CIĄGU 1 DNIA. ZAKRES MOŻLIWYCH ZMIAN WIATRU MOŻE WAHAC SIĘ W OBREBIE 1.0m/s (Z PODZIAŁEM CO 0.1 WG PONIZSZEGO SCHEMATU).
+
+Siła Wiatru	Punkty
++2.0 m/s	30.0 pkt
++1.9 m/s	28.5 pkt
++1.8 m/s	27.0 pkt
++1.7 m/s	25.5 pkt
++1.6 m/s	24.0 pkt
++1.5 m/s	22.5 pkt
++1.4 m/s	21.0 pkt
++1.3 m/s	19.5 pkt
++1.2 m/s	18.0 pkt
++1.1 m/s	16.5 pkt
++1.0 m/s	15.0 pkt
++0.9 m/s	13.5 pkt
++0.8 m/s	12.0 pkt
++0.7 m/s	10.5 pkt
++0.6 m/s	9.0 pkt
++0.5 m/s	7.5 pkt
++0.4 m/s	6.0 pkt
++0.3 m/s	4.5 pkt
++0.2 m/s	3.0 pkt
++0.1 m/s	1.5 pkt
++0.0 m/s	0.0 pkt
+-0.1 m/s	-1.5 pkt
+-0.2 m/s	-3.0 pkt
+-0.3 m/s	-4.5 pkt
+-0.4 m/s	-6.0 pkt
+-0.5 m/s	-7.5 pkt
+-0.6 m/s	-9.0 pkt
+-0.7 m/s	-10.5 pkt
+-0.8 m/s	-12.0 pkt
+-0.9 m/s	-13.5 pkt
+-1.0 m/s	-15.0 pkt
+-1.1 m/s	-16.5 pkt
+-1.2 m/s	-18.0 pkt
+-1.3 m/s	-19.5 pkt
+-1.4 m/s	-21.0 pkt
+-1.5 m/s	-22.5 pkt
+-1.6 m/s	-24.0 pkt
+-1.7 m/s	-25.5 pkt
+-1.8 m/s	-27.0 pkt
+-1.9 m/s	-28.5 pkt
+-2.0 m/s	-30.0 pkt
+PUNKTY JURY
+W SKŁAD JURY WCHODZI 5 SĘDZIÓW (A, B, C, D, E).
+
+KAŻDY Z NICH OCENIA SKOKI ZAWODNIKÓW NOTAMI W ZAKRESIE (0.0 - 20.0 Z DOKŁADNOŚCIĄ DO 0.5pkt).
+
+NA NOTĘ KAŻDEGO SĘDZIEGO SKŁADA SIĘ:
+
+ODLEGŁOŚĆ SKOKU (60% WPŁYWU NA NOTĘ)
+TECHNIKA (UMIEJĘTNOŚCI ZAWODNIKA WPŁYWAJĄ NA NOTĘ SĘDZIEGO - IM WYŻSZY POZIOM TECHNIKI, TYM WIĘKSZA SZANSA NA WYŻSZE NOTY, 20% WPŁYWU NA NOTĘ)
+LĄDOWANIE (UMIEJĘTNOŚCI ZAWODNIKA WPŁYWAJĄ NA NOTĘ SĘDZIEGO - IM WYŻSZY POZIOM LĄDOWANIA, TYM WIĘKSZA SZANSA NA WYŻSZE NOTY, 20% WPŁYWU NA NOTĘ)
+WYJŚCIOWA NOTA SĘDZIEGO DLA ZAWODNIKA TO 16.0
+
+NOTA SĘDZIEGO MOŻE ZMNIEJSZYĆ SIĘ O 7.0 W PRZYPADKU UPADKU NA SKOCZNI (ZDARZENIE LOSOWE).
+
+SUMY NOT OD 5 SĘDZIÓW SUMUJĄ SIĘ (ALE DWIE SKRAJNE ODRZUCAMY).
+
+PRZYKŁAD
+A 16.5
+
+B 17.0
+
+C 17.0
+
+D 16.0
+
+E 17.5
+
+W TYM WPADKU NOTY SĘDZIÓW D (16.0) I E (17.5) ODPADAJĄ. NOTY SĘDZIÓW A, B, C SUMUJEMY, CO DAJE (16.5 + 17.0 + 17.0 = 50.5).
+
+ZASADY PUNKTACJI ZA MIEJSCE ZAJĘTE W ZAWODACH (SOBOTA I NIEDZIELA)
+Miejsce	Punkty
+1. Miejsce	100 pkt
+2. Miejsce	80 pkt
+3. Miejsce	60 pkt
+4. Miejsce	50 pkt
+5. Miejsce	45 pkt
+6. Miejsce	40 pkt
+7. Miejsce	36 pkt
+8. Miejsce	32 pkt
+9. Miejsce	29 pkt
+10. Miejsce	26 pkt
+11. Miejsce	24 pkt
+12. Miejsce	22 pkt
+13. Miejsce	20 pkt
+14. Miejsce	18 pkt
+15. Miejsce	16 pkt
+16. Miejsce	15 pkt
+17. Miejsce	14 pkt
+18. Miejsce	13 pkt
+19. Miejsce	12 pkt
+20. Miejsce	11 pkt
+21. Miejsce	10 pkt
+22. Miejsce	9 pkt
+23. Miejsce	8 pkt
+24. Miejsce	7 pkt
+25. Miejsce	6 pkt
+26. Miejsce	5 pkt
+27. Miejsce	4 pkt
+28. Miejsce	3 pkt
+29. Miejsce	2 pkt
+30. Miejsce	1 pkt
+
+MECHANIKA 10 - TRANSMISJA LIVE
+INFORMACJE ZAWARTE W TRANSMISJI LIVE. KAŻDY SKOK TRWA 60 SEKUND, GDZIE POSZCZEGÓLNE INFORMACJE POJAWIAJĄ SIĘ W NASTĘPUJĄCYCH MOMENTACH I ZOSTAJĄ JUŻ DO KOŃCA SKOKU:
+
+NUMER STARTOWY ZAWODNIKA (przez całe 60 sekund)
+IMIĘ I NAZWISKO ZAWODNIKA (przez całe 60 sekund)
+NARODOWOŚĆ (przez całe 60 sekund)
+WIATR (początek w 10. sekundzie)
+PUNKTY ZA WIATR (początek w 15. sekundzie)
+ODLEGŁOŚĆ (początek w 20. sekundzie)
+PUNKTY ZA ODLEGŁOŚĆ (początek w 25. sekundzie)
+NOTA SĘDZIEGO A (początek w 32. sekundzie)
+NOTA SĘDZIEGO B (początek w 34. sekundzie)
+NOTA SĘDZIEGO C (początek w 36. sekundzie)
+NOTA SĘDZIEGO D (początek w 38. sekundzie)
+NOTA SĘDZIEGO E (początek w 40. sekundzie)
+ŁĄCZNA NOTA JURY (początek w 45. sekundzie)
+ŁĄCZNA LICZBA PUNKTÓW ZAWODNIKA (początek w 50. sekundzie)
+ZAJMUJĄCE MIEJSCE PO ODDANIU SKOKU (początek w 50. sekundzie)
+KOMENTARZ KOMENTATORA (od 50 do 60 sekundy)
+10 ostatnich sekund wyświetla się wszystko plus informacja o następnym skaczącym zawodniku (jego numer startowy, imię, nazwisko i narodowość).
+
+MECHANIKA 11 - FINANSE I EKONOMIA
+FINANSE W GRZE ZDOBYWA SIĘ WYGRYWAJĄC KONKURSY.
+
+PIENIĄDZE POZWALAJĄ NA ZAKUP LEPSZEJ JAKOŚCI STROJU.
+
+SPONSOR MOŻE WPŁACIĆ PIENIĄDZE NA KONTO SKOCZKA (ZDARZENIE LOSOWE, OPISANE POZNIEJ W ZAKŁADCE "ZDARZENIA LOSOWE").
+
+JEDNYM ZE ŹRÓDEŁ DOCHODU JEST FAN CLUB I SKŁADKI CZŁONKOWSKIE (AKTUALIZOWANE CO PONIEDZIAŁEK W ZALEŻNOŚCI OD OSIĄGNIĘTYCH WYNIKÓW PODCZAS WEEKENDU KONKURSOWEGO).
+
+ZASADY PUNKTACJI ZAWODNIKÓW ZA ZAJĘTE MIEJSCA PODCZAS KONKURSÓW:
+Miejsce	Punkty
+1. Miejsce	20,000$
+2. Miejsce	18,000$
+3. Miejsce	15,000$
+4. Miejsce	12,000$
+5. Miejsce	10,000$
+6. Miejsce	9,000$
+7. Miejsce	8,600$
+8. Miejsce	8,200$
+9. Miejsce	7,800$
+10. Miejsce	7,400$
+11. Miejsce	7,000$
+12. Miejsce	6,700$
+13. Miejsce	6,400$
+14. Miejsce	6,100$
+15. Miejsce	5,800$
+16. Miejsce	5,500$
+17. Miejsce	5,200$
+18. Miejsce	4,900$
+19. Miejsce	4,600$
+20. Miejsce	4,300$
+21. Miejsce	4,000$
+22. Miejsce	3,600$
+23. Miejsce	3,200$
+24. Miejsce	2,800$
+25. Miejsce	2,400$
+26. Miejsce	2,000$
+27. Miejsce	1,500$
+28. Miejsce	1,200$
+29. Miejsce	1,000$
+30. Miejsce	500$
+
+MECHANIKA 12 - SKLEP
+W SKLEPIE MOŻNA KUPIĆ ELEMENTY STROJU, OKREŚLONE KILKOMA POZIOMAMI AERODYNAMIKI, KTÓRA MA WPŁYW NA EFEKTYWNOŚĆ STROJU.
+
+NOWI ZAWODNICY ZACZYNAJĄ MAJĄC DO DYSPOZYCJI STRÓJ DOMYŚLNY (KAŻDY Z 5 ELEMENTÓW).
+
+STAN KONTA GRACZA NA START TO 15000$.
+
+CENY:
+KASK:
+POZIOM 0 = 0$ (DOMYŚLNY)
+POZIOM 1 = 10000$
+POZIOM 2 = 25000$
+POZIOM 3 = 80000$
+POZIOM 4 = 140000$
+GOGLE:
+POZIOM 0 = 0$ (DOMYŚLNY)
+POZIOM 1 = 5000$
+POZIOM 2 = 15000$
+POZIOM 3 = 40000$
+POZIOM 4 = 100000$
+KOMBINEZON:
+POZIOM 0 = 0$ (DOMYŚLNY)
+POZIOM 1 = 20000$
+POZIOM 2 = 80000$
+POZIOM 3 = 180000$
+POZIOM 4 = 400000$
+SPODNIE:
+POZIOM 0 = 0$ (DOMYŚLNY)
+POZIOM 1 = 20000$
+POZIOM 2 = 80000$
+POZIOM 3 = 180000$
+POZIOM 4 = 400000$
+NARTY:
+POZIOM 0 = 0$ (DOMYŚLNY)
+POZIOM 1 = 20000$
+POZIOM 2 = 70000$
+POZIOM 3 = 150000$
+POZIOM 4 = 320000$
+AERODYNAMIKA I WPŁYW NA EFEKTYWNOŚĆ STROJU:
+POZIOM 1 = +5%
+POZIOM 2 = +10%
+POZIOM 3 = +15%
+POZIOM 4 = +25%
+
+MECHANIKA 13 - ZDARZENIA LOSOWE
+ZDARZENIA LOSOWE, KTÓRE MAJĄ WPŁYW NA RÓŻNE DOSTĘPNE W GRZE ATRYBUTY ZAWODNIKA:
+
+KONTUZJE
+WPŁYWAJĄ NA MORALE, FORMĘ ZAWODNIKA. KONTUZJOWANY ZAWODNIK PODCZAS TRWANIA KONTUZJI NIE MOŻE TRENOWAĆ. W ZALEŻNOŚCI OD RODZAJU KONTUZJI PRZERWA ZAWODNIKA MOŻE TRWAĆ RÓŻNY OKRES CZASU:
+
+A) SKRĘCENIE STAWU SKOKOWEGO (PRZERWA TRWA 1 WEEKEND KONKURSOWY)
+ZDARZA SIĘ 2 RAZY W CIĄGU 3 SEZONÓW LOSOWO
+WPŁYW NA MORALE = -1.00
+WPŁYW NA FORMĘ = -1.00
+B) NACIĄGNIĘCIE MIĘŚNI CZWOROGŁOWYCH UDA (PRZERWA TRWA 2 WEEKENDY KONKURSOWE)
+ZDARZA SIĘ 1 RAZ W CIĄGU 3 SEZONÓW LOSOWO
+WPŁYW NA MORALE = -2.00
+WPŁYW NA FORMĘ = -2.00
+C) ZERWANIE WIĘZADŁA KRZYŻOWEGO PRZEDNIEGO ACL (PRZERWA TRWA 4 WEEKENDY KONKURSOWE)
+ZDARZA SIĘ 1-2 RAZY W CIĄGU CAŁEJ KARIERY ZAWODNIKA
+WPŁYW NA MORALE = -3.00
+WPŁYW NA FORMĘ = -3.00
+KŁÓTNIA Z TRENEREM
+POJAWIA SIĘ 1 RAZ NA 2 SEZONY LOSOWO
+WPŁYW NA MORALE = -1.50
+WPŁYW NA FORMĘ = -1.50
+ZAGUBIONY SPRZĘT
+POJAWIA SIĘ 1 RAZ NA 3 SEZONY LOSOWO
+WPŁYW NA FORMĘ = -1.00
+SPONSOR
+POJAWIA SIĘ 1 RAZ NA 2 SEZONY LOSOWO
+WPŁYW GOTÓWKI OD SPONSORA (25000$)
+WPŁYW NA MORALE = +2.00
+
+MECHANIKA 14 - PRZYKŁADOWY KALENDARZ PUCHARU ŚWIATA (1 PEŁNY SEZON)
+Data	Miasto	Skocznia	Typ zawodów
+31.12.2022	Liberec	K-120	Kwalifikacje
+01.01.2022	Liberec	K-120	I Konkurs
+02.01.2022	Liberec	K-120	II Konkurs
+07.01.2022	Zakopane	K-120	Kwalifikacje
+08.01.2022	Zakopane	K-120	I Konkurs
+09.01.2022	Zakopane	K-120	II Konkurs
+12.01.2022	Oberstdorf	K-120	Turniej Czterech Skoczni
+15.01.2022	Garmisch-Partenkirchen	K-120	Turniej Czterech Skoczni
+19.01.2022	Innsbruck	K-120	Turniej Czterech Skoczni
+22.01.2022	Bischofschofen	K-120	Turniej Czterech Skoczni
+28.01.2022	Courchevel	K-120	Kwalifikacje
+29.01.2022	Courchevel	K-120	I Konkurs
+30.01.2022	Courchevel	K-120	II Konkurs
+04.02.2022	Sapporo	K-120	Kwalifikacje
+05.02.2022	Sapporo	K-120	I Konkurs
+06.02.2022	Sapporo	K-120	II Konkurs
+11.02.2022	Predazzo	K-120	Kwalifikacje
+12.02.2022	Predazzo	K-120	I Konkurs
+13.02.2022	Nizhny Tagil	K-120	II Konkurs
+18.02.2022	Nizhny Tagil	K-120	Kwalifikacje
+19.02.2022	Nizhny Tagil	K-120	I Konkurs
+26.02.2022	Salt Lake City	K-120	Mistrzostwa Świata
+27.02.2022	Salt Lake City	K-120	Mistrzostwa Świata
+04.03.2022	Oslo	K-120	Kwalifikacje
+05.03.2022	Oslo	K-120	I Konkurs
+06.03.2022	Oslo	K-120	II Konkurs
+12.03.2022	Kuopio	K-120	Kwalifikacje
+13.03.2022	Kuopio	K-120	I Konkurs
+14.03.2022	Kuopio	K-120	II Konkurs
+20.03.2022	Planica	K-185	Loty Narciarskie
+21.03.2022	Planica	K-185	Loty Narciarskie
+
+MECHANIKA 15 - INNE
+1 SEZON = 1 ROK ŻYCIA ZAWODNIKA.
+
+ZAWODNIK REJESTRUJĄCY SIĘ DO GRY BĘDZIE ZASTĘPOWAŁ LOSOWEGO BOTA, ALE GENEROWANY ZAWODNIK BĘDZIE ZACZYNAŁ KARIERĘ W WIEKU 16 LAT.
+
+NIEZALEŻNIE OD TEGO, CZY ZAREJESTRUJESZ SIĘ PRZED STARTEM SEZONU CZY W JEGO TRAKCIE, ZAWODNIK BĘDZIE MIAŁ TEN SAM WIEK, KTÓRY BĘDZIE SIĘ ZMIENIAŁ DLA WSZYSTKICH W JEDNYM MOMENCIE W PRZERWIE MIĘDZYSEZONOWEJ.
+
+PRZYKŁAD:
+
+JAN CHOCHOŁEK ZACZYNA KARIERĘ PRZED ROZPOCZĘCIEM SEZONU (REJESTRACJA). MA 16 LAT.
+PATRYK MRÓWKA ZACZYNA KARIERĘ W POŁOWIE SEZONU (REJESTRACJA). MA 16 LAT.
+W PRZERWIE MIĘDZYSEZONOWEJ ICH WIEK ZMIENI SIĘ W TYM SAMYM MOMENCIE I SWÓJ DRUGI SEZON OBAJ ROZPOCZNĄ MAJĄC LAT 17.
