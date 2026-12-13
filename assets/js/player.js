@@ -1,89 +1,89 @@
-/* Mechanika 2 — model zawodnika.
- * Wartości startowe pochodzą z zachowanej makiety profilu.
- * Finanse i Fan Club zostają puste do wdrożenia mechaniki Ekonomii.
- */
-(() => {
-  "use strict";
+import { supabase } from "./supabase-client.js";
 
-  const player = Object.freeze({
-    id: "Player001",
-    firstName: "Player",
-    lastName: "001",
-    age: 20,
-    nationality: "Czechy",
-    skills: Object.freeze({
-      technique: "Kiepski",
-      fitness: "Zadowalający",
-      takeoff: "Przeciętny",
-      landing: "Finezyjny"
-    }),
-    finances: null,
-    fanClub: null
-  });
+const showError = (text) => {
+  const content = document.querySelector("#TRESC .ZAWARTOSC");
+  if (!content) return;
+  const notice = document.createElement("p");
+  notice.textContent = text;
+  notice.style.color = "#a00000";
+  content.prepend(notice);
+};
 
-  window.PSJM_PLAYER = player;
+function updateProfileTable(player) {
+  const table = document.querySelector("#TRESC .ZAWARTOSC table");
+  if (!table) return;
 
-  const renderProfile = () => {
-    const table = document.querySelector("#TRESC .ZAWARTOSC table");
-    if (!table) return;
+  const rows = Array.from(table.querySelectorAll("tr"));
+  const heading = rows.find((row) => row.textContent.includes("Zawodnik:"));
+  if (heading) {
+    const cell = heading.querySelector("td");
+    if (cell) cell.textContent = `Zawodnik: ${player.first_name} ${player.last_name}`;
+  }
 
-    const rows = Array.from(table.querySelectorAll("tr"));
-    const header = rows.find((row) => row.textContent.includes("Zawodnik:"));
-    if (header) {
-      const heading = header.querySelector("td");
-      if (heading) heading.textContent = `Zawodnik: ${player.id}`;
-    }
-
-    const values = {
-      "Imię:": player.firstName,
-      "Nazwisko:": player.lastName,
-      "Wiek:": String(player.age),
-      "Technika:": player.skills.technique,
-      "Kondycja:": player.skills.fitness,
-      "Odbicie:": player.skills.takeoff,
-      "Lądowanie:": player.skills.landing
-    };
-
-    rows.forEach((row) => {
-      const cells = Array.from(row.querySelectorAll("td"));
-      const label = cells.find((cell) => values[cell.textContent.trim()] !== undefined);
-      if (label) {
-        const valueCell = cells[cells.indexOf(label) + 1];
-        if (valueCell) valueCell.textContent = values[label.textContent.trim()];
-      }
-      if (cells.some((cell) => cell.textContent.trim() === "Narodowość:")) {
-        const flag = row.querySelector("img");
-        if (flag) flag.alt = player.nationality;
-      }
-    });
-
-    if (header && !table.querySelector("[data-player-id-row]")) {
-      const idRow = document.createElement("tr");
-      idRow.dataset.playerIdRow = "true";
-      idRow.innerHTML = '<td></td><td style="text-align:right"><b>ID:</b></td><td></td>';
-      idRow.cells[2].textContent = player.id;
-      header.after(idRow);
-    }
-
-    // Pola ekonomiczne są częścią profilu, ale ich wartości dostarczy Mechanika 11.
-    const economicFields = [
-      ["Stan finansów:", player.finances],
-      ["Fan Club:", player.fanClub]
-    ];
-    economicFields.forEach(([label, value]) => {
-      if (value === null || table.querySelector(`[data-player-field="${label}"]`)) return;
-      const row = document.createElement("tr");
-      row.dataset.playerField = label;
-      row.innerHTML = '<td></td><td style="text-align:right"></td><td></td>';
-      row.cells[1].textContent = label;
-      row.cells[2].textContent = String(value);
-      table.tBodies[0]?.append(row);
-    });
+  const values = {
+    "Imię:": player.first_name,
+    "Nazwisko:": player.last_name,
+    "Wiek:": String(player.age),
+    "Doświadczenie:": "—",
+    "Morale:": "—",
+    "Forma:": "—",
+    "Technika:": "—",
+    "Kondycja:": "—",
+    "Odbicie:": "—",
+    "Lądowanie:": "—"
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", renderProfile, { once: true });
-  } else {
-    renderProfile();
+  rows.forEach((row) => {
+    const cells = Array.from(row.querySelectorAll("td"));
+    const label = cells.find((cell) => Object.prototype.hasOwnProperty.call(values, cell.textContent.trim()));
+    if (label) {
+      const valueCell = cells[cells.indexOf(label) + 1];
+      if (valueCell) valueCell.textContent = values[label.textContent.trim()];
+    }
+
+    if (cells.some((cell) => cell.textContent.trim() === "Narodowość:")) {
+      const valueCell = cells[cells.findIndex((cell) => cell.textContent.trim() === "Narodowość:") + 1];
+      if (valueCell) valueCell.textContent = player.nationality;
+    }
+  });
+
+  if (heading && !table.querySelector("[data-player-id-row]")) {
+    const idRow = document.createElement("tr");
+    idRow.dataset.playerIdRow = "true";
+    idRow.innerHTML = "<td></td><td style=\"text-align:right\"><b>ID:</b></td><td></td>";
+    idRow.cells[2].textContent = String(player.id);
+    heading.after(idRow);
   }
+
+  const logout = document.querySelector("#logout-button");
+  logout?.addEventListener("click", async (event) => {
+    event.preventDefault();
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      showError("Nie udało się wylogować: " + error.message);
+      return;
+    }
+    window.location.href = "../index.html";
+  });
+}
+
+(async () => {
+  const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError || !session?.user) {
+    window.location.href = "../index.html";
+    return;
+  }
+
+  const { data: player, error } = await supabase
+    .from("players")
+    .select("id, first_name, last_name, age, nationality")
+    .eq("user_id", session.user.id)
+    .single();
+
+  if (error || !player) {
+    showError("Nie udało się wczytać profilu zawodnika. Zaloguj się ponownie.");
+    return;
+  }
+
+  updateProfileTable(player);
 })();
