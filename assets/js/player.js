@@ -9,6 +9,39 @@ const showError = (text) => {
   content.prepend(notice);
 };
 
+const skillLevels = [
+  [1, "Beznadziejny"],
+  [2, "Tragiczny"],
+  [3, "Mizerny"],
+  [4, "Fatalny"],
+  [5, "Nędzny"],
+  [6, "Kiepski"],
+  [7, "Słaby"],
+  [8, "Przeciętny"],
+  [9, "Zadowalający"],
+  [10, "Obiecujący"],
+  [11, "Solidny"],
+  [12, "Finezyjny"],
+  [13, "Zdumiewający"],
+  [14, "Znakomity"],
+  [15, "Fantastyczny"],
+  [16, "Mistrzowski"],
+  [17, "Nadzwyczajny"],
+  [18, "Nieziemski"],
+  [19, "Genialny"],
+  [20, "Perfekcyjny"]
+];
+
+function getSkillLevel(value) {
+  const skill = Number(value);
+  let name = "Początkowy";
+  for (const [threshold, levelName] of skillLevels) {
+    if (skill < threshold) break;
+    name = levelName;
+  }
+  return name;
+}
+
 function updateProfileTable(player) {
   const setText = (selector, value) => {
     const element = document.querySelector(selector);
@@ -21,10 +54,10 @@ function updateProfileTable(player) {
   setText("#player-id", String(player.id).padStart(3, "0"));
   setText("#player-age", String(player.age));
   setText("#player-nationality", player.nationality);
-  setText("#player-skill-technique", Number(player.skill_technique).toFixed(2));
-  setText("#player-skill-condition", Number(player.skill_condition).toFixed(2));
-  setText("#player-skill-takeoff", Number(player.skill_takeoff).toFixed(2));
-  setText("#player-skill-landing", Number(player.skill_landing).toFixed(2));
+  setText("#player-skill-technique", getSkillLevel(player.skill_technique));
+  setText("#player-skill-condition", getSkillLevel(player.skill_condition));
+  setText("#player-skill-takeoff", getSkillLevel(player.skill_takeoff));
+  setText("#player-skill-landing", getSkillLevel(player.skill_landing));
 
   const logout = document.querySelector("#logout-button");
   logout?.addEventListener("click", async (event) => {
