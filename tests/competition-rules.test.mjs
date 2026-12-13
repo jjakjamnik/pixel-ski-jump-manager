@@ -9,7 +9,13 @@ import {
   getMoraleBonusPercent,
   getVisibleLiveFields,
   RANDOM_EVENT_RULES,
-  MORALE_EVENTS
+  MORALE_EVENTS,
+  WEEKLY_GAME_SCHEDULE,
+  COMPETITION_FORMAT,
+  SEASON_LENGTH_WEEKS,
+  OFFSEASON_LENGTH_WEEKS,
+  CAREER_START_AGE,
+  AGE_INCREMENT_PER_SEASON
 } from "../assets/js/competition-rules.mjs";
 
 test("punkty za odległość używają stawek przypisanych do punktu K", () => {
@@ -66,4 +72,23 @@ test("częstotliwość i skutki zdarzeń losowych odpowiadają ustalonym reguło
   assert.equal(RANDOM_EVENT_RULES.trainer_argument.moraleChange, -1);
   assert.equal(RANDOM_EVENT_RULES.sponsor_payment.balanceChange, 25000);
   assert.equal(MORALE_EVENTS.qualification_missed, -0.75);
+});
+
+
+test("harmonogram tygodnia, format konkursu i wiek kariery są zgodne ze specyfikacją", () => {
+  assert.deepEqual(WEEKLY_GAME_SCHEDULE.map((entry) => [entry.day, entry.time]), [
+    ["monday", "00:00"],
+    ["wednesday", "03:00"],
+    ["friday", "16:00"],
+    ["saturday", "16:00"],
+    ["sunday", "16:00"]
+  ]);
+  assert.equal(COMPETITION_FORMAT.rosterSize, 72);
+  assert.equal(COMPETITION_FORMAT.qualificationAdvances, 50);
+  assert.equal(COMPETITION_FORMAT.saturdayFinalRound, 30);
+  assert.equal(COMPETITION_FORMAT.sundayFinalRound, 30);
+  assert.equal(SEASON_LENGTH_WEEKS, 20);
+  assert.equal(OFFSEASON_LENGTH_WEEKS, 2);
+  assert.equal(CAREER_START_AGE, 16);
+  assert.equal(AGE_INCREMENT_PER_SEASON, 1);
 });
