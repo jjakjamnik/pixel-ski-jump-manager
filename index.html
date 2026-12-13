@@ -120,101 +120,50 @@ Pixel Ski Jump Manager wystartuje (mam nadzieję :)) w 2022 roku. Jako jego twó
 <br>
 <br>
 Pixel Ski Jump Manager jest całkowicie darmową grą online. Nigdy nie będziesz musiał płacić, by móc wygrywać. Możesz natomiast zostać VIPem Pixel Ski Jump Manager, dzięki czemu otrzymasz dostęp do dodatkowych opcji, które pozwalają czerpać jeszcze większą przyjemność z gry.
-<h1>Rejestracja</h1>
+<h1>Rejestracja i logowanie</h1>
+<p>Rozpoczynasz karierę w wieku 16 lat. Utwórz konto, aby zapisać swojego zawodnika.</p>
+<p id="auth-message" role="status" aria-live="polite"></p>
 
-<form action="mailto:j.jarmijak@wp.pl" method="post" enctype="text/plain"><div>
-<!-- Podstawowe pole tekstowe -->
-<input name="Imię"> Podaj swoje imię<br>
-<input name="Nazwisko"> Podaj swoje nazwisko
-<!-- Pole typu RADIO -->
+<form id="register-form">
+  <p><b>Nowe konto</b></p>
+  <p><input name="first_name" type="text" maxlength="60" required> Imię zawodnika</p>
+  <p><input name="last_name" type="text" maxlength="60" required> Nazwisko zawodnika</p>
+  <p>Narodowość<br>
+  <select name="nationality" required>
+    <option>Austria</option>
+    <option>Bułgaria</option>
+    <option>Czechy</option>
+    <option>Estonia</option>
+    <option>Finlandia</option>
+    <option>Francja</option>
+    <option>Japonia</option>
+    <option>Kanada</option>
+    <option>Kazachstan</option>
+    <option>Korea Południowa</option>
+    <option>Niemcy</option>
+    <option>Norwegia</option>
+    <option selected>Polska</option>
+    <option>Rumunia</option>
+    <option>Rosja</option>
+    <option>Słowenia</option>
+    <option>Szwajcaria</option>
+    <option>Turcja</option>
+    <option>Ukraina</option>
+    <option>USA</option>
+    <option>Włochy</option>
+  </select></p>
+  <p><input name="email" type="email" autocomplete="email" required> E-mail</p>
+  <p><input name="password" type="password" minlength="8" autocomplete="new-password" required> Hasło (minimum 8 znaków)</p>
+  <p><button type="submit">Utwórz konto i zawodnika</button></p>
+</form>
 
-<!-- Lista rozwijalna (typ podstawowy) z zaznaczoną opcją domyślną -->
-<p>Rok urodzenia</p>
-<select name="Rok urodzenia">
-	<option>1960</option>
-	<option>1961</option>
-	<option>1962</option>
-	<option>1963</option>
-	<option>1964</option>
-	<option>1965</option>
-	<option>1966</option>
-	<option>1967</option>
-	<option>1968</option>
-	<option>1969</option>
-	<option>1970</option>
-	<option>1971</option>
-	<option>1972</option>
-	<option>1973</option>
-	<option>1974</option>
-	<option>1975</option>
-	<option>1976</option>
-	<option>1977</option>
-	<option>1978</option>
-	<option>1979</option>
-	<option>1980</option>
-	<option>1981</option>
-	<option>1982</option>
-	<option>1983</option>
-	<option>1984</option>
-	<option>1985</option>
-	<option>1986</option>
-	<option>1987</option>
-	<option>1988</option>
-	<option>1989</option>
-	<option>1990</option>
-	<option>1991</option>
-	<option>1992</option>
-	<option>1993</option>
-	<option>1994</option>
-	<option>1995</option>
-	<option>1996</option>
-	<option>1997</option>
-	<option>1998</option>
-	<option>1999</option>
-	<option selected>2000</option>
-	<option>2001</option>
-	<option>2002</option>
-	<option>2003</option>
-	<option>2004</option>
-	<option>2005</option>
-	<option>2006</option>
-	<option>2007</option>
-	<option>2008</option>
-	<option>2009</option>
-</select>
-
-<p>Narodowość</p>
-<select name="Kraj">
-<option>Austria</option>
-<option>Bułgaria</option>
-<option>Czechy</option>
-<option>Estonia</option>
-<option>Finlandia</option>
-<option>Francja</option>
-<option>Japonia</option>
-<option>Kanada</option>
-<option>Kazachstan</option>
-<option>Korea Południowa</option>
-<option>Niemcy</option>
-<option>Norwegia</option>
-<option selected>Polska</option>
-<option>Rumunia</option>
-<option>Rosja</option>
-<option>Słowenia</option>
-<option>Szwajcaria</option>
-<option>Turcja</option>
-<option>Ukraina</option>
-<option>USA</option>
-<option>Włochy</option>
-
-</select>
-
-<br><br><br>
-<!-- Przycisk WYŚLIJ -->
-<input type="submit" value="Wyślij formularz">
-<!-- Przycisk WYCZYŚĆ DANE -->
-<input type="reset" value="Wyczyść dane">
-</div></form>
+<form id="login-form" hidden>
+  <p><b>Logowanie</b></p>
+  <p><input name="email" type="email" autocomplete="email" required> E-mail</p>
+  <p><input name="password" type="password" autocomplete="current-password" required> Hasło</p>
+  <p><button type="submit">Zaloguj się</button></p>
+</form>
+<p><button id="auth-mode-toggle" type="button">Masz już konto? Zaloguj się</button></p>
 		<!--/TRESC-->
 		</div>
 		</div>
@@ -222,5 +171,6 @@ Pixel Ski Jump Manager jest całkowicie darmową grą online. Nigdy nie będzies
 		<div id="STOPKA"><!--STOPKA-->&copy; Pixel Ski Jump Manager<!--/STOPKA--></div>
 	</div>
 </div>
+<script type="module" src="assets/js/auth.js"></script>
 </body>
 </html>
