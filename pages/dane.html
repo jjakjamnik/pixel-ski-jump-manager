@@ -108,79 +108,53 @@ setInterval(function() {
 						<div class="NAGLOWEK" id="TRESC_NAGLOWEK"><!--NAGLOWEK MENU-->Zawodnik » Dane<!--/NAGLOWEK MENU--></div>
 		<div class="ZAWARTOSC">
 		<!--TRESC-->
-		<center>
-<table>
-	<tbody>
-	<br>
-		<tr bgcolor="#000000">
-	<td colspan="6"><b><center><font color="#FFFFFF">Zawodnik:</font></center></b></td>
-	</tr>
-		<tr>
-		<td></center></td>
-		<td style="vertical-align: bottom; "  rowspan="12"><center><img src="../assets/images/dane/narty.png" /></center></td>
-				<td width="10%" rowspan="12"><center></center></td>
-		<td style="text-align: right; "><b>Imię:</b></td>
-		<td>—</td>
-		</tr>
-		<tr>
-		<td></td>
-		<td style="text-align: right; "><b>Nazwisko:</b></td>
-		<td>—</td>
-		</tr>
-		<tr>
-		<td></td>
-		<td style="text-align: right; "><b>ID:</b></td>
-		<td id="player-id">—</td>
-		</tr>
-		<tr>
-		<td><center><img src="../assets/images/dane/kask.png" /></center></td>
-		<td style="text-align: right; "><b>Wiek:</b></td>
-		<td>—</td>
-	<td></td>
-		</tr>	
-		<tr>
-		<td><center><img src="../assets/images/dane/gogle.png" /></center></td>
-		<td style="text-align: right; "><b>Narodowość:<b/></td>
-		<td><target="_self" title="Czechy""><img src="../assets/images/flag/flag04.png" /></td>
-		</tr>
-		<tr>
-		<td rowspan="4"><center><img src="../assets/images/dane/kombinezon.png" /></center></td>
-		<td style="text-align: right; "><b>Doświadczenie:</b></td>
-		<td>—</td>
-		</tr>
-		<tr>
-		<td style="text-align: right; "><b>Morale:</b></td>
-		<td>—</td>
-		</tr>
-		<tr>
-		<td style="text-align: right; "><b>Forma:</b></td>
-		<td>—</td>
-		</tr>
-		<tr>
-		<td><center></center></td>
-		<td><center></center></td>
-		</tr>
-		<tr>
-		<td rowspan="4"><center><img src="../assets/images/dane/spodnie.png" /></center></td>
-		<td style="text-align: right; "><b>Technika:</b></td>
-		<td>—</center></td>
-		</tr>
-		<tr>
-		<td style="text-align: right; "><b>Kondycja:</b></td>
-		<td>—</td>
-		</tr>
-		<tr>
-		<td style="text-align: right; "><b>Odbicie:</b></td>
-		<td>—</td>
-		</tr>
-		<tr>
-		<td style="text-align: right; "><b>Lądowanie:</b></td>
-		<td>—</td>
-		</tr>
-		</tbody>
-</table>
+		<div class="player-profile">
+  <div class="profile-banner">
+    <img src="../assets/images/dane/narty.png" alt="" />
+    <div>
+      <span class="profile-kicker">PROFIL ZAWODNIKA</span>
+      <h2 id="player-name">Twój zawodnik</h2>
+      <span class="profile-id">ID: <strong id="player-id">—</strong></span>
+    </div>
+  </div>
 
-</center>
+  <div class="profile-columns">
+    <section class="profile-panel">
+      <h3>Dane podstawowe</h3>
+      <table class="profile-data">
+        <tbody>
+          <tr><th>Imię</th><td id="player-first-name">—</td></tr>
+          <tr><th>Nazwisko</th><td id="player-last-name">—</td></tr>
+          <tr><th>Wiek</th><td id="player-age">—</td></tr>
+          <tr><th>Narodowość</th><td id="player-nationality">—</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="profile-panel">
+      <h3>Umiejętności</h3>
+      <table class="profile-data">
+        <tbody>
+          <tr><th>Technika</th><td>—</td></tr>
+          <tr><th>Odbicie</th><td>—</td></tr>
+          <tr><th>Lądowanie</th><td>—</td></tr>
+          <tr><th>Kondycja</th><td>—</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="profile-panel profile-panel-wide">
+      <h3>Pozostałe statystyki</h3>
+      <table class="profile-data">
+        <tbody>
+          <tr><th>Doświadczenie</th><td>—</td></tr>
+          <tr><th>Morale</th><td>—</td></tr>
+          <tr><th>Forma</th><td>—</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>
 <!--/TRESC-->
 		</div>
 		</div>
