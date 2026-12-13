@@ -65,7 +65,6 @@ function renderPlayer(player) {
   for (const key of Object.keys(skillNames)) {
     const value = Number(player[`skill_${key}`]);
     const step = Number(player[`training_${key}_step`] || 0);
-    document.querySelector(`#training-value-${key}`).textContent = value.toFixed(2);
     document.querySelector(`#training-level-${key}`).textContent = levelName(value);
     document.querySelector(`#training-step-${key}`).textContent = `${step} / 70`;
   }
