@@ -21,6 +21,10 @@ function updateProfileTable(player) {
   setText("#player-id", String(player.id).padStart(3, "0"));
   setText("#player-age", String(player.age));
   setText("#player-nationality", player.nationality);
+  setText("#player-skill-technique", Number(player.skill_technique).toFixed(2));
+  setText("#player-skill-condition", Number(player.skill_condition).toFixed(2));
+  setText("#player-skill-takeoff", Number(player.skill_takeoff).toFixed(2));
+  setText("#player-skill-landing", Number(player.skill_landing).toFixed(2));
 
   const logout = document.querySelector("#logout-button");
   logout?.addEventListener("click", async (event) => {
@@ -43,7 +47,7 @@ function updateProfileTable(player) {
 
   const { data: player, error } = await supabase
     .from("players")
-    .select("id, first_name, last_name, age, nationality")
+    .select("id, first_name, last_name, age, nationality, skill_technique, skill_takeoff, skill_landing, skill_condition")
     .eq("user_id", session.user.id)
     .single();
 
