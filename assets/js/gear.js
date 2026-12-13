@@ -1,9 +1,9 @@
 export const GEAR_ITEMS = Object.freeze([
-  { key: "helmet", field: "gear_helmet_level", label: "Kask", weight: 5 },
-  { key: "goggles", field: "gear_goggles_level", label: "Gogle", weight: 5 },
-  { key: "suit", field: "gear_suit_level", label: "Kombinezon", weight: 30 },
-  { key: "pants", field: "gear_pants_level", label: "Spodnie", weight: 30 },
-  { key: "skis", field: "gear_skis_level", label: "Narty", weight: 30 }
+  { key: "helmet", field: "gear_helmet_level", label: "Kask", weight: 5, prices: [0, 10000, 25000, 80000, 140000] },
+  { key: "goggles", field: "gear_goggles_level", label: "Gogle", weight: 5, prices: [0, 5000, 15000, 40000, 100000] },
+  { key: "suit", field: "gear_suit_level", label: "Kombinezon", weight: 30, prices: [0, 20000, 80000, 180000, 400000] },
+  { key: "pants", field: "gear_pants_level", label: "Spodnie", weight: 30, prices: [0, 20000, 80000, 180000, 400000] },
+  { key: "skis", field: "gear_skis_level", label: "Narty", weight: 30, prices: [0, 20000, 70000, 150000, 320000] }
 ]);
 
 export const GEAR_LEVEL_BONUSES = Object.freeze([0, 5, 10, 15, 25]);
