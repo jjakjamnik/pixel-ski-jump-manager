@@ -1,8 +1,114 @@
-<!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Pixel Ski Jump Manager — internetowy menedżer skoków narciarskich."><title>Kalendarz — Pixel Ski Jump Manager</title><link rel="stylesheet" href="../assets/css/style.css"><script src="../assets/js/app.js" defer></script></head>
-<body><div class="app-shell"><header class="site-header"><a class="brand" href="../index.html"><img src="../assets/images/inne/banner.png" alt="Pixel Ski Jump Manager"></a><div class="header-meta"><span class="eyebrow">SKI JUMPING MANAGER</span><span class="clock js-clock">--:--:--</span></div></header>
-<div class="layout"><aside class="sidebar" aria-label="Nawigacja główna"><button class="menu-toggle js-menu-toggle" type="button" aria-expanded="false">Menu</button><nav class="site-nav"><section class="nav-group"><h2>Start</h2><ul><li><a href="../index.html">Home</a></li><li><a href="mailbox.html">Wiadomości</a></li><li><a href="news.html">Aktualności</a></li><li><a href="podrecznik.html">Podręcznik</a></li></ul></section><section class="nav-group"><h2>Zawodnik</h2><ul><li><a href="dane.html">Profil</a></li><li><a href="kariera.html">Kariera</a></li><li><a href="trening.html">Trening</a></li></ul></section><section class="nav-group"><h2>Świat</h2><ul><li><a href="kalendarz.html">Kalendarz</a></li><li><a href="pucharswiata.html">Puchar Świata</a></li><li><a href="skocznie.html">Skocznie</a></li></ul></section><section class="nav-group"><h2>Sklep</h2><ul><li><a href="kombinezon.html">Kombinezon</a></li><li><a href="spodnie.html">Spodnie</a></li><li><a href="narty.html">Narty</a></li><li><a href="kask.html">Kask</a></li><li><a href="gogle.html">Gogle</a></li></ul></section></nav></aside>
-<main class="main-content"><div class="page-heading"><div><p class="eyebrow">Świat</p><h1>Kalendarz</h1></div><a class="back-link" href="../index.html">← Strona główna</a></div><article class="content-panel"><center>
+<!DOCTYPE html 
+	PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="pl" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="Description" content="Manager skoków narciarskich" />
+<meta name="Keywords" content="Pixel Art Ski Jumping Manager" />
+<title>Pixel Ski Jump Manager - manager skokow narciarskich online</title>
+<link rel="Stylesheet" type="text/css" href="../assets/css/style.css" />
+</head>
+<body>
+<div id="top">
+	<div id="BODY">
+		<div id="LOGO"><!--LOGO--><img src="../assets/images/inne/banner.png" alt="Pixel Ski Jump Manager - manager skokow narciarskich online" /><!--/LOGO--></div>
+		<div id="LINKI">
+		<!--LINKI-->
+			<ul>
+			<li><a href="?">WIADOMOŚCI <font color="#ff8a00"><b>(2)</b></font></a></li>
+			<li><a href="?">TRANSMISJA <font color="#ff8a00"><i>(live)</i></font></a></li>
+			<li><a href="?">USTAWIENIA</a></li><br>
+			<div id="czas"></div>
+<script type="text/javascript">
+function getTime() 
+{
+    return (new Date()).toLocaleTimeString();
+}
+ 
+document.getElementById('czas').innerHTML = getTime();
+ 
+setInterval(function() {
+ 
+    document.getElementById('czas').innerHTML = getTime();
+     
+}, 1000);
+</script></li>
+			</ul>
+		<!--/LINKI-->
+		</div>
+		<div id="MENU">
+			<!--MENU-->
+			<div class="MENU">
+				<div class="NAGLOWEK" id="MENU_NAGLOWEK"><!--NAGLOWEK MENU-->Start<!--/NAGLOWEK MENU--></div>
+				<div class="ZAWARTOSC">
+				<!--ZAWARTOSC MENU-->
+					<ul>
+					<li><a href="../index.html">Home »</a></li>
+					<li><a href="podrecznik.html">Podręcznik »</a></li>
+					<li><a href="news.html">News »</a>  <font color="#ff8a00"><b>(2)</b></font> </li>
+					</ul>
+				<!--/ZAWARTOSC MENU-->
+				</div>
+			</div>
+			<!--/MENU-->
+			<!--MENU-->
+			<div class="MENU">
+				<div class="NAGLOWEK" id="MENU_NAGLOWEK"><!--NAGLOWEK MENU-->Zawodnik<!--/NAGLOWEK MENU--></div>
+				<div class="ZAWARTOSC">
+				<!--ZAWARTOSC MENU-->
+					<ul>
+					<li><a href="dane.html">Dane »</a></li>
+					<li><a href="kariera.html">Kariera »</a></li>
+					<li><a href="trening.html">Trening »</a></li>
+					</ul>
+				<!--/ZAWARTOSC MENU-->
+				</div>
+			</div>
+			<!--/MENU-->
+				<!--MENU-->
+			<div class="MENU">
+				<div class="NAGLOWEK" id="MENU_NAGLOWEK"><!--NAGLOWEK MENU-->Świat<!--/NAGLOWEK MENU--></div>
+				<div class="ZAWARTOSC">
+				<!--ZAWARTOSC MENU-->
+					<ul>
+					<li><a href="kalendarz.html">Kalendarz »</a></li>
+					<li><a href="pucharswiata.html">Puchar Świata »</a></li>
+					<li><a href="skocznie.html">Rekordy skoczni »</a></li>
+					</ul>
+				<!--/ZAWARTOSC MENU-->
+				</div>
+			</div>
+			<!--/MENU-->
+			<!--MENU-->
+			<div class="MENU">
+				<div class="NAGLOWEK" id="MENU_NAGLOWEK"><!--NAGLOWEK MENU-->Sklep<!--/NAGLOWEK MENU--></div>
+				<div class="ZAWARTOSC">
+				<!--ZAWARTOSC MENU-->
+					<ul>
+					<li><a href="kombinezon.html">Kombinezon »</a></li>
+					<li><a href="spodnie.html">Spodnie »</a></li>
+					<li><a href="narty.html">Narty »</a></li>
+					<li><a href="kask.html">Kask »</a></li>
+					<li><a href="gogle.html">Gogle »</a></li>
+					</ul>
+<br>
+<br>
+<br>
+<ul>
+<li><a href="dane.html">Wyloguj się »</a></li>
+					</ul>
+				<!--/ZAWARTOSC MENU-->
+				</div>
+			</div>
+			<!--/MENU-->
+		</div>
+		<div id="TRESC">
+				<div id="TRESC">
+						<div class="NAGLOWEK" id="TRESC_NAGLOWEK"><!--NAGLOWEK MENU-->Świat » Kalendarz<!--/NAGLOWEK MENU--></div>
+		<div class="ZAWARTOSC">
+		<!--TRESC-->
+		<center>
 <table>
 	<thead>
 	<tr>
@@ -234,5 +340,13 @@
 	</tr>
 	</tbody>
 </table>
-</center></article></main></div>
-<footer class="site-footer">© Pixel Ski Jump Manager · Projekt w przebudowie</footer></div></body></html>
+</center>
+<!--/TRESC-->
+		</div>
+		</div>
+		</div>
+		<div id="STOPKA"><!--STOPKA-->&copy; Pixel Ski Jump Manager<!--/STOPKA--></div>
+	</div>
+</div>
+</body>
+</html>
