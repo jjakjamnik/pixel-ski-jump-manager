@@ -42,6 +42,30 @@ function getSkillLevel(value) {
   return name;
 }
 
+const nationalityFlags = {
+  "Austria": "🇦🇹",
+  "Bułgaria": "🇧🇬",
+  "Czechy": "🇨🇿",
+  "Estonia": "🇪🇪",
+  "Finlandia": "🇫🇮",
+  "Francja": "🇫🇷",
+  "Japonia": "🇯🇵",
+  "Kanada": "🇨🇦",
+  "Kazachstan": "🇰🇿",
+  "Korea Południowa": "🇰🇷",
+  "Niemcy": "🇩🇪",
+  "Norwegia": "🇳🇴",
+  "Polska": "🇵🇱",
+  "Rumunia": "🇷🇴",
+  "Rosja": "🇷🇺",
+  "Słowenia": "🇸🇮",
+  "Szwajcaria": "🇨🇭",
+  "Turcja": "🇹🇷",
+  "Ukraina": "🇺🇦",
+  "USA": "🇺🇸",
+  "Włochy": "🇮🇹"
+};
+
 function updateProfileTable(player) {
   const setText = (selector, value) => {
     const element = document.querySelector(selector);
@@ -53,7 +77,13 @@ function updateProfileTable(player) {
   setText("#player-last-name", player.last_name);
   setText("#player-id", String(player.id).padStart(3, "0"));
   setText("#player-age", String(player.age));
-  setText("#player-nationality", player.nationality);
+  const nationalityCell = document.querySelector("#player-nationality");
+  if (nationalityCell) {
+    const country = String(player.nationality || "").trim();
+    const flag = nationalityFlags[country] || "";
+    nationalityCell.textContent = flag ? `${flag} ${country}` : country || "—";
+    nationalityCell.setAttribute("aria-label", country || "Brak narodowości");
+  }
   setText("#player-skill-technique", getSkillLevel(player.skill_technique));
   setText("#player-skill-condition", getSkillLevel(player.skill_condition));
   setText("#player-skill-takeoff", getSkillLevel(player.skill_takeoff));
