@@ -1,0 +1,159 @@
+export const POTENTIAL_WEIGHTS = Object.freeze({
+  skills: 0.60,
+  gear: 0.20,
+  form: 0.15,
+  morale: 0.05
+});
+
+export const SKILL_WEIGHTS = Object.freeze({
+  technique: 0.15,
+  takeoff: 0.15,
+  landing: 0.15,
+  condition: 0.15
+});
+
+export const FORM_BONUS_PERCENT = Object.freeze({
+  high: 10,
+  medium: 5,
+  low: 0
+});
+
+export const MORALE_BONUS_PERCENT = Object.freeze({
+  7: 10,
+  6: 5,
+  5: 3,
+  4: 0,
+  3: -3,
+  2: -5,
+  1: -10
+});
+
+export const MORALE_EVENTS = Object.freeze({
+  competition_win: 1.00,
+  qualification_win: 0.50,
+  each_place_improved: 0.25,
+  home_country_start: 0.25,
+  each_place_dropped: -0.25,
+  qualification_missed: -0.75,
+  competition_top_30_missed: -0.50
+});
+
+export const DISTANCE_POINT_RATES = Object.freeze([
+  { minK: 90, maxK: 100, pointsPerMeter: 2.0 },
+  { minK: 110, maxK: 140, pointsPerMeter: 1.8 },
+  { minK: 180, maxK: 250, pointsPerMeter: 1.2 }
+]);
+
+export const WIND_POINTS_PER_METER_PER_SECOND = 15;
+
+export const PLACEMENT_POINTS = Object.freeze([
+  100, 80, 60, 50, 45, 40, 36, 32, 29, 26,
+  24, 22, 20, 18, 16, 15, 14, 13, 12, 11,
+  10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+]);
+
+export const COMPETITION_PRIZES = Object.freeze([
+  20000, 18000, 15000, 12000, 10000, 9000, 8600, 8200, 7800, 7400,
+  7000, 6700, 6400, 6100, 5800, 5500, 5200, 4900, 4600, 4300,
+  4000, 3600, 3200, 2800, 2400, 2000, 1500, 1200, 1000, 500
+]);
+
+export const LIVE_TIMELINE = Object.freeze([
+  { at: 0, fields: ["startNumber", "name", "nationality"] },
+  { at: 10, fields: ["wind"] },
+  { at: 15, fields: ["windPoints"] },
+  { at: 20, fields: ["distance"] },
+  { at: 25, fields: ["distancePoints"] },
+  { at: 32, fields: ["judgeA"] },
+  { at: 34, fields: ["judgeB"] },
+  { at: 36, fields: ["judgeC"] },
+  { at: 38, fields: ["judgeD"] },
+  { at: 40, fields: ["judgeE"] },
+  { at: 45, fields: ["judgeTotal"] },
+  { at: 50, fields: ["totalPoints", "rank", "commentary", "nextAthlete"] }
+]);
+
+export const RANDOM_EVENT_RULES = Object.freeze({
+  ankle_sprain: {
+    maxOccurrences: 2, withinSeasons: 3, absenceWeekends: 1,
+    moraleChange: -1.00, formChange: -1.00
+  },
+  quadriceps_strain: {
+    maxOccurrences: 1, withinSeasons: 3, absenceWeekends: 2,
+    moraleChange: -2.00, formChange: -2.00
+  },
+  acl_tear: {
+    minOccurrences: 1, maxOccurrences: 2, withinCareer: true,
+    absenceWeekends: 4, moraleChange: -3.00, formChange: -3.00
+  },
+  trainer_argument: {
+    maxOccurrences: 1, withinSeasons: 2,
+    moraleChange: -1.50, formChange: -1.50
+  },
+  lost_equipment: {
+    maxOccurrences: 1, withinSeasons: 3, formChange: -1.00
+  },
+  sponsor_payment: {
+    maxOccurrences: 1, withinSeasons: 2,
+    balanceChange: 25000, moraleChange: 2.00
+  }
+});
+
+export function getDistancePointsPerMeter(kPoint) {
+  const k = Number(kPoint);
+  const rule = DISTANCE_POINT_RATES.find((entry) => k >= entry.minK && k <= entry.maxK);
+  if (!rule) throw new RangeError("Punkt K nie należy do obsługiwanego zakresu skoczni.");
+  return rule.pointsPerMeter;
+}
+
+export function calculateDistancePoints(kPoint, distance) {
+  const k = Number(kPoint);
+  const meters = Number(distance);
+  if (!Number.isFinite(meters) || meters < 0) {
+    throw new RangeError("Odległość musi być nieujemną liczbą.");
+  }
+  return Number((60 + (meters - k) * getDistancePointsPerMeter(k)).toFixed(1));
+}
+
+export function calculateWindPoints(wind) {
+  const value = Number(wind);
+  if (!Number.isFinite(value) || value < -2 || value > 2) {
+    throw new RangeError("Wiatr musi mieścić się w zakresie od -2.0 do +2.0 m/s.");
+  }
+  if (Math.abs(value * 10 - Math.round(value * 10)) > 1e-8) {
+    throw new RangeError("Wiatr musi być podany z dokładnością do 0.1 m/s.");
+  }
+  return Number((value * WIND_POINTS_PER_METER_PER_SECOND).toFixed(1));
+}
+
+export function getPlacementPoints(position) {
+  const place = Number(position);
+  if (!Number.isInteger(place) || place < 1 || place > PLACEMENT_POINTS.length) return 0;
+  return PLACEMENT_POINTS[place - 1];
+}
+
+export function getCompetitionPrize(position) {
+  const place = Number(position);
+  if (!Number.isInteger(place) || place < 1 || place > COMPETITION_PRIZES.length) return 0;
+  return COMPETITION_PRIZES[place - 1];
+}
+
+export function getFormBonusPercent(level) {
+  if (!(level in FORM_BONUS_PERCENT)) throw new RangeError("Nieznany poziom formy.");
+  return FORM_BONUS_PERCENT[level];
+}
+
+export function getMoraleBonusPercent(level) {
+  const value = Number(level);
+  if (!Number.isInteger(value) || !(value in MORALE_BONUS_PERCENT)) {
+    throw new RangeError("Morale musi być jednym z poziomów od 1 do 7.");
+  }
+  return MORALE_BONUS_PERCENT[value];
+}
+
+export function getVisibleLiveFields(elapsedSeconds) {
+  const seconds = Math.max(0, Math.min(60, Number(elapsedSeconds) || 0));
+  return LIVE_TIMELINE
+    .filter((entry) => entry.at <= seconds)
+    .flatMap((entry) => entry.fields);
+}
