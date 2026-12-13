@@ -13,26 +13,26 @@ const skillNames = {
 };
 
 const levels = [
-  { step: 2, name: "Beznadziejny" },
-  { step: 4, name: "Tragiczny" },
-  { step: 6, name: "Mizerny" },
-  { step: 8, name: "Fatalny" },
-  { step: 10, name: "Nędzny" },
-  { step: 13, name: "Kiepski" },
-  { step: 16, name: "Słaby" },
-  { step: 19, name: "Przeciętny" },
-  { step: 22, name: "Zadowalający" },
-  { step: 25, name: "Obiecujący" },
-  { step: 29, name: "Solidny" },
-  { step: 33, name: "Finezyjny" },
-  { step: 37, name: "Zdumiewający" },
-  { step: 41, name: "Znakomity" },
-  { step: 45, name: "Fantastyczny" },
-  { step: 50, name: "Mistrzowski" },
-  { step: 55, name: "Nadzwyczajny" },
-  { step: 60, name: "Nieziemski" },
-  { step: 65, name: "Genialny" },
-  { step: 70, name: "Perfekcyjny" }
+  { value: 1, name: "Beznadziejny" },
+  { value: 2, name: "Tragiczny" },
+  { value: 3, name: "Mizerny" },
+  { value: 4, name: "Fatalny" },
+  { value: 5, name: "Nędzny" },
+  { value: 6, name: "Kiepski" },
+  { value: 7, name: "Słaby" },
+  { value: 8, name: "Przeciętny" },
+  { value: 9, name: "Zadowalający" },
+  { value: 10, name: "Obiecujący" },
+  { value: 11, name: "Solidny" },
+  { value: 12, name: "Finezyjny" },
+  { value: 13, name: "Zdumiewający" },
+  { value: 14, name: "Znakomity" },
+  { value: 15, name: "Fantastyczny" },
+  { value: 16, name: "Mistrzowski" },
+  { value: 17, name: "Nadzwyczajny" },
+  { value: 18, name: "Nieziemski" },
+  { value: 19, name: "Genialny" },
+  { value: 20, name: "Perfekcyjny" }
 ];
 
 function showMessage(text, isError = false) {
@@ -40,10 +40,10 @@ function showMessage(text, isError = false) {
   message.style.color = isError ? "#a00000" : "#176b27";
 }
 
-function levelName(step) {
+function levelName(value) {
   let current = "Początkowy";
   for (const level of levels) {
-    if (step < level.step) break;
+    if (value < level.value) break;
     current = level.name;
   }
   return current;
@@ -66,7 +66,7 @@ function renderPlayer(player) {
     const value = Number(player[`skill_${key}`]);
     const step = Number(player[`training_${key}_step`] || 0);
     document.querySelector(`#training-value-${key}`).textContent = value.toFixed(2);
-    document.querySelector(`#training-level-${key}`).textContent = levelName(step);
+    document.querySelector(`#training-level-${key}`).textContent = levelName(value);
     document.querySelector(`#training-step-${key}`).textContent = `${step} / 70`;
   }
 
