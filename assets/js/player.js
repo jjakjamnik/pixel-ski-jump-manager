@@ -17,12 +17,13 @@ function updateProfileTable(player) {
   const heading = rows.find((row) => row.textContent.includes("Zawodnik:"));
   if (heading) {
     const cell = heading.querySelector("td");
-    if (cell) cell.textContent = `Zawodnik: ${player.first_name} ${player.last_name} | ID: ${player.id}`;
+    if (cell) cell.textContent = `Zawodnik: ${player.first_name} ${player.last_name}`;
   }
 
   const values = {
     "Imię:": player.first_name,
     "Nazwisko:": player.last_name,
+    "ID:": String(player.id),
     "Wiek:": String(player.age),
     "Doświadczenie:": "—",
     "Morale:": "—",
