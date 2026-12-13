@@ -1,11 +1,15 @@
 import { supabase } from "./supabase-client.js";
 import { GEAR_ITEMS, GEAR_LEVEL_BONUSES } from "./gear.js";
 
-const itemKey = document.body.dataset.gearItem;
+const itemKey = document.body?.dataset?.gearItem;
 const item = GEAR_ITEMS.find((entry) => entry.key === itemKey);
-const content = document.querySelector("#TRESC .ZAWARTOSC");
+const header = document.getElementById("TRESC_NAGLOWEK");
+const content = header?.nextElementSibling?.classList.contains("ZAWARTOSC")
+  ? header.nextElementSibling
+  : null;
 
-const formatMoney = (amount) => `${new Intl.NumberFormat("pl-PL").format(Number(amount) || 0)}$`;
+const formatMoney = (amount) =>
+  `${new Intl.NumberFormat("pl-PL").format(Number(amount) || 0)}$`;
 
 function createPanel() {
   const panel = document.createElement("section");
@@ -27,29 +31,44 @@ function createPanel() {
 
   panel.append(title, balance, current, message, button);
   content.prepend(panel);
-  return { panel, balance, current, message, button };
+  return { balance, current, message, button };
 }
 
 async function getPlayer() {
-  const { data: { session }, error: sessionError } = await supabase.auth.getSession();
-  if (sessionError || !session?.user) throw new Error("Zaloguj się, aby korzystać ze sklepu.");
+  const { data, error: sessionError } = await supabase.auth.getSession();
+  const session = data?.session;
+  if (sessionError || !session?.user?.id) {
+    throw new Error("Zaloguj się, aby korzystać ze sklepu.");
+  }
 
-  const fields = `balance, ${item.field}`;
-  const { data, error } = await supabase
+  const { data: player, error } = await supabase
     .from("players")
-    .select(fields)
+    .select(`balance,${item.field}`)
     .eq("user_id", session.user.id)
     .single();
 
-  if (error || !data) throw new Error("Nie udało się wczytać konta zawodnika.");
-  return data;
+  if (error || !player) {
+    throw new Error("Nie udało się wczytać konta zawodnika.");
+  }
+  return player;
+}
+
+function hideLegacyPrices() {
+  content.querySelectorAll("tr").forEach((row) => {
+    const cells = [...row.querySelectorAll("td, th")];
+    const isPriceRow = cells.length > 0 && cells.every((cell) =>
+      /\d[\d.\s]*\$/.test(cell.textContent || "")
+    );
+    if (isPriceRow) row.hidden = true;
+  });
 }
 
 function render(state, ui) {
   const balance = Number(state.balance ?? 0);
-  const level = Number(state[item.field] ?? 0);
+  const level = Math.max(0, Math.min(4, Number(state[item.field]) || 0));
   ui.balance.textContent = `Stan konta: ${formatMoney(balance)}`;
-  ui.current.textContent = `Aktualny poziom: ${level} · bonus: +${GEAR_LEVEL_BONUSES[level]}%`;
+  ui.current.textContent =
+    `Aktualny poziom: ${level} · bonus: +${GEAR_LEVEL_BONUSES[level]}%`;
 
   if (level >= 4) {
     ui.message.textContent = "Masz już maksymalny poziom tego elementu.";
@@ -68,55 +87,59 @@ function render(state, ui) {
 }
 
 async function init() {
-  if (!item || !content) return;
+  if (!item || !content) {
+    console.error("Sklep: nie znaleziono konfiguracji elementu lub właściwego obszaru treści.", {
+      itemKey,
+      contentFound: Boolean(content)
+    });
+    return;
+  }
+
   const ui = createPanel();
 
   const refresh = async () => {
     try {
       const state = await getPlayer();
       render(state, ui);
+      // Ukrywamy dawne, nieaktualne ceny dopiero po poprawnym odczycie konta.
+      hideLegacyPrices();
     } catch (error) {
       ui.balance.textContent = "";
       ui.current.textContent = "";
-      ui.message.textContent = error.message;
+      ui.message.textContent = error?.message || "Nie udało się uruchomić sklepu.";
       ui.button.hidden = true;
     }
   };
 
   ui.button.addEventListener("click", async () => {
-    const state = await getPlayer().catch((error) => {
-      ui.message.textContent = error.message;
-      return null;
-    });
-    if (!state) return;
-
-    const currentLevel = Number(state[item.field] ?? 0);
-    if (currentLevel >= 4) return;
-
     ui.button.disabled = true;
     ui.message.textContent = "Przetwarzanie zakupu…";
-    const { error } = await supabase.rpc("purchase_gear", {
-      p_item: itemKey,
-      p_level: currentLevel + 1
-    });
 
-    if (error) {
-      ui.message.textContent = error.message || "Nie udało się kupić wyposażenia.";
+    try {
+      const state = await getPlayer();
+      const currentLevel = Math.max(0, Math.min(4, Number(state[item.field]) || 0));
+      if (currentLevel >= 4) {
+        await refresh();
+        return;
+      }
+
+      const { error } = await supabase.rpc("purchase_gear", {
+        p_item: itemKey,
+        p_level: currentLevel + 1
+      });
+
+      if (error) throw error;
+      ui.message.textContent = "Zakup zakończony pomyślnie.";
       await refresh();
-      return;
+    } catch (error) {
+      ui.message.textContent = error?.message || "Nie udało się kupić wyposażenia.";
+      await refresh();
     }
-
-    ui.message.textContent = "Zakup zakończony pomyślnie.";
-    await refresh();
-  });
-
-  // Stare podpisy cen w statycznej galerii nie są źródłem cen transakcyjnych.
-  content.querySelectorAll("tr").forEach((row) => {
-    const rowText = row.textContent || "";
-    if (rowText.includes("$") && [...rowText].some((char) => char >= "0" && char <= "9")) row.hidden = true;
   });
 
   await refresh();
 }
 
-init();
+init().catch((error) => {
+  console.error("Błąd uruchamiania sklepu:", error);
+});
