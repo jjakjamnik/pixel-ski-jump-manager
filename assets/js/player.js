@@ -89,6 +89,23 @@ function updateProfileTable(player) {
   setText("#player-skill-takeoff", getSkillLevel(player.skill_takeoff));
   setText("#player-skill-landing", getSkillLevel(player.skill_landing));
 
+  const gearItems = [
+    ["helmet", "gear_helmet_level", ".gear-head img[alt=\"Kask\"]", "Kask"],
+    ["goggles", "gear_goggles_level", ".gear-head img[alt=\"Gogle\"]", "Gogle"],
+    ["suit", "gear_suit_level", ".gear-suit img", "Kombinezon"],
+    ["pants", "gear_pants_level", ".gear-pants img", "Spodnie"],
+    ["skis", "gear_skis_level", ".gear-skis img", "Narty"]
+  ];
+  for (const [, field, selector, label] of gearItems) {
+    const image = document.querySelector(selector);
+    if (image) {
+      const level = Number(player[field] ?? 0);
+      image.dataset.gearLevel = String(level);
+      image.title = `${label} — poziom ${level}`;
+      image.setAttribute("aria-label", `${label}, poziom ${level}`);
+    }
+  }
+
   const logout = document.querySelector("#logout-button");
   logout?.addEventListener("click", async (event) => {
     event.preventDefault();
@@ -110,7 +127,7 @@ function updateProfileTable(player) {
 
   const { data: player, error } = await supabase
     .from("players")
-    .select("id, first_name, last_name, age, nationality, skill_technique, skill_takeoff, skill_landing, skill_condition")
+    .select("id, first_name, last_name, age, nationality, skill_technique, skill_takeoff, skill_landing, skill_condition, gear_helmet_level, gear_goggles_level, gear_suit_level, gear_pants_level, gear_skis_level")
     .eq("user_id", session.user.id)
     .single();
 
