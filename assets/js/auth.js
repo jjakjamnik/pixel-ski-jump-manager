@@ -4,6 +4,8 @@ const registerForm = document.querySelector("#register-form");
 const loginForm = document.querySelector("#login-form");
 const message = document.querySelector("#auth-message");
 const modeButton = document.querySelector("#auth-mode-toggle");
+const forgotButton = document.querySelector("#forgot-password");
+const resetForm = document.querySelector("#reset-password-form");
 
 function showMessage(text, isError = false) {
   if (!message) return;
@@ -15,11 +17,70 @@ function showMode(mode) {
   const registering = mode === "register";
   registerForm.hidden = !registering;
   loginForm.hidden = registering;
+  if (resetForm) resetForm.hidden = true;
   modeButton.textContent = registering
     ? "Masz już konto? Zaloguj się"
     : "Nie masz konta? Zarejestruj się";
   showMessage("");
 }
+
+// Link z wiadomości odzyskiwania hasła wraca na stronę główną.
+// Tutaj użytkownik ustawia nowe hasło w osobnym formularzu.
+supabase.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    registerForm.hidden = true;
+    loginForm.hidden = true;
+    resetForm.hidden = false;
+    modeButton.hidden = true;
+    showMessage("Otworzono odzyskiwanie hasła. Ustaw nowe hasło poniżej.");
+  }
+});
+
+forgotButton?.addEventListener("click", async () => {
+  const email = String(loginForm.elements.email.value || "").trim();
+  if (!email) {
+    showMessage("Najpierw wpisz adres e-mail w formularzu logowania.", true);
+    loginForm.elements.email.focus();
+    return;
+  }
+  forgotButton.disabled = true;
+  showMessage("Wysyłanie linku do zmiany hasła...");
+  try {
+    const redirectTo = window.location.origin + "/pixel-ski-jump-manager/";
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+    if (error) throw error;
+    showMessage("Jeśli konto z tym adresem istnieje, wysłaliśmy link do zmiany hasła. Sprawdź też SPAM.");
+  } catch (error) {
+    showMessage(error.message || "Nie udało się wysłać linku.", true);
+  } finally {
+    forgotButton.disabled = false;
+  }
+});
+
+resetForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const password = String(new FormData(resetForm).get("password") || "");
+  if (password.length < 8) {
+    showMessage("Hasło musi mieć co najmniej 8 znaków.", true);
+    return;
+  }
+  const submit = resetForm.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  showMessage("Zapisywanie nowego hasła...");
+  try {
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) throw error;
+    await supabase.auth.signOut();
+    resetForm.hidden = true;
+    modeButton.hidden = false;
+    showMode("login");
+    showMessage("Hasło zostało zmienione. Możesz się teraz zalogować.");
+  } catch (error) {
+    showMessage(error.message || "Nie udało się zmienić hasła.", true);
+  } finally {
+    submit.disabled = false;
+  }
+});
 
 async function ensurePlayerProfile(user) {
   const { data: existing, error: readError } = await supabase
