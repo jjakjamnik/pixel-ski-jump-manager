@@ -10,46 +10,17 @@ const showError = (text) => {
 };
 
 function updateProfileTable(player) {
-  const table = document.querySelector("#TRESC .ZAWARTOSC table");
-  if (!table) return;
-
-  const playerId = document.querySelector("#player-id");
-  if (playerId) playerId.textContent = String(player.id);
-
-  const rows = Array.from(table.querySelectorAll("tr"));
-  const heading = rows.find((row) => row.textContent.includes("Zawodnik:"));
-  if (heading) {
-    const cell = heading.querySelector("td");
-    if (cell) cell.textContent = `Zawodnik: ${player.first_name} ${player.last_name}`;
-  }
-
-  const values = {
-    "Imię:": player.first_name,
-    "Nazwisko:": player.last_name,
-    "ID:": String(player.id),
-    "Wiek:": String(player.age),
-    "Doświadczenie:": "—",
-    "Morale:": "—",
-    "Forma:": "—",
-    "Technika:": "—",
-    "Kondycja:": "—",
-    "Odbicie:": "—",
-    "Lądowanie:": "—"
+  const setText = (selector, value) => {
+    const element = document.querySelector(selector);
+    if (element) element.textContent = value ?? "—";
   };
 
-  rows.forEach((row) => {
-    const cells = Array.from(row.querySelectorAll("td"));
-    const label = cells.find((cell) => Object.prototype.hasOwnProperty.call(values, cell.textContent.trim()));
-    if (label) {
-      const valueCell = cells[cells.indexOf(label) + 1];
-      if (valueCell) valueCell.textContent = values[label.textContent.trim()];
-    }
-
-    if (cells.some((cell) => cell.textContent.trim() === "Narodowość:")) {
-      const valueCell = cells[cells.findIndex((cell) => cell.textContent.trim() === "Narodowość:") + 1];
-      if (valueCell) valueCell.textContent = player.nationality;
-    }
-  });
+  setText("#player-name", `${player.first_name} ${player.last_name}`);
+  setText("#player-first-name", player.first_name);
+  setText("#player-last-name", player.last_name);
+  setText("#player-id", String(player.id).padStart(3, "0"));
+  setText("#player-age", String(player.age));
+  setText("#player-nationality", player.nationality);
 
   const logout = document.querySelector("#logout-button");
   logout?.addEventListener("click", async (event) => {
