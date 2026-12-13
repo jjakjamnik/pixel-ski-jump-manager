@@ -5,6 +5,28 @@ export const POTENTIAL_WEIGHTS = Object.freeze({
   morale: 0.05
 });
 
+export const WEEKLY_GAME_SCHEDULE = Object.freeze([
+  { day: "monday", time: "00:00", event: "weekly_update" },
+  { day: "wednesday", time: "03:00", event: "training" },
+  { day: "friday", time: "16:00", event: "qualifications" },
+  { day: "saturday", time: "16:00", event: "saturday_competition" },
+  { day: "sunday", time: "16:00", event: "sunday_competition" }
+]);
+
+export const COMPETITION_FORMAT = Object.freeze({
+  rosterSize: 72,
+  qualificationAdvances: 50,
+  saturdayStartingField: 50,
+  saturdayFinalRound: 30,
+  sundayStartingField: 50,
+  sundayFinalRound: 30
+});
+
+export const SEASON_LENGTH_WEEKS = 20;
+export const OFFSEASON_LENGTH_WEEKS = 2;
+export const CAREER_START_AGE = 16;
+export const AGE_INCREMENT_PER_SEASON = 1;
+
 export const SKILL_WEIGHTS = Object.freeze({
   technique: 0.15,
   takeoff: 0.15,
