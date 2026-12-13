@@ -17,7 +17,7 @@ function updateProfileTable(player) {
   const heading = rows.find((row) => row.textContent.includes("Zawodnik:"));
   if (heading) {
     const cell = heading.querySelector("td");
-    if (cell) cell.textContent = `Zawodnik: ${player.first_name} ${player.last_name}`;
+    if (cell) cell.textContent = `Zawodnik: ${player.first_name} ${player.last_name} | ID: ${player.id}`;
   }
 
   const values = {
@@ -46,14 +46,6 @@ function updateProfileTable(player) {
       if (valueCell) valueCell.textContent = player.nationality;
     }
   });
-
-  if (heading && !table.querySelector("[data-player-id-row]")) {
-    const idRow = document.createElement("tr");
-    idRow.dataset.playerIdRow = "true";
-    idRow.innerHTML = "<td></td><td style=\"text-align:right\"><b>ID:</b></td><td></td>";
-    idRow.cells[2].textContent = String(player.id);
-    heading.after(idRow);
-  }
 
   const logout = document.querySelector("#logout-button");
   logout?.addEventListener("click", async (event) => {
