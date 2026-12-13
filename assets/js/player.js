@@ -1,4 +1,5 @@
 import { supabase } from "./supabase-client.js";
+import { calculateGearBonus, GEAR_ITEMS } from "./gear.js";
 
 const showError = (text) => {
   const content = document.querySelector("#TRESC .ZAWARTOSC");
@@ -89,13 +90,15 @@ function updateProfileTable(player) {
   setText("#player-skill-takeoff", getSkillLevel(player.skill_takeoff));
   setText("#player-skill-landing", getSkillLevel(player.skill_landing));
 
-  const gearItems = [
-    ["helmet", "gear_helmet_level", ".gear-head img[alt=\"Kask\"]", "Kask"],
-    ["goggles", "gear_goggles_level", ".gear-head img[alt=\"Gogle\"]", "Gogle"],
-    ["suit", "gear_suit_level", ".gear-suit img", "Kombinezon"],
-    ["pants", "gear_pants_level", ".gear-pants img", "Spodnie"],
-    ["skis", "gear_skis_level", ".gear-skis img", "Narty"]
-  ];
+  const gearItems = GEAR_ITEMS.map((item) => [
+    item.key,
+    item.field,
+    item.key === "helmet" ? ".gear-head img[alt=\"Kask\"]" :
+      item.key === "goggles" ? ".gear-head img[alt=\"Gogle\"]" :
+      item.key === "suit" ? ".gear-suit img" :
+      item.key === "pants" ? ".gear-pants img" : ".gear-skis img",
+    item.label
+  ]);
   for (const [, field, selector, label] of gearItems) {
     const image = document.querySelector(selector);
     if (image) {
@@ -104,6 +107,14 @@ function updateProfileTable(player) {
       image.title = `${label} — poziom ${level}`;
       image.setAttribute("aria-label", `${label}, poziom ${level}`);
     }
+  }
+
+  const outfitRating = document.querySelector("#player-gear-rating");
+  if (outfitRating) {
+    const bonus = calculateGearBonus(player);
+    const formatted = bonus.toLocaleString("pl-PL", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    outfitRating.textContent = `+${formatted}%`;
+    outfitRating.setAttribute("aria-label", `Bonus aerodynamiczny stroju: ${formatted} procent`);
   }
 
   const logout = document.querySelector("#logout-button");
