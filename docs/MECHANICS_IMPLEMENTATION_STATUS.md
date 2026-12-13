@@ -27,7 +27,7 @@ Backup przed tym etapem: `backup/przed-wdrozeniem-pozostalych-mechanik-2026-12-1
 
 - Naprawiono `assets/js/player.js`: wcześniejszy plik zawierał sklejone wersje kodu i niepoprawną składnię.
 - Dodano `assets/js/competition-rules.mjs` z jawnymi regułami możliwymi do zakodowania bez zgadywania.
-- Dodano `tests/competition-rules.test.mjs`.
+- Dodano `tests/competition-rules.test.mjs` oraz workflow `.github/workflows/mechanics-tests.yml`.
 - Testy lokalne: 5/5 zaliczonych.
 - Nie wykonano migracji bazy danych dla mechanik 6–15, ponieważ brakuje kilku decyzji wpływających na model danych i sposób naliczania.
 - Nie zmieniano grafik ani układu strony.
