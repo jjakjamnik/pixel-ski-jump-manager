@@ -7,7 +7,9 @@ import {
   getCompetitionPrize,
   getFormBonusPercent,
   getMoraleBonusPercent,
-  getVisibleLiveFields
+  getVisibleLiveFields,
+  RANDOM_EVENT_RULES,
+  MORALE_EVENTS
 } from "../assets/js/competition-rules.mjs";
 
 test("punkty za odległość używają stawek przypisanych do punktu K", () => {
@@ -52,4 +54,16 @@ test("transmisja ujawnia kolejne dane w określonych sekundach", () => {
   assert.ok(getVisibleLiveFields(15).includes("windPoints"));
   assert.ok(!getVisibleLiveFields(49).includes("nextAthlete"));
   assert.ok(getVisibleLiveFields(50).includes("nextAthlete"));
+});
+
+
+test("częstotliwość i skutki zdarzeń losowych odpowiadają ustalonym regułom", () => {
+  assert.equal(RANDOM_EVENT_RULES.ankle_sprain.targetOccurrences, 2);
+  assert.equal(RANDOM_EVENT_RULES.ankle_sprain.withinSeasons, 3);
+  assert.equal(RANDOM_EVENT_RULES.quadriceps_strain.absenceWeekends, 2);
+  assert.equal(RANDOM_EVENT_RULES.acl_tear.minOccurrences, 1);
+  assert.equal(RANDOM_EVENT_RULES.acl_tear.maxOccurrences, 2);
+  assert.equal(RANDOM_EVENT_RULES.trainer_argument.moraleChange, -1);
+  assert.equal(RANDOM_EVENT_RULES.sponsor_payment.balanceChange, 25000);
+  assert.equal(MORALE_EVENTS.qualification_missed, -0.75);
 });
