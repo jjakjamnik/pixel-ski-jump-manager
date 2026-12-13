@@ -109,51 +109,31 @@ setInterval(function() {
 		<div class="ZAWARTOSC">
 		<!--TRESC-->
 		<div class="player-profile">
-  <div class="profile-banner">
-    <img src="../assets/images/dane/narty.png" alt="" />
-    <div>
-      <span class="profile-kicker">PROFIL ZAWODNIKA</span>
-      <h2 id="player-name">Twój zawodnik</h2>
-      <span class="profile-id">ID: <strong id="player-id">—</strong></span>
-    </div>
-  </div>
-
-  <div class="profile-columns">
-    <section class="profile-panel">
-      <h3>Dane podstawowe</h3>
-      <table class="profile-data">
-        <tbody>
-          <tr><th>Imię</th><td id="player-first-name">—</td></tr>
-          <tr><th>Nazwisko</th><td id="player-last-name">—</td></tr>
-          <tr><th>Wiek</th><td id="player-age">—</td></tr>
-          <tr><th>Narodowość</th><td id="player-nationality">—</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="profile-panel">
-      <h3>Umiejętności</h3>
-      <table class="profile-data">
-        <tbody>
-          <tr><th>Technika</th><td>—</td></tr>
-          <tr><th>Odbicie</th><td>—</td></tr>
-          <tr><th>Lądowanie</th><td>—</td></tr>
-          <tr><th>Kondycja</th><td>—</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="profile-panel profile-panel-wide">
-      <h3>Pozostałe statystyki</h3>
-      <table class="profile-data">
-        <tbody>
-          <tr><th>Doświadczenie</th><td>—</td></tr>
-          <tr><th>Morale</th><td>—</td></tr>
-          <tr><th>Forma</th><td>—</td></tr>
-        </tbody>
-      </table>
-    </section>
-  </div>
+  <table class="player-silhouette">
+    <thead>
+      <tr><th colspan="5" id="player-name">Zawodnik</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="gear-empty"></td>
+        <td class="gear-skis" rowspan="12"><img src="../assets/images/dane/narty.png" alt="Narty" /></td>
+        <td class="gear-gap" rowspan="12"></td>
+        <th>Imię:</th>
+        <td id="player-first-name">—</td>
+      </tr>
+      <tr><td class="gear-empty"></td><th>Nazwisko:</th><td id="player-last-name">—</td></tr>
+      <tr><td class="gear-head"><img src="../assets/images/dane/kask.png" alt="Kask" /></td><th>ID:</th><td><span class="player-id" id="player-id">—</span></td></tr>
+      <tr><td class="gear-head"><img src="../assets/images/dane/gogle.png" alt="Gogle" /></td><th>Wiek:</th><td id="player-age">—</td></tr>
+      <tr><td class="gear-suit" rowspan="4"><img src="../assets/images/dane/kombinezon.png" alt="Kombinezon" /></td><th>Narodowość:</th><td id="player-nationality">—</td></tr>
+      <tr><th>Doświadczenie:</th><td>—</td></tr>
+      <tr><th>Morale:</th><td>—</td></tr>
+      <tr><th>Forma:</th><td>—</td></tr>
+      <tr><td class="gear-pants" rowspan="4"><img src="../assets/images/dane/spodnie.png" alt="Spodnie" /></td><th>Technika:</th><td>—</td></tr>
+      <tr><th>Kondycja:</th><td>—</td></tr>
+      <tr><th>Odbicie:</th><td>—</td></tr>
+      <tr><th>Lądowanie:</th><td>—</td></tr>
+    </tbody>
+  </table>
 </div>
 <!--/TRESC-->
 		</div>
