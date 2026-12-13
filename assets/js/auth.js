@@ -103,8 +103,8 @@ registerForm?.addEventListener("submit", async (event) => {
     if (data.session && data.user) {
       await enterGame(data.user);
     } else {
-      showMessage("Konto utworzone. Sprawdź pocztę i potwierdź adres e-mail. Następnie wróć tutaj i zaloguj się.");
       showMode("login");
+      showMessage("Konto utworzone. Sprawdź pocztę i potwierdź adres e-mail. Następnie wróć tutaj i zaloguj się.");
       loginForm.elements.email.value = email;
     }
   } catch (error) {
