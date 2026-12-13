@@ -391,3 +391,39 @@ a img {
   opacity: .6;
   cursor: default;
 }
+
+
+/* Panel zakupu stroju — stylistyka zgodna z oryginalnym sklepem. */
+.shop-purchase-panel {
+  max-width: 540px;
+  margin: 0 auto 14px;
+  padding: 10px;
+  border: 1px solid #777;
+  background: #f4f4f4;
+  color: #222;
+  text-align: center;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+}
+.shop-purchase-panel h3 {
+  margin: 0 0 8px;
+  padding: 5px;
+  background: #000;
+  color: #fff;
+  font-size: 12px;
+}
+.shop-purchase-panel p { margin: 6px 0; }
+.shop-purchase-panel .shop-balance { font-weight: bold; }
+.shop-buy-button {
+  margin-top: 5px;
+  padding: 6px 12px;
+  border: 1px solid #333;
+  background: #515151;
+  color: #fff;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.shop-buy-button:disabled { opacity: .55; cursor: default; }
+.shop-buy-button[hidden] { display: none; }
