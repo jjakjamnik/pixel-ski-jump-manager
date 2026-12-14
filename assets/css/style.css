@@ -880,3 +880,30 @@ body { overflow-x: hidden; }
 /* Dopasowanie górnego paska nawigacji do szerokości ekranu. */
 #LINKI { line-height:1.6; }
 #LINKI ul li { display:inline-block; vertical-align:middle; }
+
+
+/* Sklep: osobne warianty kolorystyczne każdego poziomu wyposażenia. */
+.shop-variant-panel { margin:0 0 14px; padding:12px; border:1px solid #aaa; background:#f4f4f4; color:#222; }
+.shop-variant-panel h2 { margin:-12px -12px 10px; padding:9px 12px; background:#222; color:#fff; font-size:15px; }
+.shop-balance,.shop-current { margin:6px 0; padding:8px; background:#e6e6e6; font-weight:bold; }
+.shop-help { margin:8px 0 12px; color:#555; font-size:12px; line-height:1.5; }
+.shop-message { min-height:20px; color:#8b5200; font-weight:bold; }
+.shop-level-section { margin:14px 0; }
+.shop-level-section h3 { margin:0 0 8px; padding:7px 9px; background:#444; color:#fff; font-size:13px; }
+.shop-level-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.shop-variant-card { display:flex; min-width:0; flex-direction:column; align-items:center; gap:5px; padding:8px 5px; border:1px solid #ccc; background:#fff; text-align:center; }
+.shop-variant-card img { width:auto; max-width:100%; height:76px; object-fit:contain; image-rendering:pixelated; }
+.shop-variant-card strong { font-size:12px; }
+.shop-variant-card small { color:#555; font-size:11px; }
+.shop-variant-card.is-owned { border-color:#7b9b70; background:#f0f6ed; }
+.shop-owned { color:#426b36; font-size:10px; font-weight:bold; }
+.shop-action { width:100%; padding:7px 5px; border:0; background:#333; color:#fff; font-weight:bold; cursor:pointer; }
+.shop-action:disabled { opacity:.45; cursor:not-allowed; }
+.shop-variant-card.is-owned .shop-action { background:#526f49; }
+.skier-figure img.is-color-gear { filter:none !important; mix-blend-mode:normal !important; }
+@media (max-width:560px) {
+  .shop-variant-panel { padding:8px; }
+  .shop-variant-panel h2 { margin:-8px -8px 8px; }
+  .shop-level-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .shop-variant-card img { height:64px; }
+}
