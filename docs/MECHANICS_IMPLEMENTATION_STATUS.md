@@ -126,7 +126,7 @@ Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wc
 - Test transakcyjny: wymuszono pierwsze miejsce gracza w sobotę i niedzielę; poniedziałkowy update wypłacił łącznie 40 000zł, utworzył 2 transakcje i zwiększył saldo testowe z 15 000zł do 55 000zł. Drugie wywołanie wypłaciło 0zł i utworzyło 0 kolejnych transakcji.
 - Test zakończono `ROLLBACK`: saldo gracza, wydarzenia i transakcje pozostały bez zmian.
 - Fan Club: potwierdzona jest stała jednorazowa opłata wejściowa oraz dodatkowa wypłata na koniec sezonu zależna od liczby członków; dokładna kwota opłaty i algorytm przyrostu liczby członków nie są jeszcze zapisane jako wartości liczbowe.
-- System sponsorów wdrożono osobno: fikcyjna baza, losowy termin raz na dwa sezony, wypłata 25 000zł i +2 morale. Fan Club pozostaje do wdrożenia.
+- System sponsorów wdrożono osobno: fikcyjna baza, losowy termin raz na dwa sezony, wypłata 25 000 zł i +2 morale. Fan Club pozostaje do wdrożenia.
 
 ### Mechanika 13 — losowe zdarzenie sponsorskie (14.12.2026)
 - Dodano 15 fikcyjnych sponsorów do tabeli `sponsors`.
@@ -346,6 +346,11 @@ Ta sekcja jest nadrzędna wobec starszych notatek historycznych w tym pliku. Opi
 - Pierwszy tydzień ma zapisane zdarzenia losowe; sponsor gracza jest zaplanowany w sezonie 2, tygodniu 9.
 - Nagrody konkursowe są wypłacane w poniedziałek, z ochroną przed powtórną wypłatą. Sponsor zapewnia 25 000zł i +2 morale.
 - Fan Club: start 0 osób; co 5 punktów Pucharu Świata zdobytych w weekend dochodzi 1 nowy członek (niewykorzystane punkty przechodzą na kolejny weekend). Nowi członkowie są naliczani w poniedziałkowym update. Jednorazowa opłata wynosi 150 zł od nowego fana; zawodnik otrzymuje 150 zł za każdego fana pozyskanego w danym sezonie na koniec sezonu. Profil pokazuje liczbę członków i oczekującą premię. Cała waluta widoczna w profilu i sklepie jest prezentowana jako zł.
+
+### Testy Fan Clubu
+- Test transakcyjny: weekend z 25 punktami PŚ dodał 5 fanów; ponowne uruchomienie poniedziałkowego update nie dodało ich drugi raz.
+- Test wypłaty: 5 nowych fanów dało 750 zł; ponowne wywołanie nie powtórzyło wypłaty.
+- Test zamknięcia sezonu: końcowy weekend został rozliczony, 2 oczekujących fanów dało 300 zł, sezon otrzymał status `completed`, a przejście międzysezonowe zostało zapisane. Wszystkie testy zakończono `ROLLBACK`.
 
 ### Przejście między sezonami
 - Po ukończeniu dokładnie 45 wydarzeń sezon otrzymuje status `completed`; ostatni weekend jest jeszcze rozliczany w Fan Clubie i następuje jednorazowa wypłata 150 zł za każdego nowego członka pozyskanego w sezonie. Następnie zapisuje się koniec 14-dniowej pauzy.
