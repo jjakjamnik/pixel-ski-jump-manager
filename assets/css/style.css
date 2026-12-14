@@ -768,3 +768,84 @@ a img {
   font-size:10px;
 }
 .profile-player-age strong { color:#ffb34d; }
+
+/* Ostatnie szlify przed sezonem testowym — spójność i responsywność całego managera. */
+* { box-sizing: border-box; }
+html { min-width: 320px; }
+body { overflow-x: hidden; }
+#top { width: min(100%, 770px); }
+#BODY { width: calc(100% - 20px); max-width: 750px; }
+#LOGO img { display:block; width:auto; max-width:100%; height:auto; margin:0 auto; }
+#MENU, #TRESC { min-width:0; }
+#MENU .ZAWARTOSC a {
+  display:block;
+  padding:4px 5px;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  border-radius:2px;
+  transition:background-color .15s ease,color .15s ease;
+}
+#MENU .ZAWARTOSC a:hover,
+#MENU .ZAWARTOSC a:focus-visible {
+  color:#fff;
+  background:#707070;
+  outline:none;
+}
+#TRESC .ZAWARTOSC { min-width:0; overflow-wrap:anywhere; }
+#TRESC .ZAWARTOSC img { max-width:100%; height:auto; }
+#TRESC .ZAWARTOSC table { max-width:100%; }
+#LINKI a:focus-visible, #TRESC a:focus-visible, button:focus-visible, select:focus-visible {
+  outline:2px solid #ff9a22;
+  outline-offset:2px;
+}
+#STOPKA { line-height:1.6; }
+.profile-panel, .skier-figure-panel, .live-athlete-card, .shop-purchase-panel {
+  box-shadow:0 2px 5px rgba(0,0,0,.08);
+}
+.profile-panel h2, .skier-figure-panel h2 { letter-spacing:.2px; }
+.profile-gear-item { border:1px solid #d2d2d2; }
+.profile-gear-item img { filter:grayscale(1) contrast(1.08); }
+.training-table tbody tr:hover td,
+.training-table tbody tr:hover th,
+.data-table tbody tr:hover td,
+.data-table tbody tr:hover th { background:#fff; }
+.live-status { border-left:4px solid #ff8a00; }
+.live-athlete-card { border-top:3px solid #ff8a00; }
+.live-score-grid > div { min-width:0; }
+@media (max-width:760px) {
+  #top { width:100%; }
+  #BODY { width:auto; max-width:none; margin:0 6px; }
+  #MENU { width:125px; }
+  #TRESC { width:calc(100% - 125px); }
+  #LINKI ul { display:flex; flex-wrap:wrap; justify-content:center; gap:5px 12px; }
+  #LINKI ul li { margin:0; }
+}
+@media (max-width:560px) {
+  #BODY { margin:0; }
+  #MENU {
+    float:none;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+    width:100%;
+    padding:6px;
+  }
+  #MENU .MENU { display:block; width:auto; min-width:0; }
+  #MENU .NAGLOWEK { margin:0; }
+  #MENU .ZAWARTOSC { margin:0; padding:5px 7px; }
+  #MENU .ZAWARTOSC a { font-size:10px; }
+  #TRESC { float:none; width:100%; }
+  #TRESC .NAGLOWEK { padding:8px 10px; }
+  #TRESC .ZAWARTOSC { padding:10px 8px 22px; }
+  #TRESC .ZAWARTOSC table:not(.live-judges) {
+    display:block;
+    width:100%;
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+  .live-score-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .live-judges { table-layout:fixed; }
+  .live-judges th, .live-judges td { overflow-wrap:anywhere; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; }
+}
