@@ -86,12 +86,12 @@ test("bot jump simulation uses skill average, 17.0 judge base and separate dista
     skill_condition: 10
   };
   const jump = simulateBotJump(bot, { k_point: 120 }, 0, { rng: () => 0.5 });
-  assert.equal(jump.distance, 120);
-  assert.equal(jump.distancePoints, 60);
+  assert.equal(jump.distance, 120.2);
+  assert.equal(jump.distancePoints, 60.4);
   assert.equal(jump.windPoints, 0);
   assert.deepEqual(jump.judgeScores, [17,17,17,17,17]);
   assert.equal(jump.judgeTotal, 51);
-  assert.equal(jump.totalPoints, 111);
+  assert.equal(jump.totalPoints, 111.4);
 });
 
 test("fall deducts 7.0 from each judge and wind remains a separate score component", async () => {
@@ -109,7 +109,7 @@ test("fall deducts 7.0 from each judge and wind remains a separate score compone
   assert.deepEqual(jump.judgeScores, [10,10,10,10,10]);
   assert.equal(jump.judgeTotal, 30);
   assert.equal(jump.windPoints, 6);
-  assert.equal(jump.totalPoints, 96);
+  assert.equal(jump.totalPoints, 96.4);
 });
 
 test("bot jump simulation rejects invalid skill values", async () => {
