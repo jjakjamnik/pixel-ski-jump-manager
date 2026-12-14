@@ -745,3 +745,26 @@ a img {
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+
+/* Dane identyfikacyjne: ID nad imieniem i nazwiskiem, wiek bezpośrednio pod nimi. */
+.profile-player-id {
+  display:inline-block;
+  margin:0 0 5px;
+  padding:4px 8px;
+  background:#171717;
+  color:#ccc;
+  font-size:10px;
+  letter-spacing:.5px;
+}
+.profile-player-id strong {
+  margin-left:4px;
+  color:#ffb34d;
+  letter-spacing:1px;
+}
+.profile-identity-panel .profile-player-age {
+  margin:5px 0 2px;
+  color:#eee;
+  font-size:10px;
+}
+.profile-player-age strong { color:#ffb34d; }
