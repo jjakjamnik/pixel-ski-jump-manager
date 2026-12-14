@@ -36,7 +36,6 @@ const elements = {
   nextNumber: byId("live-next-number"),
   progress: byId("live-progress"),
   clock: byId("live-clock"),
-  jumpPosition: byId("live-jump-position"),
   leaderboardBody: byId("live-leaderboard-body")
 };
 
