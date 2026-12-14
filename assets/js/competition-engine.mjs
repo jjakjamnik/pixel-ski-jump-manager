@@ -52,6 +52,46 @@ export function rankJumpResults(results) {
     .map((result, index) => ({ ...result, place: index + 1 }));
 }
 
+export function rankEventResults(roundOneResults, roundTwoResults) {
+  if (!Array.isArray(roundOneResults) || !Array.isArray(roundTwoResults)) {
+    throw new TypeError("Obie serie muszą być tablicami wyników.");
+  }
+  const firstRound = new Map();
+  for (const result of roundOneResults) {
+    const entryId = result.eventEntryId ?? result.event_entry_id;
+    const startNumber = Number(result.startNumber ?? result.start_number);
+    const totalPoints = Number(result.totalPoints ?? result.total_points);
+    if (entryId == null || !Number.isInteger(startNumber) || startNumber < 1 || !Number.isFinite(totalPoints)) {
+      throw new TypeError("Pierwsza seria zawiera niekompletny wynik.");
+    }
+    if (firstRound.has(String(entryId))) throw new RangeError("Zawodnik ma więcej niż jeden wynik pierwszej serii.");
+    firstRound.set(String(entryId), { startNumber, totalPoints });
+  }
+
+  const finalEntries = new Set();
+  const ranked = roundTwoResults.map((result) => {
+    const entryId = result.eventEntryId ?? result.event_entry_id;
+    const key = String(entryId);
+    const first = firstRound.get(key);
+    const startNumber = Number(result.startNumber ?? result.start_number);
+    const secondRoundPoints = Number(result.totalPoints ?? result.total_points);
+    if (entryId == null || !first || !Number.isFinite(secondRoundPoints)) {
+      throw new TypeError("Druga seria zawiera zawodnika bez wyniku pierwszej serii.");
+    }
+    if (startNumber !== first.startNumber || finalEntries.has(key)) {
+      throw new RangeError("Numery startowe muszą się zgadzać, a zawodnik może wystąpić tylko raz w finale.");
+    }
+    finalEntries.add(key);
+    const eventTotalPoints = Number((first.totalPoints + secondRoundPoints).toFixed(1));
+    return { ...result, startNumber, roundOnePoints:first.totalPoints,
+      roundTwoPoints:secondRoundPoints, eventTotalPoints, totalPoints:eventTotalPoints };
+  });
+
+  return ranked
+    .sort((a,b)=>b.eventTotalPoints-a.eventTotalPoints||a.startNumber-b.startNumber)
+    .map((result,index)=>({...result,place:index+1}));
+}
+
 export function selectAdvancers(results, cutoff) {
   const limit = Number(cutoff);
   if (!Number.isInteger(limit) || limit < 1) throw new RangeError("Limit awansu musi być dodatnią liczbą całkowitą.");
