@@ -934,3 +934,13 @@ body { overflow-x: hidden; }
 .live-leaderboard tbody tr.is-current td:first-child { border-left:3px solid #b87513; }
 .live-leaderboard tbody tr.is-current td:last-child { border-right:3px solid #b87513; }
 .live-commentary { min-height:72px; padding:10px 12px; border-left:4px solid #b87513; background:#f0f0f0; color:#222; line-height:1.55; text-align:left; }
+
+
+/* Pasek informacyjny o kolejności własnego skoku — estetyka sportowej transmisji. */
+.live-player-turn { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:10px 0 14px; padding:12px 15px; border:1px solid #b8c2ca; border-left:5px solid #e6a02b; background:linear-gradient(110deg,#f8fafb,#e8edf1); color:#172b3a; box-shadow:0 2px 6px rgba(15,35,50,.08); }
+.live-player-turn > div { display:flex; flex-direction:column; gap:4px; }
+.live-player-turn-kicker { color:#9a6515; font-size:9px; font-weight:800; letter-spacing:1.5px; }
+.live-player-turn-order { align-items:flex-end; text-align:right; }
+.live-player-turn-order strong { font-size:22px; line-height:1; font-variant-numeric:tabular-nums; }
+.live-player-turn-order span { color:#536574; font-size:11px; font-weight:700; }
+@media (max-width:480px) { .live-player-turn { align-items:flex-start; flex-direction:column; gap:8px; } .live-player-turn-order { align-items:flex-start; text-align:left; } }
