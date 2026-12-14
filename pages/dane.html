@@ -1,152 +1,115 @@
-<!DOCTYPE html 
-	PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="pl" lang="pl">
+<!DOCTYPE html>
+<html lang="pl">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="Description" content="Manager skoków narciarskich" />
-<meta name="Keywords" content="Pixel Art Ski Jumping Manager" />
-<title>Pixel Ski Jump Manager - manager skokow narciarskich online</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="Description" content="Profil zawodnika — Pixel Ski Jump Manager" />
+<title>Profil zawodnika — Pixel Ski Jump Manager</title>
 <link rel="Stylesheet" type="text/css" href="../assets/css/style.css" />
 </head>
 <body>
 <div id="top">
-	<div id="BODY">
-		<div id="LOGO"><!--LOGO--><img src="../assets/images/inne/banner.png" alt="Pixel Ski Jump Manager - manager skokow narciarskich online" /><!--/LOGO--></div>
-		<div id="LINKI">
-		<!--LINKI-->
-			<ul>
-			<li><a href="?">WIADOMOŚCI <font color="#ff8a00"><b>(2)</b></font></a></li>
-			<li><a href="transmisja.html">TRANSMISJA <font color="#ff8a00"><i>(live)</i></font></a></li>
-			<li><a href="?">USTAWIENIA</a></li><br>
-			<div id="czas"></div>
-<script type="text/javascript">
-function getTime() 
-{
-    return (new Date()).toLocaleTimeString();
-}
- 
-document.getElementById('czas').innerHTML = getTime();
- 
-setInterval(function() {
- 
-    document.getElementById('czas').innerHTML = getTime();
-     
-}, 1000);
-</script></li>
-			</ul>
-		<!--/LINKI-->
-		</div>
-		<div id="MENU">
-			<!--MENU-->
-			<div class="MENU">
-				<div class="NAGLOWEK" id="MENU_NAGLOWEK"><!--NAGLOWEK MENU-->Start<!--/NAGLOWEK MENU--></div>
-				<div class="ZAWARTOSC">
-				<!--ZAWARTOSC MENU-->
-					<ul>
-					<li><a href="../index.html">Home »</a></li>
-					<li><a href="podrecznik.html">Podręcznik »</a></li>
-					<li><a href="news.html">News »</a>  <font color="#ff8a00"><b>(2)</b></font> </li>
-					</ul>
-				<!--/ZAWARTOSC MENU-->
-				</div>
-			</div>
-			<!--/MENU-->
-			<!--MENU-->
-			<div class="MENU">
-				<div class="NAGLOWEK" id="MENU_NAGLOWEK"><!--NAGLOWEK MENU-->Zawodnik<!--/NAGLOWEK MENU--></div>
-				<div class="ZAWARTOSC">
-				<!--ZAWARTOSC MENU-->
-					<ul>
-					<li><a href="dane.html">Dane »</a></li>
-					<li><a href="kariera.html">Kariera »</a></li>
-					<li><a href="trening.html">Trening »</a></li>
-					</ul>
-				<!--/ZAWARTOSC MENU-->
-				</div>
-			</div>
-			<!--/MENU-->
-				<!--MENU-->
-			<div class="MENU">
-				<div class="NAGLOWEK" id="MENU_NAGLOWEK"><!--NAGLOWEK MENU-->Świat<!--/NAGLOWEK MENU--></div>
-				<div class="ZAWARTOSC">
-				<!--ZAWARTOSC MENU-->
-					<ul>
-					<li><a href="kalendarz.html">Kalendarz »</a></li>
-					<li><a href="pucharswiata.html">Puchar Świata »</a></li>
-					<li><a href="skocznie.html">Rekordy skoczni »</a></li>
-					</ul>
-				<!--/ZAWARTOSC MENU-->
-				</div>
-			</div>
-			<!--/MENU-->
-			<!--MENU-->
-			<div class="MENU">
-				<div class="NAGLOWEK" id="MENU_NAGLOWEK"><!--NAGLOWEK MENU-->Sklep<!--/NAGLOWEK MENU--></div>
-				<div class="ZAWARTOSC">
-				<!--ZAWARTOSC MENU-->
-					<ul>
-					<li><a href="kombinezon.html">Kombinezon »</a></li>
-					<li><a href="spodnie.html">Spodnie »</a></li>
-					<li><a href="narty.html">Narty »</a></li>
-					<li><a href="kask.html">Kask »</a></li>
-					<li><a href="gogle.html">Gogle »</a></li>
-					</ul>
-<br>
-<br>
-<br>
-<ul>
-<li><a href="dane.html" id="logout-button">Wyloguj się »</a></li>
-					</ul>
-				<!--/ZAWARTOSC MENU-->
-				</div>
-			</div>
-			<!--/MENU-->
-		</div>
-		<div id="TRESC">
-				<div id="TRESC">
-						<div class="NAGLOWEK" id="TRESC_NAGLOWEK"><!--NAGLOWEK MENU-->Zawodnik » Dane<!--/NAGLOWEK MENU--></div>
-		<div class="ZAWARTOSC">
-		<!--TRESC-->
-		<div class="player-profile">
-  <table class="player-silhouette">
-    <thead>
-      <tr><th colspan="5" id="player-name">Zawodnik</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="gear-empty"></td>
-        <td class="gear-skis" rowspan="14"><img src="../assets/images/dane/narty.png" alt="Narty" /></td>
-        <td class="gear-gap" rowspan="13"></td>
-        <th>Imię:</th>
-        <td id="player-first-name">—</td>
-      </tr>
-      <tr><td class="gear-empty"></td><th>Nazwisko:</th><td id="player-last-name">—</td></tr>
-      <tr><td class="gear-head"><img src="../assets/images/dane/kask.png" alt="Kask" /></td><th>ID:</th><td><span class="player-id" id="player-id">—</span></td></tr>
-      <tr><td class="gear-head"><img src="../assets/images/dane/gogle.png" alt="Gogle" /></td><th>Wiek:</th><td id="player-age">—</td></tr>
-      <tr><td class="gear-suit" rowspan="4"><img src="../assets/images/dane/kombinezon.png" alt="Kombinezon" /></td><th>Narodowość:</th><td id="player-nationality">—</td></tr>
-      <tr><th>Sponsor:</th><td id="player-sponsor">Brak</td></tr>
-      <tr><th>Kontuzja:</th><td id="player-injury">Brak</td></tr>
-      <tr><th>Doświadczenie:</th><td>—</td></tr>
-      <tr><th>Morale:</th><td id="player-morale">Dobre</td></tr>
-      <tr><th>Forma:</th><td id="player-form">Średnia</td></tr>
-      <tr><td class="gear-pants" rowspan="4"><img src="../assets/images/dane/spodnie.png" alt="Spodnie" /></td><th>Technika:</th><td id="player-skill-technique">—</td></tr>
-      <tr><th>Kondycja:</th><td id="player-skill-condition">—</td></tr>
-      <tr><th>Odbicie:</th><td id="player-skill-takeoff">—</td></tr>
-      <tr><th>Lądowanie:</th><td id="player-skill-landing">—</td></tr>
-      <tr><th>Bonus stroju:</th><td id="player-gear-rating">0%</td></tr>
-      <tr><th>Stan konta:</th><td id="player-balance">15 000 zł</td></tr>
-      <tr><th>Fan Club:</th><td id="player-fan-club-members">0 osób</td></tr>
-      <tr><th>Premia Fan Clubu:</th><td id="player-fan-club-payout">0 zł</td></tr>
-    </tbody>
-  </table>
-</div>
-<!--/TRESC-->
-		</div>
-		</div>
-		</div>
-		<div id="STOPKA"><!--STOPKA-->&copy; Pixel Ski Jump Manager<!--/STOPKA--></div>
-	</div>
+  <div id="BODY">
+    <div id="LOGO"><a href="../index.html"><img src="../assets/images/inne/banner.png" alt="Pixel Ski Jump Manager" /></a></div>
+    <div id="LINKI"><ul>
+      <li><a href="mailbox.html">WIADOMOŚCI</a></li>
+      <li><a href="transmisja.html">TRANSMISJA</a></li>
+      <li><a href="?">USTAWIENIA</a></li>
+    </ul></div>
+    <div id="MENU">
+      <div class="MENU"><div class="NAGLOWEK">Start</div><div class="ZAWARTOSC"><ul>
+        <li><a href="../index.html">Home »</a></li><li><a href="podrecznik.html">Podręcznik »</a></li><li><a href="news.html">News »</a></li>
+      </ul></div></div>
+      <div class="MENU"><div class="NAGLOWEK">Zawodnik</div><div class="ZAWARTOSC"><ul>
+        <li><a href="dane.html">Dane »</a></li><li><a href="kariera.html">Kariera »</a></li><li><a href="trening.html">Trening »</a></li>
+      </ul></div></div>
+      <div class="MENU"><div class="NAGLOWEK">Świat</div><div class="ZAWARTOSC"><ul>
+        <li><a href="kalendarz.html">Kalendarz »</a></li><li><a href="pucharswiata.html">Puchar Świata »</a></li><li><a href="skocznie.html">Rekordy skoczni »</a></li>
+      </ul></div></div>
+      <div class="MENU"><div class="NAGLOWEK">Sklep</div><div class="ZAWARTOSC"><ul>
+        <li><a href="kombinezon.html">Kombinezon »</a></li><li><a href="spodnie.html">Spodnie »</a></li><li><a href="narty.html">Narty »</a></li><li><a href="kask.html">Kask »</a></li><li><a href="gogle.html">Gogle »</a></li>
+      </ul><ul class="menu-logout"><li><a href="dane.html" id="logout-button">Wyloguj się »</a></li></ul></div></div>
+    </div>
+    <main id="TRESC">
+      <div class="NAGLOWEK">Zawodnik » Dane</div>
+      <div class="ZAWARTOSC">
+        <div class="player-profile">
+          <section class="profile-identity">
+            <div class="profile-identity-copy">
+              <p class="profile-eyebrow">PROFIL ZAWODNIKA</p>
+              <h1 id="player-name">Zawodnik</h1>
+              <p class="profile-country" id="player-nationality">—</p>
+            </div>
+            <div class="profile-identity-meta">
+              <div><span>Numer zawodnika</span><strong class="player-id" id="player-id">—</strong></div>
+              <div><span>Wiek</span><strong id="player-age">—</strong></div>
+            </div>
+          </section>
+
+          <div class="profile-layout">
+            <section class="profile-panel profile-equipment">
+              <h2>Wyposażenie</h2>
+              <p class="profile-panel-note">Aktualny poziom elementów stroju</p>
+              <div class="profile-gear-grid">
+                <div class="profile-gear-item gear-head"><img src="../assets/images/dane/kask.png" alt="Kask" /><span>Kask</span></div>
+                <div class="profile-gear-item gear-head"><img src="../assets/images/dane/gogle.png" alt="Gogle" /><span>Gogle</span></div>
+                <div class="profile-gear-item gear-suit"><img src="../assets/images/dane/kombinezon.png" alt="Kombinezon" /><span>Kombinezon</span></div>
+                <div class="profile-gear-item gear-pants"><img src="../assets/images/dane/spodnie.png" alt="Spodnie" /><span>Spodnie</span></div>
+                <div class="profile-gear-item gear-skis"><img src="../assets/images/dane/narty.png" alt="Narty" /><span>Narty</span></div>
+              </div>
+              <div class="profile-bonus-line"><span>Bonus aerodynamiczny stroju</span><strong id="player-gear-rating">0%</strong></div>
+            </section>
+
+            <div class="profile-side">
+              <section class="profile-panel">
+                <h2>Informacje</h2>
+                <dl class="profile-facts">
+                  <div><dt>Imię</dt><dd id="player-first-name">—</dd></div>
+                  <div><dt>Nazwisko</dt><dd id="player-last-name">—</dd></div>
+                  <div><dt>Sponsor</dt><dd id="player-sponsor">Brak</dd></div>
+                  <div><dt>Kontuzja</dt><dd id="player-injury">Brak</dd></div>
+                </dl>
+              </section>
+              <section class="profile-panel">
+                <h2>Dyspozycja</h2>
+                <dl class="profile-facts">
+                  <div><dt>Forma</dt><dd id="player-form">Średnia</dd></div>
+                  <div><dt>Morale</dt><dd id="player-morale">Dobre</dd></div>
+                </dl>
+              </section>
+            </div>
+          </div>
+
+          <section class="profile-panel profile-skills-panel">
+            <h2>Umiejętności</h2>
+            <table class="data-table profile-skills-table">
+              <thead><tr><th>Umiejętność</th><th>Aktualny poziom</th></tr></thead>
+              <tbody>
+                <tr><th>Technika</th><td id="player-skill-technique">—</td></tr>
+                <tr><th>Odbicie</th><td id="player-skill-takeoff">—</td></tr>
+                <tr><th>Lądowanie</th><td id="player-skill-landing">—</td></tr>
+                <tr><th>Kondycja</th><td id="player-skill-condition">—</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <div class="profile-bottom-grid">
+            <section class="profile-panel">
+              <h2>Finanse</h2>
+              <div class="profile-stat-highlight"><span>Stan konta</span><strong id="player-balance">15 000 zł</strong></div>
+            </section>
+            <section class="profile-panel">
+              <h2>Fan Club</h2>
+              <div class="profile-stat-highlight"><span>Członkowie</span><strong id="player-fan-club-members">0 osób</strong></div>
+              <div class="profile-stat-row"><span>Premia na koniec sezonu</span><strong id="player-fan-club-payout">0 zł</strong></div>
+              <p class="profile-panel-note">Fan Club nie wpływa na morale ani wyniki sportowe.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="STOPKA">© Pixel Ski Jump Manager</div>
+  </div>
 </div>
 <script type="module" src="../assets/js/player.js"></script>
 </body>
