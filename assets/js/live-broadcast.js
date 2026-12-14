@@ -44,7 +44,7 @@ let latestState = null;
 let serverOffsetMs = 0;
 let commentaryKey = "";
 let commentaryStepKey = "";
-let completedStartNumber = null;
+let highlightedStartNumber = null;
 let pollInProgress = false;
 let playerTurnEventId = null;
 let playerTurnStartNumber = null;
@@ -181,7 +181,7 @@ function renderLeaderboard(rows) {
   }
   for (const result of rows) {
     const row = document.createElement('tr');
-    if (completedStartNumber != null && Number(completedStartNumber) === Number(result.start_number)) row.classList.add('is-current');
+    if (highlightedStartNumber != null && Number(highlightedStartNumber) === Number(result.start_number)) row.classList.add('is-current');
     const values = [String(result.place) + '.', result.start_number, [result.first_name, result.last_name].filter(Boolean).join(' '), result.nationality || '—', result.distance_m == null ? '—' : `${formatNumber(result.distance_m)} m`, `${formatNumber(result.total_points)} pkt`];
     for (const value of values) {
       const cell = document.createElement('td');
@@ -246,7 +246,7 @@ function renderStatus(state) {
   const current = state.current;
   const key = `${state.round.id}:${state.round.jump_number}`;
   const newJump = key !== commentaryKey;
-  if (newJump) { resetJumpFields(); commentaryKey = key; }
+  if (newJump) { resetJumpFields(); commentaryKey = key; highlightedStartNumber = null; }
   setText(elements.startNumber, current.start_number);
   setText(elements.athleteName, [current.first_name, current.last_name].filter(Boolean).join(" "));
   setText(elements.nationality, current.nationality || "—");
@@ -267,8 +267,8 @@ function renderStatus(state) {
   setText(elements.eventTotalPoints, current.event_total_points == null ? "—" : `${formatNumber(current.event_total_points)} pkt`);
   setText(elements.place, current.place == null ? "—" : `${current.place}. miejsce`);
 
-  if (current.total_points != null && current.judge_total != null) {
-    completedStartNumber = current.start_number;
+  if (current.total_points != null && current.judge_total != null && Number(state.round.seconds_in_jump ?? 0) >= 29) {
+    highlightedStartNumber = Number(current.start_number);
   }
 
   if (current.fell === true) {
