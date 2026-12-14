@@ -34,77 +34,37 @@
       <div class="NAGLOWEK">Zawodnik » Dane</div>
       <div class="ZAWARTOSC">
         <div class="player-profile">
-          <section class="profile-identity">
-            <div class="profile-identity-copy">
-              <p class="profile-eyebrow">PROFIL ZAWODNIKA</p>
-              <h1 id="player-name">Zawodnik</h1>
-              <p class="profile-country" id="player-nationality">—</p>
-            </div>
-            <div class="profile-identity-meta">
-              <div><span>Numer zawodnika</span><strong class="player-id" id="player-id">—</strong></div>
-              <div><span>Wiek</span><strong id="player-age">—</strong></div>
-            </div>
-          </section>
-
-          <div class="profile-layout">
-            <section class="profile-panel profile-equipment">
-              <h2>Wyposażenie</h2>
-              <p class="profile-panel-note">Aktualny poziom elementów stroju</p>
-              <div class="profile-gear-grid">
-                <div class="profile-gear-item gear-head"><img src="../assets/images/dane/kask.png" alt="Kask" /><span>Kask</span></div>
-                <div class="profile-gear-item gear-head"><img src="../assets/images/dane/gogle.png" alt="Gogle" /><span>Gogle</span></div>
-                <div class="profile-gear-item gear-suit"><img src="../assets/images/dane/kombinezon.png" alt="Kombinezon" /><span>Kombinezon</span></div>
-                <div class="profile-gear-item gear-pants"><img src="../assets/images/dane/spodnie.png" alt="Spodnie" /><span>Spodnie</span></div>
-                <div class="profile-gear-item gear-skis"><img src="../assets/images/dane/narty.png" alt="Narty" /><span>Narty</span></div>
-              </div>
-              <div class="profile-bonus-line"><span>Bonus aerodynamiczny stroju</span><strong id="player-gear-rating">0%</strong></div>
-            </section>
-
-            <div class="profile-side">
-              <section class="profile-panel">
-                <h2>Informacje</h2>
-                <dl class="profile-facts">
-                  <div><dt>Imię</dt><dd id="player-first-name">—</dd></div>
-                  <div><dt>Nazwisko</dt><dd id="player-last-name">—</dd></div>
-                  <div><dt>Sponsor</dt><dd id="player-sponsor">Brak</dd></div>
-                  <div><dt>Kontuzja</dt><dd id="player-injury">Brak</dd></div>
-                </dl>
-              </section>
-              <section class="profile-panel">
-                <h2>Dyspozycja</h2>
-                <dl class="profile-facts">
-                  <div><dt>Forma</dt><dd id="player-form">Średnia</dd></div>
-                  <div><dt>Morale</dt><dd id="player-morale">Dobre</dd></div>
-                </dl>
-              </section>
-            </div>
-          </div>
-
-          <section class="profile-panel profile-skills-panel">
-            <h2>Umiejętności</h2>
-            <table class="data-table profile-skills-table">
-              <thead><tr><th>Umiejętność</th><th>Aktualny poziom</th></tr></thead>
-              <tbody>
-                <tr><th>Technika</th><td id="player-skill-technique">—</td></tr>
-                <tr><th>Odbicie</th><td id="player-skill-takeoff">—</td></tr>
-                <tr><th>Lądowanie</th><td id="player-skill-landing">—</td></tr>
-                <tr><th>Kondycja</th><td id="player-skill-condition">—</td></tr>
-              </tbody>
-            </table>
-          </section>
-
-          <div class="profile-bottom-grid">
-            <section class="profile-panel">
-              <h2>Finanse</h2>
-              <div class="profile-stat-highlight"><span>Stan konta</span><strong id="player-balance">15 000 zł</strong></div>
-            </section>
-            <section class="profile-panel">
-              <h2>Fan Club</h2>
-              <div class="profile-stat-highlight"><span>Członkowie</span><strong id="player-fan-club-members">0 osób</strong></div>
-              <div class="profile-stat-row"><span>Premia na koniec sezonu</span><strong id="player-fan-club-payout">0 zł</strong></div>
-              <p class="profile-panel-note">Fan Club nie wpływa na morale ani wyniki sportowe.</p>
-            </section>
-          </div>
+          <table class="player-silhouette">
+            <thead>
+              <tr><th colspan="5" id="player-name">Zawodnik</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="gear-empty"></td>
+                <td class="gear-skis" rowspan="17"><img src="../assets/images/dane/narty.png" alt="Narty" /></td>
+                <td class="gear-gap" rowspan="16"></td>
+                <th>Imię:</th>
+                <td id="player-first-name">—</td>
+              </tr>
+              <tr><td class="gear-empty"></td><th>Nazwisko:</th><td id="player-last-name">—</td></tr>
+              <tr><td class="gear-head"><img src="../assets/images/dane/kask.png" alt="Kask" /></td><th>Numer zawodnika:</th><td><span class="player-id" id="player-id">—</span></td></tr>
+              <tr><td class="gear-head"><img src="../assets/images/dane/gogle.png" alt="Gogle" /></td><th>Wiek:</th><td id="player-age">—</td></tr>
+              <tr><td class="gear-suit" rowspan="4"><img src="../assets/images/dane/kombinezon.png" alt="Kombinezon" /></td><th>Narodowość:</th><td id="player-nationality">—</td></tr>
+              <tr><th>Sponsor:</th><td id="player-sponsor">Brak</td></tr>
+              <tr><th>Kontuzja:</th><td id="player-injury">Brak</td></tr>
+              <tr><th>Morale:</th><td id="player-morale">Dobre</td></tr>
+              <tr><th>Forma:</th><td id="player-form">Średnia</td></tr>
+              <tr><td class="gear-pants" rowspan="4"><img src="../assets/images/dane/spodnie.png" alt="Spodnie" /></td><th>Technika:</th><td id="player-skill-technique">—</td></tr>
+              <tr><th>Kondycja:</th><td id="player-skill-condition">—</td></tr>
+              <tr><th>Odbicie:</th><td id="player-skill-takeoff">—</td></tr>
+              <tr><th>Lądowanie:</th><td id="player-skill-landing">—</td></tr>
+              <tr><th>Bonus aerodynamiczny stroju:</th><td id="player-gear-rating">0%</td></tr>
+              <tr><th>Stan konta:</th><td id="player-balance">15 000 zł</td></tr>
+              <tr><th>Fan Club:</th><td id="player-fan-club-members">0 osób</td></tr>
+              <tr><th>Premia Fan Clubu:</th><td id="player-fan-club-payout">0 zł</td></tr>
+            </tbody>
+          </table>
+          <p class="profile-panel-note">Fan Club nie wpływa na morale ani wyniki sportowe.</p>
         </div>
       </div>
     </main>
