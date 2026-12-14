@@ -1,8 +1,8 @@
 const OPENING_TEMPLATES = Object.freeze([
-  "{firstName} {lastName}, {age}-letni reprezentant kraju {nationality}, kończy właśnie swój skok.",
-  "Teraz na belce {firstName} {lastName}. Ma {age} lat i reprezentuje {nationality}.",
-  "Przed nami próba {firstName} {lastName} z reprezentacji {nationality}.",
-  "{firstName} {lastName} pokazuje dziś, na co go stać. To zawodnik w wieku {age} lat, reprezentujący {nationality}."
+  "{firstName} {lastName}, {age} lat. Reprezentacja: {nationality}.",
+  "Teraz na belce {firstName} {lastName}. Wiek zawodnika: {age} lat, narodowość: {nationality}.",
+  "Przed nami próba {firstName} {lastName}. Zawodnik ma {age} lat, a jego kraj to {nationality}.",
+  "{firstName} {lastName} jest gotowy do skoku. Ma {age} lat i reprezentuje kraj {nationality}."
 ]);
 
 const PODIUM_TEMPLATES = Object.freeze([
@@ -47,13 +47,21 @@ function requiredText(value, fallback) {
   return text || fallback;
 }
 
+function pluralWins(count) {
+  if (count === 1) return "zwycięstwo";
+  const lastTwo = count % 100;
+  const last = count % 10;
+  return last >= 2 && last <= 4 && !(lastTwo >= 12 && lastTwo <= 14)
+    ? "zwycięstwa"
+    : "zwycięstw";
+}
+
 export function generateLiveCommentary(context = {}, options = {}) {
   const rng = options.rng ?? Math.random;
   if (typeof rng !== "function") throw new TypeError("Generator losowy musi być funkcją.");
 
   const firstName = requiredText(context.firstName ?? context.first_name, "Zawodnik");
   const lastName = requiredText(context.lastName ?? context.last_name, "");
-  const fullName = [firstName, lastName].filter(Boolean).join(" ");
   const ageValue = Number(context.age);
   const age = Number.isInteger(ageValue) && ageValue > 0 ? ageValue : "—";
   const nationality = requiredText(context.nationality, "nieznany kraj");
@@ -78,17 +86,16 @@ export function generateLiveCommentary(context = {}, options = {}) {
 
   const parts = [
     opening.replaceAll("{firstName}", firstName)
-      .replaceAll("{lastName}", lastName || "")
+      .replaceAll("{lastName}", lastName)
       .replaceAll("{age}", String(age))
       .replaceAll("{nationality}", nationality)
-      .replace(/\\s+,/g, ",").replace(/\\s+\\./g, "."),
+      .replace(/\s+,/g, ",")
+      .replace(/\s+\./g, ".")
   ];
 
   const wins = Number(context.worldCupWins ?? context.world_cup_wins ?? 0);
   if (Number.isInteger(wins) && wins > 0) {
-    parts.push(wins === 1
-      ? "Ma już na koncie zwycięstwo w Pucharze Świata."
-      : `Ma już na koncie ${wins} zwycięstw w Pucharze Świata.`);
+    parts.push(`Ma już na koncie ${wins} ${pluralWins(wins)} w Pucharze Świata.`);
   }
 
   const previousPlace = Number(context.lastPlace ?? context.last_place);
@@ -100,7 +107,7 @@ export function generateLiveCommentary(context = {}, options = {}) {
 
   parts.push(performance
     .replaceAll("{firstName}", firstName)
-    .replaceAll("{lastName}", lastName || "")
+    .replaceAll("{lastName}", lastName)
     .replaceAll("{distance}", distance)
     .replaceAll("{points}", points)
     .replaceAll("{place}", String(place))
