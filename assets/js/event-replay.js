@@ -70,7 +70,7 @@ async function init(){
  if(!eventId){text("event-results-meta","Brak identyfikatora wydarzenia.");return;}
  const {data,error}=await supabase.rpc("get_public_competition_event_replay",{p_event_id:eventId});
  if(error){text("event-results-meta","Nie udało się pobrać wyników wydarzenia.");console.error(error);return;}
- if(!data?.length){text("event-results-meta","Wyniki będą dostępne po zakończeniu zawodów i zapisaniu wszystkich serii.");$("event-results-body").innerHTML='<tr><td colspan="12">Brak zapisanych wyników.</td></tr>';return;}
+ if(!data?.length){text("event-results-meta","Wyniki będą dostępne po zakończeniu zawodów i zapisaniu wszystkich serii.");$("event-results-body").innerHTML='<tr><td colspan="4">Brak zapisanych wyników.</td></tr>';return;}
  state.jumps=data.map(r=>({...r,start_number:Number(r.start_number),round_number:Number(r.round_number)}));
  const {data:calendar}=await supabase.rpc("get_public_season_calendar",{p_season_number:null});
  const event=calendar?.find(item=>item.event_id===eventId);
