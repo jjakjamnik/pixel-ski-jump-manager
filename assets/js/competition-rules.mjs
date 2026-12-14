@@ -22,7 +22,7 @@ export const COMPETITION_FORMAT = Object.freeze({
   sundayFinalRound: 30
 });
 
-export const SEASON_LENGTH_WEEKS = 20;
+export const SEASON_LENGTH_WEEKS = 15;
 export const OFFSEASON_LENGTH_WEEKS = 2;
 export const SEASON_START_DATE = "2026-12-18";
 export const COMPETITION_START_TIME = "16:00";
