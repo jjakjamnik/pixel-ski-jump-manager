@@ -1,0 +1,54 @@
+import { supabase } from "./supabase-client.js";
+import { generateLiveCommentarySegment } from "./live-commentary.mjs";
+const $=id=>document.getElementById(id),eventId=new URLSearchParams(location.search).get("event");
+const flags={"Polska":"🇵🇱","Czechy":"🇨🇿","Niemcy":"🇩🇪","Austria":"🇦🇹","Francja":"🇫🇷","Japonia":"🇯🇵","Włochy":"🇮🇹","Rosja":"🇷🇺","USA":"🇺🇸","Norwegia":"🇳🇴","Słowenia":"🇸🇮","Finlandia":"🇫🇮","Kanada":"🇨🇦"};
+const phases=[[0,"opening"],[3,"approach"],[6,"takeoff"],[9,"flight"],[12,"distance"],[15,"wind"],[18,"style"],[21,"landing"],[24,"judges"],[27,"total"],[29,"ranking"]];
+const state={jumps:[],time:0,playing:false,speed:1,lastFrame:0,commentaryPhase:-1,timer:null};
+const fmt=(v,d=1)=>v==null?"—":Number(v).toLocaleString("pl-PL",{minimumFractionDigits:d,maximumFractionDigits:d});
+const text=(id,value)=>{const el=$(id);if(el)el.textContent=value??"—";};
+const duration=()=>state.jumps.length*30;
+function clock(s){const n=Math.max(0,Math.ceil(s));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
+function renderTable(){
+ const body=$("event-results-body");body.replaceChildren();const latest=new Map();
+ for(const j of state.jumps){const old=latest.get(j.start_number);if(!old||j.round_number>old.round_number)latest.set(j.start_number,j);}
+ const ranked=[...latest.values()].sort((a,b)=>Number(b.event_total_points??b.total_points??0)-Number(a.event_total_points??a.total_points??0)||a.start_number-b.start_number);
+ ranked.forEach((r,i)=>{const tr=document.createElement("tr");const vals=[i+1,r.start_number,r.first_name+" "+r.last_name,(flags[r.nationality]||"🏳️")+" "+(r.nationality||"—"),r.distance_m==null?"—":fmt(r.distance_m)+" m",r.wind_ms==null?"—":fmt(r.wind_ms)+" m/s",fmt(r.distance_points),fmt(r.wind_points),[r.judge_a,r.judge_b,r.judge_c,r.judge_d,r.judge_e].map(v=>fmt(v)).join(" / "),fmt(r.judge_total),fmt(r.event_total_points??r.total_points),r.fell?"UPADEK":"—"];vals.forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});body.append(tr);});
+}
+function renderJump(){
+ if(!state.jumps.length)return;
+ const index=Math.min(state.jumps.length-1,Math.floor(state.time/30)),j=state.jumps[index],sec=Math.floor(state.time%30);
+ text("replay-progress-text",(index+1)+" / "+state.jumps.length+" skoków · seria "+j.round_number);
+ text("replay-clock",clock(30-sec));text("replay-round","SERIA "+j.round_number);text("replay-start-number",j.start_number);
+ text("replay-athlete-name",j.first_name+" "+j.last_name);text("replay-nationality",(flags[j.nationality]||"🏳️")+" "+(j.nationality||"—"));
+ text("replay-wind",sec>=4?fmt(j.wind_ms)+" m/s":"—");text("replay-distance",sec>=10?fmt(j.distance_m)+" m":"—");
+ text("replay-distance-points",sec>=12?fmt(j.distance_points)+" pkt":"—");text("replay-wind-points",sec>=6?fmt(j.wind_points)+" pkt":"—");
+ ["a","b","c","d","e"].forEach((letter,i)=>text("replay-judge-"+letter,sec>=16+i*2?letter.toUpperCase()+" "+fmt(j["judge_"+letter]):letter.toUpperCase()+" —"));
+ text("replay-total-points",sec>=27?fmt(j.event_total_points??j.total_points)+" pkt":"—");
+ const active=phases.filter(p=>sec>=p[0]).at(-1);
+ if(active){const phaseIndex=phases.indexOf(active);if(phaseIndex!==state.commentaryPhase){state.commentaryPhase=phaseIndex;const ctx={...j,firstName:j.first_name,lastName:j.last_name,distance:j.distance_m,distancePoints:j.distance_points,wind:j.wind_ms,windPoints:j.wind_points,judgeTotal:j.judge_total,totalPoints:j.event_total_points??j.total_points};text("replay-commentary",generateLiveCommentarySegment(ctx,active[1]));}}
+ else{state.commentaryPhase=-1;text("replay-commentary","Zawodnik przygotowuje się do skoku.");}
+ if(j.fell&&sec>=27)text("replay-commentary","UPADEK! "+$("replay-commentary").textContent);
+ $("replay-seek").value=String(Math.min(state.jumps.length-1,Math.floor(state.time/30)));
+ const rows=$("event-results-body").rows;for(const row of rows)row.classList.remove("is-replay-current");
+ const match=[...rows].find(row=>Number(row.cells[1]?.textContent)===Number(j.start_number));if(match)match.classList.add("is-replay-current");
+}
+function tick(now){if(!state.playing)return;const delta=Math.max(0,(now-state.lastFrame)/1000);state.lastFrame=now;state.time=Math.min(duration(),state.time+delta*state.speed);if(state.time>=duration()){state.playing=false;$("replay-play").textContent="▶ ODTWÓRZ PONOWNIE";text("replay-state","ZAKOŃCZONA");}renderJump();}
+function start(){if(!state.jumps.length)return;if(state.time>=duration())state.time=0;state.playing=true;state.lastFrame=performance.now();$("replay-play").textContent="Ⅱ PAUZA";text("replay-state","ODTWARZANIE");}
+function pause(){state.playing=false;$("replay-play").textContent="▶ WZNÓW";text("replay-state","WSTRZYMANA");}
+function bind(){
+ $("replay-play").addEventListener("click",()=>state.playing?pause():start());
+ $("replay-restart").addEventListener("click",()=>{state.playing=false;state.time=0;state.commentaryPhase=-1;$("replay-play").textContent="▶ ODTWÓRZ";text("replay-state","GOTOWA");renderJump();});
+ $("replay-speed").addEventListener("change",e=>state.speed=Number(e.target.value)||1);
+ $("replay-seek").addEventListener("input",e=>{state.time=Math.min(duration(),Number(e.target.value)*30);state.commentaryPhase=-1;renderJump();});
+ state.timer=window.setInterval(()=>tick(performance.now()),200);
+}
+async function init(){
+ if(!eventId){text("event-results-meta","Brak identyfikatora wydarzenia.");return;}
+ const {data,error}=await supabase.rpc("get_public_competition_event_replay",{p_event_id:eventId});
+ if(error){text("event-results-meta","Nie udało się pobrać wyników wydarzenia.");console.error(error);return;}
+ if(!data?.length){text("event-results-meta","Wyniki będą dostępne po zakończeniu zawodów i zapisaniu wszystkich serii.");$("event-results-body").innerHTML='<tr><td colspan="12">Brak zapisanych wyników.</td></tr>';return;}
+ state.jumps=data.map(r=>({...r,start_number:Number(r.start_number),round_number:Number(r.round_number)}));
+ text("event-results-meta","Zapisane wydarzenie · "+new Set(state.jumps.map(j=>j.round_number)).size+" serii · "+new Set(state.jumps.map(j=>j.start_number)).size+" zawodników · "+(state.jumps.length*30)+" sekund retransmisji w tempie 1×");
+ $("replay-seek").max=String(Math.max(0,state.jumps.length-1));renderTable();bind();renderJump();
+}
+init();
