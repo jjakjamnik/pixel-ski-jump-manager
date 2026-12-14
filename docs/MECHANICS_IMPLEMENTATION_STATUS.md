@@ -17,7 +17,7 @@ Backup przed tym etapem: `backup/przed-wdrozeniem-pozostalych-mechanik-2026-12-1
 | 8. Weekend / Puchar Świata | Dodano stałe formatu 72 uczestników, 50 kwalifikujących się i 30 w II serii; brak backendu konkursowego i wspólnego zestawu botów/graczy. |
 | 9. Punktacja | Dodano jawne reguły punktów za odległość, wiatr oraz punkty i nagrody za miejsca 1–30. Ocena sędziowska i pełna suma skoku wymagają doprecyzowania. |
 | 10. LIVE | Dodano oś czasu ujawniania informacji w 60-sekundowym skoku; brak podpiętej transmisji do rzeczywistych skoków. |
-| 11. Finanse | Dodano tabelę nagród za miejsca 1–30; brak rozliczania wypłat i systemu fan clubu. |
+| 11. Finanse | Nagrody konkursowe wypłacane automatycznie w poniedziałkowym update; historia transakcji i ochrona przed duplikatami. Fan Club i sponsorzy pozostają do wdrożenia. |
 | 12. Sklep | Wdrożony zakup wyposażenia przez kontrolowaną funkcję bazodanową. |
 | 13. Zdarzenia losowe | Dodano konfigurację częstotliwości i skutków; brak losowania, historii i obsługi kontuzji w zawodach/treningu. |
 | 14. Kalendarz | Istnieje statyczny kalendarz referencyjny; nie jest podłączony do harmonogramu konkursów. |
@@ -98,6 +98,17 @@ Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wc
 - Fan płaci stałą, jednorazową opłatę za dołączenie.
 - Na koniec sezonu zawodnik otrzymuje dodatkową wypłatę zależną od liczby członków Fan Clubu.
 - Nagrody konkursowe są wypłacane podczas cotygodniowego update'u.
+
+### Mechanika 11 — wypłaty nagród konkursowych (14.12.2026)
+- Podczas przygotowania listy startowej system zapisuje, czy dany slot reprezentuje bota, czy gracza. Snapshot jest osobny dla każdego wydarzenia, więc dołączenie gracza w połowie sezonu nie przekazuje mu nagród za konkursy rozegrane przez bota przed jego dołączeniem.
+- Dodano tabelę `competition_finance_transactions` z unikalnym wpisem dla uczestnika danego konkursu.
+- Funkcja `process_weekly_competition_finances(date)` sumuje nagrody z sobotnich i niedzielnych konkursów zakończonych przed poniedziałkiem i dopisuje je do salda gracza.
+- Wypłata działa tylko w poniedziałek czasu polskiego. Cron sprawdza warunek co minutę w poniedziałki, a unikalny wpis `event_entry_id` uniemożliwia podwójną wypłatę.
+- Boty nie otrzymują salda gracza; wypłaty trafiają wyłącznie do gracza zapisanego w snapshotcie listy startowej danego konkursu.
+- Test transakcyjny: wymuszono pierwsze miejsce gracza w sobotę i niedzielę; poniedziałkowy update wypłacił łącznie 40 000$, utworzył 2 transakcje i zwiększył saldo testowe z 15 000$ do 55 000$. Drugie wywołanie wypłaciło 0$ i utworzyło 0 kolejnych transakcji.
+- Test zakończono `ROLLBACK`: saldo gracza, wydarzenia i transakcje pozostały bez zmian.
+- Fan Club: potwierdzona jest stała jednorazowa opłata wejściowa oraz dodatkowa wypłata na koniec sezonu zależna od liczby członków; dokładna kwota opłaty i algorytm przyrostu liczby członków nie są jeszcze zapisane jako wartości liczbowe.
+- Sponsorzy i fikcyjna baza sponsorów pozostają do wdrożenia zgodnie z regułą średnio jednego zdarzenia na dwa sezony.
 
 ### Mechanika 13 — zdarzenia losowe
 - Kontuzja automatycznie wyklucza zawodnika z zawodów na wskazaną liczbę weekendów.
