@@ -145,6 +145,7 @@ Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wc
 - Kara do formy jest odwzorowana na istniejącej skali kategorii: każdy punkt kary obniża formę o jeden poziom (wysoka → średnia → niska), bez zejścia poniżej niskiej. Morale jest obniżane z ograniczeniem do zakresu 1.00–7.00.
 - Po zakończeniu absencji zawodnik automatycznie wraca do treningów i zawodów. Profil gracza pokazuje typ kontuzji i sezon/tydzień powrotu.
 - Test transakcyjny: utworzono 72 plany i 288 terminów pierwszego cyklu; potwierdzono brak nakładających się kontuzji, blokadę treningu, oznaczenie startu jako `injured`, ochronę formy oraz automatyczny powrót. Test zakończony `ROLLBACK`.
+- Pierwszy rzeczywisty poniedziałkowy update zapisał 72 plany i 288 terminów. Losowanie aktywowało w 1. tygodniu 3 zerwania ACL i 3 skręcenia kostki (wszyscy to boty); pozostałe 282 zdarzenia są zaplanowane. Konto gracza nie jest kontuzjowane ani nie zajmuje jeszcze slotu rosteru.
 - Cron `pixel-ski-weekly-injuries` uruchamia aktualizację w poniedziałki czasu polskiego. Sezon 1 nadal ma status `setup`; test nie uruchomił zawodów ani nie pozostawił kontuzji w danych produkcyjnych.
 
 ### Mechaniki 14–15 — kalendarz i wiek
