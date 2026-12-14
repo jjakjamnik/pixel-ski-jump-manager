@@ -9,9 +9,9 @@ const text=(id,value)=>{const el=$(id);if(el)el.textContent=value??"—";};
 const duration=()=>state.jumps.length*30;
 function clock(s){const n=Math.max(0,Math.ceil(s));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
 function renderTable(){
- const body=$("event-results-body");body.replaceChildren();const latest=new Map();
- for(const j of state.jumps){const old=latest.get(j.start_number);if(!old||j.round_number>old.round_number)latest.set(j.start_number,j);}
- const ranked=[...latest.values()].sort((a,b)=>Number(b.event_total_points??b.total_points??0)-Number(a.event_total_points??a.total_points??0)||a.start_number-b.start_number);
+ const body=$("event-results-body");body.replaceChildren();
+ const finalRound=Math.max(...state.jumps.map(j=>j.round_number));
+ const ranked=state.jumps.filter(j=>j.round_number===finalRound).sort((a,b)=>Number(b.event_total_points??b.total_points??0)-Number(a.event_total_points??a.total_points??0)||a.start_number-b.start_number);
  ranked.forEach((r,i)=>{const tr=document.createElement("tr");const vals=[i+1,r.start_number,r.first_name+" "+r.last_name,(flags[r.nationality]||"🏳️")+" "+(r.nationality||"—"),r.distance_m==null?"—":fmt(r.distance_m)+" m",r.wind_ms==null?"—":fmt(r.wind_ms)+" m/s",fmt(r.distance_points),fmt(r.wind_points),[r.judge_a,r.judge_b,r.judge_c,r.judge_d,r.judge_e].map(v=>fmt(v)).join(" / "),fmt(r.judge_total),fmt(r.event_total_points??r.total_points),r.fell?"UPADEK":"—"];vals.forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});body.append(tr);});
 }
 function renderJump(){
