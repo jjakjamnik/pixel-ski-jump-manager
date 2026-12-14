@@ -42,13 +42,6 @@
  const nav=shell.querySelector(".broadcast-nav");
  const main=shell.querySelector(".broadcast-main");
  if(!nav || !main) return;
- const root="../";
- const groups=[
-  ["Start",[["Home",root+"index.html"],["Podręcznik","podrecznik.html"],["News","news.html"]]],
-  ["Zawodnik",[["Dane","dane.html"],["Kariera","kariera.html"],["Trening","trening.html"]]],
-  ["Świat",[["Kalendarz","kalendarz.html"],["Puchar Świata","pucharswiata.html"],["Rekordy skoczni","skocznie.html"],["Transmisja LIVE","transmisja.html"],["Archiwum wyników","wyniki.html"]]],
-  ["Sklep",[["Kombinezon","kombinezon.html"],["Spodnie","spodnie.html"],["Narty","narty.html"],["Kask","kask.html"],["Gogle","gogle.html"]]]
- ];
  const grid=document.createElement("div");grid.className="psjm-broadcast-grid";
  const side=document.createElement("aside");side.className="psjm-broadcast-sidebar";side.setAttribute("aria-label","Menu główne");
  groups.forEach(([heading,items])=>{
@@ -62,8 +55,9 @@
    if(current===location.pathname.replace(/\/+$/,"")){a.setAttribute("aria-current","page");a.classList.add("is-active-page");}
    li.append(a);list.append(li);
   });
-  section.append(list);side.append(section);
+  content.append(list);section.append(content);side.append(section);
  });
+ const logoutSection=document.createElement("section");logoutSection.className="MENU";const logoutContent=document.createElement("div");logoutContent.className="ZAWARTOSC";const logoutList=document.createElement("ul");logoutList.className="menu-logout";const logoutItem=document.createElement("li"),logout=document.createElement("a");logout.href="../pages/dane.html";logout.textContent="Wyloguj się »";logoutItem.append(logout);logoutList.append(logoutItem);logoutContent.append(logoutList);logoutSection.append(logoutContent);side.append(logoutSection);
  const content=document.createElement("div");content.className="psjm-broadcast-content";
  nav.parentNode.insertBefore(grid,nav);grid.append(side,content);content.append(nav,main);
 })();
