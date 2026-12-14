@@ -228,3 +228,52 @@ export function getVisibleLiveFields(elapsedSeconds) {
     .filter((entry) => entry.at <= seconds)
     .flatMap((entry) => entry.fields);
 }
+
+
+export const FORM_RULES = Object.freeze({
+  recentResults: 5,
+  fieldSize: 50,
+  highAveragePlaceMax: 17,
+  lowAveragePlaceMin: 34,
+  streakLength: 4
+});
+
+const FORM_LEVEL_ORDER = Object.freeze(["low", "medium", "high"]);
+
+export function calculateFormLevel(placements) {
+  if (!Array.isArray(placements) || placements.length > FORM_RULES.recentResults) {
+    throw new TypeError("Forma wymaga tablicy maksymalnie pięciu ostatnich miejsc.");
+  }
+
+  const values = placements.map(Number);
+  if (values.some((place) => !Number.isInteger(place) || place < 1 || place > FORM_RULES.fieldSize)) {
+    throw new RangeError("Miejsca konkursowe muszą mieścić się w zakresie 1–50.");
+  }
+
+  if (values.length === 0) {
+    return { level: "medium", trend: "stable", averagePlace: null, resultsUsed: 0 };
+  }
+
+  const averagePlace = values.reduce((sum, place) => sum + place, 0) / values.length;
+  let baseLevel = "medium";
+  if (averagePlace <= FORM_RULES.highAveragePlaceMax) baseLevel = "high";
+  else if (averagePlace >= FORM_RULES.lowAveragePlaceMin) baseLevel = "low";
+
+  const recent = values.slice(-FORM_RULES.streakLength);
+  let trend = "stable";
+  if (recent.length === FORM_RULES.streakLength) {
+    if (recent.every((place, index) => index === 0 || place < recent[index - 1])) trend = "up";
+    else if (recent.every((place, index) => index === 0 || place > recent[index - 1])) trend = "down";
+  }
+
+  let levelIndex = FORM_LEVEL_ORDER.indexOf(baseLevel);
+  if (trend === "up") levelIndex = Math.min(FORM_LEVEL_ORDER.length - 1, levelIndex + 1);
+  if (trend === "down") levelIndex = Math.max(0, levelIndex - 1);
+
+  return {
+    level: FORM_LEVEL_ORDER[levelIndex],
+    trend,
+    averagePlace: Number(averagePlace.toFixed(2)),
+    resultsUsed: values.length
+  };
+}
