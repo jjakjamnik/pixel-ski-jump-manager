@@ -1,7 +1,9 @@
 import { supabase } from "./supabase-client.js";
 import { generateLiveCommentarySegment } from "./live-commentary.mjs";
 const $=id=>document.getElementById(id),eventId=new URLSearchParams(location.search).get("event");
-const flags={"Polska":"🇵🇱","Czechy":"🇨🇿","Niemcy":"🇩🇪","Austria":"🇦🇹","Francja":"🇫🇷","Japonia":"🇯🇵","Włochy":"🇮🇹","Rosja":"🇷🇺","USA":"🇺🇸","Norwegia":"🇳🇴","Słowenia":"🇸🇮","Finlandia":"🇫🇮","Kanada":"🇨🇦"};
+const flagPaths={"Polska":"../assets/source/flags/POL.png","Czechy":"../assets/source/flags/CZE.png","Niemcy":"../assets/images/flags/GER.svg","Austria":"../assets/source/flags/AUT.png","Francja":"../assets/source/flags/FRA.png","Japonia":"../assets/images/flags/JPN.svg","Włochy":"../assets/source/flags/ITA.png","USA":"../assets/source/flags/USA.png","Norwegia":"../assets/source/flags/NOR.png","Słowenia":"../assets/images/flags/SLO.svg","Finlandia":"../assets/source/flags/FIN.png","Kanada":"../assets/source/flags/CAN.png","Rumunia":"../assets/source/flags/ROM.png","Szwajcaria":"../assets/source/flags/SUI.png","Szwecja":"../assets/images/flags/SWE.svg"};
+function flagImage(nationality){const img=document.createElement("img");img.className="nationality-flag";img.alt="Flaga: "+(nationality||"");img.width=24;img.height=16;img.loading="lazy";img.src=flagPaths[nationality]||"";return img;}
+
 const phases=[[0,"opening"],[3,"approach"],[6,"takeoff"],[9,"flight"],[12,"distance"],[15,"wind"],[18,"style"],[21,"landing"],[24,"judges"],[27,"total"],[29,"ranking"]];
 const state={jumps:[],time:0,playing:false,speed:1,lastFrame:0,commentaryPhase:-1,timer:null,renderedCompletedCount:-1};
 const fmt=(v,d=1)=>v==null?"—":Number(v).toLocaleString("pl-PL",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -29,8 +31,10 @@ function renderTable(force=false){
  }
  ranked.forEach((r,i)=>{
   const tr=document.createElement("tr");
-  const vals=[i+1,r.start_number,r.first_name+" "+r.last_name,(flags[r.nationality]||"🏳️")+" "+(r.nationality||"—"),r.distance_m==null?"—":fmt(r.distance_m)+" m",r.wind_ms==null?"—":fmt(r.wind_ms)+" m/s",fmt(r.distance_points),fmt(r.wind_points),[r.judge_a,r.judge_b,r.judge_c,r.judge_d,r.judge_e].map(v=>fmt(v)).join(" / "),fmt(r.judge_total),fmt(r.event_total_points??r.total_points),r.fell?"UPADEK":"—"];
+  const vals=[i+1,r.start_number,r.first_name+" "+r.last_name];
   vals.forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});
+  const country=document.createElement("td");const flag=flagPaths[r.nationality];if(flag)country.append(flagImage(r.nationality));country.append(document.createTextNode(" "+(r.nationality||"—")));tr.append(country);
+  [r.distance_m==null?"—":fmt(r.distance_m)+" m",r.wind_ms==null?"—":fmt(r.wind_ms)+" m/s",fmt(r.distance_points),fmt(r.wind_points),[r.judge_a,r.judge_b,r.judge_c,r.judge_d,r.judge_e].map(v=>fmt(v)).join(" / "),fmt(r.judge_total),fmt(r.event_total_points??r.total_points),r.fell?"UPADEK":"—"].forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});
   body.append(tr);
  });
 }
@@ -39,7 +43,7 @@ function renderJump(){
  const index=Math.min(state.jumps.length-1,Math.floor(state.time/30)),j=state.jumps[index],sec=state.time>=duration()?30:Math.floor(state.time%30);
  text("replay-progress-text",(index+1)+" / "+state.jumps.length+" skoków · seria "+j.round_number);
  text("replay-clock",clock(30-sec));text("replay-round","SERIA "+j.round_number);text("replay-start-number",j.start_number);
- text("replay-athlete-name",j.first_name+" "+j.last_name);text("replay-nationality",(flags[j.nationality]||"🏳️")+" "+(j.nationality||"—"));
+ text("replay-athlete-name",j.first_name+" "+j.last_name);const nation=$("replay-nationality");nation.replaceChildren();if(flagPaths[j.nationality])nation.append(flagImage(j.nationality));nation.append(document.createTextNode(" "+(j.nationality||"—")));
  text("replay-wind",sec>=4?fmt(j.wind_ms)+" m/s":"—");text("replay-distance",sec>=10?fmt(j.distance_m)+" m":"—");
  text("replay-distance-points",sec>=12?fmt(j.distance_points)+" pkt":"—");text("replay-wind-points",sec>=6?fmt(j.wind_points)+" pkt":"—");
  ["a","b","c","d","e"].forEach((letter,i)=>text("replay-judge-"+letter,sec>=16+i*2?letter.toUpperCase()+" "+fmt(j["judge_"+letter]):letter.toUpperCase()+" —"));
