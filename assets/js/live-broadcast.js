@@ -38,7 +38,9 @@ const elements = {
 
 let latestState = null;
 let serverOffsetMs = 0;
-let commentaryKey = "";\nlet commentaryStepKey = "";\nlet completedStartNumber = null;
+let commentaryKey = "";
+let commentaryStepKey = "";
+let completedStartNumber = null;
 let pollInProgress = false;
 
 function setText(element, value, fallback = "—") {
@@ -115,7 +117,8 @@ function resetJumpFields() {
   if (elements.commentary) delete elements.commentary.dataset.finalCommentary;
   show(elements.fall, false);
   show(elements.next, false);
-  commentaryKey = "";\n  commentaryStepKey = "";
+  commentaryKey = "";
+  commentaryStepKey = "";
 }
 
 function renderLeaderboard(rows) {
@@ -217,7 +220,11 @@ function renderStatus(state) {
   setText(elements.totalPoints, current.total_points == null ? "—" : `${formatNumber(current.total_points)} pkt`);
   setText(elements.eventTotalLabel, state.round.round_number === 1 ? "Suma po I serii" : "Suma konkursu");
   setText(elements.eventTotalPoints, current.event_total_points == null ? "—" : `${formatNumber(current.event_total_points)} pkt`);
-  setText(elements.place, current.place == null ? "—" : `${current.place}. miejsce`);\n\n  if (current.total_points != null && current.judge_total != null) {\n    completedStartNumber = current.start_number;\n  }
+  setText(elements.place, current.place == null ? "—" : `${current.place}. miejsce`);
+
+  if (current.total_points != null && current.judge_total != null) {
+    completedStartNumber = current.start_number;
+  }
 
   if (current.fell === true) {
     setText(elements.fall, "UPADEK");
