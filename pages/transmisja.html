@@ -115,6 +115,11 @@ setInterval(function() {
   <p id="live-event-meta">Oczekiwanie na dane zawodów…</p>
   <p id="live-round-meta" class="live-round-meta"></p>
 
+  <aside id="live-player-turn" class="live-player-turn" hidden aria-live="polite">
+    <div><span class="live-player-turn-kicker">TWÓJ SKOK</span><strong id="live-player-turn-name">Zawodnik</strong></div>
+    <div class="live-player-turn-order"><strong id="live-player-turn-position">— / —</strong><span id="live-player-turn-countdown">Ustalanie kolejności…</span></div>
+  </aside>
+
   <div id="live-athlete-card" class="live-athlete-card" hidden>
     <div class="live-athlete-heading">
       <span class="live-start-label">NUMER STARTOWY <strong id="live-start-number">—</strong></span>
