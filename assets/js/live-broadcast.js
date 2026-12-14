@@ -134,7 +134,8 @@ function updatePlayerTurn() {
   const total = Number(round.participants || 0);
   const remainingJumps = Math.max(0, playerTurnStartNumber - currentOrder);
   setText(elements.playerTurnPosition, playerTurnStartNumber + " / " + total);
-  if (remainingJumps === 0) setText(elements.playerTurnCountdown, "TERAZ — to Twoja kolej!");
+  if (currentOrder > playerTurnStartNumber) setText(elements.playerTurnCountdown, "Twój skok w tej serii został już oddany.");
+  else if (remainingJumps === 0) setText(elements.playerTurnCountdown, "TERAZ — to Twoja kolej!");
   else {
     const secondsUntil = Math.max(0, remainingJumps * 30 - Number(round.seconds_in_jump || 0));
     const minutes = Math.floor(secondsUntil / 60);
