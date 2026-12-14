@@ -19,7 +19,7 @@ Backup przed tym etapem: `backup/przed-wdrozeniem-pozostalych-mechanik-2026-12-1
 | 10. LIVE | Wspólny zegar 60 sekund na skok, serwerowe ujawnianie danych etapami, publiczny stan transmisji i strona LIVE z komentatorem. |
 | 11. Finanse | Nagrody konkursowe wypłacane automatycznie w poniedziałkowym update; historia transakcji i ochrona przed duplikatami. Fan Club i sponsorzy pozostają do wdrożenia. |
 | 12. Sklep | Wdrożony zakup wyposażenia przez kontrolowaną funkcję bazodanową. |
-| 13. Zdarzenia losowe | Dodano konfigurację częstotliwości i skutków; brak losowania, historii i obsługi kontuzji w zawodach/treningu. |
+| 13. Zdarzenia losowe | Sponsor losowany raz na dwuletni cykl, wypłata 25 000$ i +2 morale; kontuzje, kłótnia i zagubiony sprzęt nadal do wdrożenia. |
 | 14. Kalendarz | Istnieje statyczny kalendarz referencyjny; nie jest podłączony do harmonogramu konkursów. |
 | 15. Wiek / kariera | Nowi zawodnicy startują w wieku 16 lat; dodano stałe 20 tygodni sezonu, 2 tygodnie przerwy i +1 rok na sezon; brak automatycznego zwiększania wieku. |
 
@@ -126,13 +126,15 @@ Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wc
 - Test transakcyjny: wymuszono pierwsze miejsce gracza w sobotę i niedzielę; poniedziałkowy update wypłacił łącznie 40 000$, utworzył 2 transakcje i zwiększył saldo testowe z 15 000$ do 55 000$. Drugie wywołanie wypłaciło 0$ i utworzyło 0 kolejnych transakcji.
 - Test zakończono `ROLLBACK`: saldo gracza, wydarzenia i transakcje pozostały bez zmian.
 - Fan Club: potwierdzona jest stała jednorazowa opłata wejściowa oraz dodatkowa wypłata na koniec sezonu zależna od liczby członków; dokładna kwota opłaty i algorytm przyrostu liczby członków nie są jeszcze zapisane jako wartości liczbowe.
-- Sponsorzy i fikcyjna baza sponsorów pozostają do wdrożenia zgodnie z regułą średnio jednego zdarzenia na dwa sezony.
+- System sponsorów wdrożono osobno: fikcyjna baza, losowy termin raz na dwa sezony, wypłata 25 000$ i +2 morale. Fan Club pozostaje do wdrożenia.
 
-### Mechanika 13 — zdarzenia losowe
-- Kontuzja automatycznie wyklucza zawodnika z zawodów na wskazaną liczbę weekendów.
-- Po upływie okresu kontuzji zawodnik wraca automatycznie do pełnej dyspozycji.
-- Sponsorzy są fikcyjni, będą mieli własne nazwy i zostaną umieszczeni w bazie.
-- Sponsor pojawia się losowo, średnio raz na dwa sezony.
+### Mechanika 13 — losowe zdarzenie sponsorskie (14.12.2026)
+- Dodano 15 fikcyjnych sponsorów do tabeli `sponsors`.
+- Dla każdego gracza harmonogram losuje jeden sponsorowany tydzień w każdym dwuletnim cyklu sezonów (sezony 1–2, 3–4 itd.). Termin i sponsor są zapisywane, a unikalny klucz gracza/cyklu zapobiega ponownemu losowaniu.
+- W poniedziałkowym update sponsor wypłaca 25 000$ i podnosi morale o 2.00 (z ograniczeniem poziomu do 7.00). Aktywny sponsor jest wyświetlany w profilu zawodnika.
+- Dodano historię zdarzeń sponsorskich z dostępem gracza wyłącznie do własnych wpisów. Cron działa w poniedziałki, a ponowne wywołanie nie dubluje wypłaty.
+- Test transakcyjny: pierwsze wywołanie wypłaciło 25 000$, podniosło morale z 5.00 do 7.00 i przypisało sponsora; drugie wywołanie wypłaciło 0$. Test zakończony `ROLLBACK`.
+- Kontuzje, kłótnia z trenerem i zagubiony sprzęt pozostają do wdrożenia. Nie przypisano im jeszcze zachowań poza dokładnymi wartościami zapisanymi w specyfikacji.
 
 ### Mechaniki 14–15 — kalendarz i wiek
 - Powstaje nowy kalendarz 20-tygodniowego sezonu.
