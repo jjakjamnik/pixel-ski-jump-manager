@@ -18,9 +18,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Sprawdź składnię modułów przeglądarkowych
+      - name: Sprawdź składnię wszystkich modułów JavaScript
         run: |
-          node --input-type=module --check < assets/js/live-broadcast.js
-          node --input-type=module --check < assets/js/player.js
+          for file in assets/js/*.js assets/js/*.mjs; do
+            [ -f "$file" ] || continue
+            echo "Sprawdzam: $file"
+            node --input-type=module --check < "$file"
+          done
       - name: Uruchom testy reguł
         run: node --test tests/*.test.mjs
