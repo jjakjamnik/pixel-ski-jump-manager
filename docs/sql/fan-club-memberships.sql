@@ -1,7 +1,8 @@
 -- Fan Club: zero members at career start, weekly organic growth, one-time season payout.
 -- Rule: every 5 World Cup points earned across Saturday + Sunday adds 1 new member.
 -- Unused points carry forward. Each new member contributes 150 PLN, paid once after the
--- season's 14-day offseason pause. This migration adds the DB schema, scheduler and payout.
+-- season's 14-day offseason pause. Fan Club membership has no effect on morale, form,
+-- potential, or sporting results. This migration adds the DB schema, scheduler and payout.
 
 begin;
 
