@@ -1,5 +1,5 @@
 -- HISTORYCZNE / SUPERSEDED: używaj docs/sql/season-engine-automation-and-potential.sql.
--- Ten plik dokumentuje wcześniejszy wariant 20-week / 60-event season i nie powinien być uruchamiany samodzielnie.
+-- Ten plik zawiera pośredni wariant 15-week, ale nie tworzy automatycznie kolejnego sezonu; nie uruchamiaj go samodzielnie.
 
 -- Season format: 15 competition weekends, then a 14-day off-season.
 -- The age update runs only after the off-season has elapsed.
