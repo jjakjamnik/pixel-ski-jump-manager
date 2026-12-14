@@ -214,3 +214,7 @@ $function$;
 
 revoke all on function public.get_live_broadcast_state() from public;
 grant execute on function public.get_live_broadcast_state() to anon,authenticated,service_role;
+
+-- Trigger functions are internal and must not be callable through the exposed RPC API.
+revoke all on function public.set_competition_broadcast_start() from public,anon,authenticated,service_role;
+revoke all on function public.enforce_competition_broadcast_duration() from public,anon,authenticated,service_role;
