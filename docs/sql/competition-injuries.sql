@@ -226,7 +226,7 @@ begin
 
   return v_scheduled;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.process_weekly_injuries(p_current_date date DEFAULT ((now() AT TIME ZONE 'Europe/Warsaw'::text))::date)
@@ -377,7 +377,7 @@ begin
     'injuries_recovered',v_recovered
   );
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.mark_injured_competition_entries()
@@ -400,7 +400,7 @@ begin
   end if;
   return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.skip_injured_weekend_form()
@@ -429,7 +429,7 @@ begin
   end if;
   return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.protect_injured_player_training()
@@ -456,7 +456,7 @@ begin
   end if;
   return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.protect_injured_bot_training()
@@ -480,7 +480,7 @@ begin
   end if;
   return new;
 end;
-$function$
+$function$;
 
 
 drop trigger if exists trg_mark_injured_competition_entries on public.competition_event_entries;
