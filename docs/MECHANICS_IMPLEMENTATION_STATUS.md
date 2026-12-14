@@ -19,7 +19,7 @@ Backup przed tym etapem: `backup/przed-wdrozeniem-pozostalych-mechanik-2026-12-1
 | 10. LIVE | Wspólny zegar 60 sekund na skok, serwerowe ujawnianie danych etapami, publiczny stan transmisji i strona LIVE z komentatorem. |
 | 11. Finanse | Nagrody konkursowe wypłacane automatycznie w poniedziałkowym update; historia transakcji i ochrona przed duplikatami. Fan Club i sponsorzy pozostają do wdrożenia. |
 | 12. Sklep | Wdrożony zakup wyposażenia przez kontrolowaną funkcję bazodanową. |
-| 13. Zdarzenia losowe | Wdrożono losowanie sponsorów oraz system kontuzji z absencją, karami do morale/formy, ochroną treningu i wykluczeniem z zawodów. Kłótnia z trenerem i zagubiony sprzęt pozostają do wdrożenia. |
+| 13. Zdarzenia losowe | Wdrożono sponsorów, kontuzje, kłótnię z trenerem i zagubiony sprzęt; harmonogramy losują terminy, zapisują historię i rozliczają efekty w poniedziałkowym update. |
 | 14. Kalendarz | Sezon 1 ma zapisane 20 weekendów / 60 wydarzeń od 18.12.2026 do 02.05.2027; szczegóły skoczni i miast są jeszcze do przypisania. |
 | 15. Wiek / kariera | Nowi zawodnicy startują w wieku 16 lat; dodano stałe 20 tygodni sezonu, 2 tygodnie przerwy i +1 rok na sezon; brak automatycznego zwiększania wieku. |
 
@@ -147,6 +147,17 @@ Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wc
 - Test transakcyjny: utworzono 72 plany i 288 terminów pierwszego cyklu; potwierdzono brak nakładających się kontuzji, blokadę treningu, oznaczenie startu jako `injured`, ochronę formy oraz automatyczny powrót. Test zakończony `ROLLBACK`.
 - Pierwszy rzeczywisty poniedziałkowy update zapisał 72 plany i 288 terminów. Losowanie aktywowało w 1. tygodniu 3 zerwania ACL i 3 skręcenia kostki (wszyscy to boty); pozostałe 282 zdarzenia są zaplanowane. Konto gracza nie jest kontuzjowane ani nie zajmuje jeszcze slotu rosteru.
 - Cron `pixel-ski-weekly-injuries` uruchamia aktualizację w poniedziałki czasu polskiego. Sezon 1 nadal ma status `setup`; test nie uruchomił zawodów ani nie pozostawił kontuzji w danych produkcyjnych.
+
+### Mechanika 13 — kłótnia z trenerem i zagubiony sprzęt (14.12.2026)
+- Dodano oddzielny harmonogram zdarzeń niepowodujących absencji, dla graczy i botów.
+- Kłótnia z trenerem jest losowana raz na dwa sezony: morale -1.50, forma -1.50.
+- Zagubiony sprzęt jest losowany raz na trzy sezony: forma -1.00, bez zmiany morale.
+- Terminy są zapisywane z wyprzedzeniem w tabeli historii; poniedziałkowy update stosuje zdarzenie tylko raz. Powtórne wywołanie nie dubluje efektów.
+- Nie usuwam elementu stroju po zdarzeniu zagubienia sprzętu, ponieważ specyfikacja podaje wyłącznie karę do formy, bez wskazania konkretnego elementu lub sposobu jego utraty.
+- Kara do formy korzysta z istniejącej skali kategorii: każdy pełny punkt obniża formę o jeden poziom; wartość -1.50 z kłótni oznacza dwa poziomy (zaokrąglenie w górę), bez zejścia poniżej niskiej.
+- Test transakcyjny: 144 terminy dla 72 botów, prawidłowe zmiany morale/formy dla obu zdarzeń oraz idempotencja. Test zakończony `ROLLBACK`.
+- Pierwszy rzeczywisty poniedziałkowy update zastosował 2 kłótnie z trenerem i 4 zdarzenia zagubienia sprzętu; 138 terminów pozostaje zaplanowanych. Powtórne wywołanie zwróciło 0 nowych terminów i 0 zastosowanych zdarzeń.
+- Cron `pixel-ski-weekly-random-events` uruchamia rozliczenie w poniedziałki czasu polskiego.
 
 ### Mechaniki 14–15 — kalendarz i wiek
 - Powstaje nowy kalendarz 20-tygodniowego sezonu.
