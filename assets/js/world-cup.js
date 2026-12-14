@@ -13,7 +13,6 @@ function cell(row,value,header=false){
 }
 function rowFor(body,values,index){
   const row=document.createElement("tr");
-  if(index%2)row.style.backgroundColor="#d4d2d2";
   values.forEach(value=>cell(row,value));
   body.append(row);
 }
@@ -31,7 +30,7 @@ async function renderStandings(){
   setText("world-cup-season-meta",`Sezon ${season.season_number} · ${statusLabels[season.season_status]||season.season_status} · ${data.length} zawodników`);
   data.forEach((athlete,index)=>{
     const name=`${athlete.first_name} ${athlete.last_name}${athlete.is_player?" (GRACZ)":""}`;
-    rowFor(body,[athlete.place,name,`${flags[athlete.nationality]||"🏳️"} ${athlete.nationality}`,athlete.age,fmt(athlete.season_points,1)],index);
+    rowFor(body,[athlete.place,name,`${flags[athlete.nationality]||"🏳️"} ${athlete.nationality}`,athlete.age,fmt(Math.round(Number(athlete.season_points)||0),0)],index);
   });
 }
 async function renderLatestResults(){
