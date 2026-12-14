@@ -1,0 +1,85 @@
+/* PIXEL SKI JUMP MANAGER — wspolna oprawa managera inspirowana transmisjami skokow 2002/03. */
+:root{--ps-navy:#061a30;--ps-deep:#0b2945;--ps-blue:#174e78;--ps-mid:#2b6f9d;--ps-ice:#dce7ef;--ps-silver:#b9c7d1;--ps-paper:#eef2f4;--ps-ink:#142638;--ps-yellow:#ffc928;--ps-orange:#e58a16;--ps-line:#8c9eac;--ps-white:#fff}
+*{box-sizing:border-box}
+html{min-width:320px;background:#aeb8c0}
+body{margin:0!important;padding:22px 12px 34px!important;background:linear-gradient(180deg,#c7d0d7 0,#e4e8eb 230px,#aeb8c0 100%)!important;color:var(--ps-ink)!important;font:13px/1.5 Arial,Helvetica,sans-serif!important;text-align:left!important}
+#top{width:min(1160px,100%)!important;margin:0 auto!important;background:#f2f5f7!important;border:1px solid #53697a;box-shadow:0 8px 28px #152b3c55}
+#BODY{display:grid!important;grid-template-columns:230px minmax(0,1fr);grid-template-areas:"brand brand" "nav nav" "side content" "foot foot";gap:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#f2f5f7!important;text-align:left!important}
+#LOGO{grid-area:brand;display:flex;align-items:center;justify-content:flex-start;min-height:88px;margin:0!important;padding:12px 22px!important;background:linear-gradient(180deg,#153b5c 0,#061b31 100%)!important;border-bottom:4px solid var(--ps-yellow)!important;text-align:left!important}
+#LOGO img{display:block;width:auto!important;max-width:min(100%,520px)!important;max-height:68px!important;height:auto!important;margin:0!important;object-fit:contain}
+#LINKI{grid-area:nav;margin:0!important;padding:0 14px!important;background:linear-gradient(#e9eef1,#c8d2d9)!important;border-bottom:1px solid #8597a4!important;text-align:left!important;color:#15334b!important;font-size:10px!important;line-height:1.5}
+#LINKI ul{display:flex!important;flex-wrap:wrap;align-items:center;gap:0!important;margin:0!important;padding:0!important;list-style:none!important}
+#LINKI ul li{display:block!important;margin:0!important;padding:0!important}
+#LINKI a:link,#LINKI a:visited{display:block;padding:12px 15px;color:#15334b!important;border-right:1px solid #a8b6c0;font-size:10px!important;font-weight:900!important;letter-spacing:.7px;text-decoration:none!important}
+#LINKI a:hover,#LINKI a:focus-visible{background:#fff!important;color:#a45c00!important}
+#MENU{grid-area:side;float:none!important;width:auto!important;min-width:0!important;overflow:visible!important;margin:0!important;padding:16px 10px 20px 14px!important;background:linear-gradient(180deg,#dce4e9,#c8d3db)!important;border-right:1px solid #9aabb7}
+#MENU .MENU{width:auto!important;float:none!important;margin:0 0 12px!important;overflow:hidden;border:1px solid #8da0ad;background:#edf1f4;box-shadow:0 2px 4px #20384b18}
+#MENU .NAGLOWEK{margin:0!important;padding:9px 11px!important;background:linear-gradient(180deg,#174d75,#08243f)!important;border-bottom:2px solid var(--ps-yellow);color:#fff!important;font-size:11px!important;font-weight:900!important;letter-spacing:1px;text-align:left!important}
+#MENU .ZAWARTOSC{margin:0!important;padding:5px 7px 8px!important;background:#edf1f4!important;color:#17334b!important;font-size:11px!important}
+#MENU .ZAWARTOSC ul{margin:0!important;padding:0!important;list-style:none!important}
+#MENU .ZAWARTOSC ul+ul{margin-top:7px!important;padding-top:5px!important;border-top:1px solid #c5d0d8}
+#MENU .ZAWARTOSC li{display:block!important;margin:0!important;padding:0!important}
+#MENU .ZAWARTOSC a:link,#MENU .ZAWARTOSC a:visited{display:block;padding:7px 8px;border-bottom:1px solid #d5dde2;border-radius:2px;color:#24445d!important;font-size:11px!important;font-weight:700!important;text-decoration:none!important}
+#MENU .ZAWARTOSC a:hover,#MENU .ZAWARTOSC a:focus-visible{background:#dce8f0;color:#092b49!important}
+#MENU .menu-logout{margin-top:10px!important}
+#MENU .menu-logout a{color:#9a5c0d!important}
+#BODY>#TRESC{grid-area:content;float:none!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;overflow:visible!important;background:#f2f5f7!important}
+#TRESC #TRESC{float:none!important;width:100%!important;max-width:none!important;margin:0!important;overflow:visible!important}
+#TRESC>.NAGLOWEK,#TRESC #TRESC>.NAGLOWEK,#TRESC .NAGLOWEK{margin:0!important;padding:11px 16px!important;background:linear-gradient(90deg,#0b2d4b,#174f79 68%,#0b2d4b)!important;border-bottom:2px solid var(--ps-yellow)!important;color:#fff!important;font-size:11px!important;font-weight:900!important;letter-spacing:1px;text-align:left!important}
+#TRESC .ZAWARTOSC{min-width:0!important;overflow-wrap:anywhere;margin:0!important;padding:18px 20px 25px!important;background:linear-gradient(180deg,#f8fafb,#e8edf0)!important;color:#1b3042!important;font-size:13px!important;line-height:1.6}
+#TRESC .ZAWARTOSC h1{margin:4px 0 13px;color:#092744;font-size:clamp(23px,3vw,32px);font-style:italic;line-height:1.1}
+#TRESC .ZAWARTOSC h2{margin:20px 0 10px;padding:8px 11px;background:linear-gradient(90deg,#174d75,#0a2b49);border-left:4px solid var(--ps-yellow);color:#fff;font-size:14px;font-weight:900;letter-spacing:.6px}
+#TRESC .ZAWARTOSC h3{color:#173b59;font-size:13px}
+#TRESC .ZAWARTOSC p{margin:9px 0 13px}
+#TRESC .ZAWARTOSC a{color:#14517d;font-weight:700}
+#TRESC .ZAWARTOSC a:hover{color:#a15e0c}
+#STOPKA{grid-area:foot;clear:both;margin:0!important;padding:11px 20px!important;background:#071b30!important;border-top:3px solid var(--ps-yellow)!important;color:#a9bdcc!important;font-size:9px!important;font-weight:900;letter-spacing:1px;text-align:center!important}
+#TRESC .ZAWARTOSC table:not(.live-judges){width:100%;max-width:100%;margin:12px 0 17px;border-collapse:collapse;border-spacing:0;color:#162d40;font-size:11px;font-variant-numeric:tabular-nums}
+#TRESC .ZAWARTOSC table:not(.live-judges) th{position:static;padding:9px 7px!important;background:linear-gradient(#1c527b,#0a2b49)!important;border:1px solid #496a83!important;border-bottom:2px solid var(--ps-yellow)!important;color:#fff!important;font-size:10px;font-weight:900;text-align:center;vertical-align:middle}
+#TRESC .ZAWARTOSC table:not(.live-judges) td{padding:8px 7px!important;background:#f7f9fa!important;border:1px solid #d1dbe1!important;color:#1a3043!important;text-align:center;vertical-align:middle}
+#TRESC .ZAWARTOSC table:not(.live-judges) tbody tr:nth-child(even) td{background:#e8eef2!important}
+#TRESC .ZAWARTOSC table:not(.live-judges) tbody tr:hover td{background:#fff4d1!important}
+#TRESC .ZAWARTOSC table:not(.live-judges) img{max-width:100%;height:auto;vertical-align:middle}
+#TRESC .ZAWARTOSC input:not([type=checkbox]):not([type=radio]):not([type=range]),#TRESC .ZAWARTOSC select,#TRESC .ZAWARTOSC textarea{max-width:100%;min-height:36px;padding:8px 10px;border:1px solid #879ba9;border-radius:2px;background:#fff;color:#17334b;font:13px Arial,Helvetica,sans-serif;box-shadow:inset 0 1px 2px #20384b12}
+#TRESC .ZAWARTOSC button,#TRESC .ZAWARTOSC input[type=submit],#TRESC .ZAWARTOSC input[type=button]{min-height:36px;padding:8px 14px;border:1px solid #071d31;border-radius:2px;background:linear-gradient(#2c6f9e,#0c3556);color:#fff;font:900 11px Arial,Helvetica,sans-serif;letter-spacing:.4px;cursor:pointer;box-shadow:inset 0 1px #ffffff55}
+#TRESC .ZAWARTOSC button:hover,#TRESC .ZAWARTOSC input[type=submit]:hover{filter:brightness(1.1)}
+#TRESC .ZAWARTOSC button:disabled{opacity:.5;cursor:not-allowed}
+#TRESC .ZAWARTOSC form{max-width:680px;margin:12px 0;padding:14px;border:1px solid #a5b4be;background:linear-gradient(#f7f9fa,#e2e9ed)}
+#TRESC .ZAWARTOSC form p{margin:8px 0}
+#auth-message,#training-message{padding:9px 11px;border-left:4px solid var(--ps-orange);background:#fff;color:#18344c;font-weight:700}
+.profile-skier-layout{gap:16px!important}
+.skier-figure-panel,.profile-panel,.live-athlete-card,.live-leaderboard-panel,.shop-variant-panel{border:1px solid #91a4b2!important;background:linear-gradient(#f8fafb,#e1e8ed)!important;box-shadow:0 3px 8px #18344c16!important}
+.skier-figure-panel h2,.profile-panel h2,.shop-variant-panel h2{background:linear-gradient(#174d75,#08243f)!important;color:#fff!important;border-bottom:2px solid var(--ps-yellow)}
+.profile-identity-panel{border-top:3px solid var(--ps-yellow)!important}
+.profile-identity-panel h1{color:#0a2a46!important}
+.profile-stat-highlight{background:linear-gradient(#174d75,#08243f)!important}
+.profile-stat-highlight strong{color:#ffdc62!important}
+.profile-bonus-line{border:1px solid #c5d0d8;background:#f7f9fa!important}
+.training-table{border-collapse:collapse!important}
+.training-table th{background:linear-gradient(#1c527b,#0a2b49)!important;color:#fff!important;border:1px solid #496a83}
+.training-table td{background:#f7f9fa!important;border:1px solid #d1dbe1!important;color:#1a3043!important}
+.training-table tbody tr:nth-child(even) td{background:#e8eef2!important}
+.shop-level-section h3{background:linear-gradient(#174d75,#08243f)!important;border-left:4px solid var(--ps-yellow);color:#fff!important}
+.shop-variant-panel{padding:13px!important}
+.shop-variant-card{border:1px solid #aebdc7!important;background:linear-gradient(#fff,#e9eff3)!important;box-shadow:0 2px 5px #18344c12}
+.shop-variant-card.is-owned{border-color:#7b9b70!important;background:#edf5e9!important}
+.shop-action{background:linear-gradient(#2c6f9e,#0c3556)!important}
+.live-status{padding:10px 12px;border:1px solid #9aabb7;border-left:5px solid var(--ps-orange);background:#e8eef2;color:#12344f;font-weight:900}
+.live-athlete-card{padding:14px!important}
+.live-athlete-heading{color:#153b5c}
+.live-clock-panel{border:1px solid #637e92;background:linear-gradient(#123e61,#061b30)!important;color:#fff!important}
+.live-clock-panel strong{color:var(--ps-yellow)!important}
+.live-score-grid>div{border:1px solid #c1cdd5;background:linear-gradient(#fff,#e5ebef)!important}
+.live-score-grid>div strong{color:#0b2e4c}
+.live-total-panel{border:1px solid #d4b45c;background:linear-gradient(#fff1b7,#f4c94d)!important;color:#102c45!important}
+.live-total-panel strong{color:#071f36!important}
+.live-commentary{border-left:4px solid var(--ps-orange)!important;background:#fff!important;color:#293f51!important}
+.live-leaderboard-panel h3{background:linear-gradient(#174d75,#08243f)!important;border-bottom:2px solid var(--ps-yellow)}
+.live-leaderboard th{background:linear-gradient(#1c527b,#0a2b49)!important}
+.live-leaderboard tbody tr.is-current td{background:#ffe17a!important;color:#172c3c!important}
+.calendar-results-link{background:#174e78!important;border:1px solid #08243f}
+#TRESC .ZAWARTOSC img{max-width:100%;height:auto}
+#LINKI a:focus-visible,#MENU a:focus-visible,#TRESC a:focus-visible,#TRESC button:focus-visible,#TRESC select:focus-visible{outline:2px solid #d88710;outline-offset:2px}
+@media(max-width:820px){body{padding:0!important}#top{width:100%!important;border:0}#BODY{grid-template-columns:190px minmax(0,1fr)}#MENU{padding:12px 8px 16px 10px!important}#TRESC .ZAWARTOSC{padding:14px 13px 22px!important}}
+@media(max-width:620px){#BODY{grid-template-columns:1fr;grid-template-areas:"brand" "nav" "side" "content" "foot"}#LOGO{min-height:70px;padding:9px 13px!important}#LOGO img{max-height:53px!important}#LINKI{padding:0 5px!important}#LINKI ul{justify-content:center}#LINKI a:link,#LINKI a:visited{padding:10px 8px;font-size:9px!important}#MENU{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px!important;border-right:0;border-bottom:1px solid #9aabb7}#MENU .MENU{margin:0!important}#MENU .NAGLOWEK{padding:8px!important;font-size:10px!important}#MENU .ZAWARTOSC{padding:4px!important}#MENU .ZAWARTOSC a:link,#MENU .ZAWARTOSC a:visited{padding:6px;font-size:10px!important}#TRESC .ZAWARTOSC{padding:12px 9px 20px!important}#TRESC .ZAWARTOSC table:not(.live-judges){display:block;width:100%;overflow-x:auto;white-space:nowrap}#STOPKA{padding:10px!important}.profile-skier-layout{grid-template-columns:minmax(0,1fr)!important}.skier-figure-panel{max-width:300px;width:100%;margin:0 auto}.shop-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
