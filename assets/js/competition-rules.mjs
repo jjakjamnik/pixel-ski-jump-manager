@@ -147,7 +147,7 @@ export const LIVE_TIMELINE = Object.freeze([
 export const RANDOM_EVENT_RULES = Object.freeze({
   ankle_sprain: {
     targetOccurrences: 2, withinSeasons: 3, absenceWeekends: 1,
-    moraleChange: -1.00, formChange: -1.00
+    moraleChange: -1.50, formChange: -1.50
   },
   quadriceps_strain: {
     targetOccurrences: 1, withinSeasons: 3, absenceWeekends: 2,
