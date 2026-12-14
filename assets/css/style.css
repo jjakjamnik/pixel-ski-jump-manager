@@ -849,3 +849,31 @@ body { overflow-x: hidden; }
 @media (prefers-reduced-motion:reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; }
 }
+
+/* Ujednolicone tabele na kalendarzu, rekordach, sklepie i zestawieniach. */
+#TRESC .ZAWARTOSC table:not(.live-judges) {
+  border-collapse:collapse;
+  border-spacing:0;
+  color:#222;
+  font-size:11px;
+}
+#TRESC .ZAWARTOSC table:not(.live-judges) th {
+  padding:8px 7px;
+  border:1px solid #444;
+  background:#222;
+  color:#fff;
+  font-weight:bold;
+  text-align:center;
+  vertical-align:middle;
+}
+#TRESC .ZAWARTOSC table:not(.live-judges) td {
+  padding:7px;
+  border:1px solid #d0d0d0;
+  background:#f5f5f5;
+  color:#222;
+  text-align:center;
+  vertical-align:middle;
+}
+#TRESC .ZAWARTOSC table:not(.live-judges) tbody tr:nth-child(even) td { background:#e8e8e8; }
+#TRESC .ZAWARTOSC table:not(.live-judges) tbody tr:hover td { background:#fff; }
+#TRESC .ZAWARTOSC table:not(.live-judges) img { vertical-align:middle; }
