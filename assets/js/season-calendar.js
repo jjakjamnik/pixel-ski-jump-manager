@@ -24,7 +24,7 @@ async function renderCalendar(){
   body.replaceChildren();
   if(!data?.length){setText("calendar-season-meta","Brak zapisanego kalendarza sezonu.");return;}
   const season=data[0];
-  setText("calendar-season-meta",`Sezon ${season.season_number} · ${statusLabels[season.season_status]||season.season_status} · ${formatDay(season.starts_on)}–${formatDay(season.ends_on)} · 15 weekendów / 45 wydarzeń`);
+  const weekendCount = new Set(data.map((event) => event.week_number)).size;\n  const eventCount = data.length;\n  setText("calendar-season-meta",`Sezon ${season.season_number} · ${statusLabels[season.season_status]||season.season_status} · ${formatDay(season.starts_on)}–${formatDay(season.ends_on)} · ${weekendCount} weekendy / ${eventCount} wydarzeń`);
   data.forEach((event,index)=>{
     const row=document.createElement("tr");if(index%2)row.style.backgroundColor="#d4d2d2";
     addCell(row,formatDate(event.scheduled_at));addCell(row,event.city);
