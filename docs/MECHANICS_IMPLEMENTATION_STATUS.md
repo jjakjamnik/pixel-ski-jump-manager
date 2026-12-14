@@ -326,6 +326,7 @@ Ta sekcja jest nadrzędna wobec starszych notatek historycznych w tym pliku. Opi
 - Cron `pixel-ski-season-engine` uruchamia funkcję `process_due_competition_events()` co minutę.
 - Funkcja aktywuje sezon w dniu jego rozpoczęcia, przygotowuje listę startową, symuluje serię i przechodzi do następnej serii po 60 sekundach na każdego uczestnika.
 - Wyniki skoków są obliczane z wyprzedzeniem dla serii, a transmisja ujawnia je stopniowo według wspólnego zegara serwera.
+- Końcowa klasyfikacja konkursu sumuje punkty z pierwszej i drugiej serii; miejsce, punkty PŚ i nagroda są przypisywane dopiero po finale. Wyniki publiczne pokazują sumę obu serii.
 - Test transakcyjny całego weekendu: 5 serii, co najmniej 232 skoki, 3 zakończone wydarzenia. Po teście wykonano `ROLLBACK`; sezon 1 pozostał `setup`, bez testowych wyników.
 
 ### Potencjał i symulacja skoków
