@@ -2,7 +2,8 @@ import {
   getPlacementPoints,
   getCompetitionPrize,
   calculateDistancePoints,
-  calculateWindPoints
+  calculateWindPoints,
+  calculateOverallPotential
 } from "./competition-rules.mjs";
 
 export const QUALIFICATION_CUTOFF = 50;
@@ -158,13 +159,13 @@ export function simulateBotJump(bot, hill, wind, options = {}) {
   const takeoff = skill("skillTakeoff", "skill_takeoff");
   const landing = skill("skillLanding", "skill_landing");
   const condition = skill("skillCondition", "skill_condition");
-  const averageSkill = (technique + takeoff + landing + condition) / 4;
+  const potential = calculateOverallPotential(bot).totalPotential;
 
   const hillK = Number(hill?.kPoint ?? hill?.k_point);
   const distanceNoise = (rng() * 2 - 1) * BOT_JUMP_MODEL.distanceNoiseMeters;
   const distance = Number((
     hillK +
-    (averageSkill - BOT_JUMP_MODEL.skillReference) * BOT_JUMP_MODEL.metersPerSkillPoint +
+    (potential - BOT_JUMP_MODEL.skillReference) * BOT_JUMP_MODEL.metersPerSkillPoint +
     distanceNoise
   ).toFixed(1));
 
@@ -173,8 +174,7 @@ export function simulateBotJump(bot, hill, wind, options = {}) {
   const windPoints = calculateWindPoints(windValue);
 
   const judgeBase = BOT_JUMP_MODEL.judgeBaseNote +
-    (((technique + landing) / 2) - BOT_JUMP_MODEL.skillReference) *
-    BOT_JUMP_MODEL.judgeSkillInfluence;
+    (potential - BOT_JUMP_MODEL.skillReference) * BOT_JUMP_MODEL.judgeSkillInfluence;
   const fell = options.fell === true;
   const judgeScores = Array.from({ length: 5 }, () => {
     const variation = randomInteger(rng, -BOT_JUMP_MODEL.judgeNoiseHalfPoints, BOT_JUMP_MODEL.judgeNoiseHalfPoints) / 2;
