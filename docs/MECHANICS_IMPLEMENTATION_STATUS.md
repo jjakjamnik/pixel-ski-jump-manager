@@ -14,13 +14,13 @@ Backup przed tym etapem: `backup/przed-wdrozeniem-pozostalych-mechanik-2026-12-1
 | 5. Strój | Wdrożona baza poziomów i ważony bonus stroju. |
 | 6. Forma | Wdrożona: analiza 5 ostatnich konkursów, trend serii, zapis tygodniowy w Supabase i widok profilu; wpływ na fizykę skoku czeka na finalną formułę potencjału. |
 | 7. Morale | Wdrożone: start 5,00, tygodniowe rozliczenie po weekendzie, historia zmian i blokada podwójnego naliczenia. |
-| 8. Weekend / Puchar Świata | Dodano stałe formatu 72 uczestników, 50 kwalifikujących się i 30 w II serii; brak backendu konkursowego i wspólnego zestawu botów/graczy. |
-| 9. Punktacja | Dodano jawne reguły punktów za odległość, wiatr oraz punkty i nagrody za miejsca 1–30. Ocena sędziowska i pełna suma skoku wymagają doprecyzowania. |
+| 8. Weekend / Puchar Świata | Wdrożony roster 72 miejsc, boty i gracze, kwalifikacje oraz konkursy sobota/niedziela, awanse z remisami, wyniki i serie konkursowe. Sezon 1 jest przygotowany, ale nadal ma status setup. |
+| 9. Punktacja | Wdrożona symulacja skoków: odległość, wiatr, pięć not sędziowskich, upadki, ranking, punkty PŚ i nagrody; część parametrów modelu dystansu pozostaje testowa. |
 | 10. LIVE | Wspólny zegar 60 sekund na skok, serwerowe ujawnianie danych etapami, publiczny stan transmisji i strona LIVE z komentatorem. |
 | 11. Finanse | Nagrody konkursowe wypłacane automatycznie w poniedziałkowym update; historia transakcji i ochrona przed duplikatami. Fan Club i sponsorzy pozostają do wdrożenia. |
 | 12. Sklep | Wdrożony zakup wyposażenia przez kontrolowaną funkcję bazodanową. |
-| 13. Zdarzenia losowe | Sponsor losowany raz na dwuletni cykl, wypłata 25 000$ i +2 morale; kontuzje, kłótnia i zagubiony sprzęt nadal do wdrożenia. |
-| 14. Kalendarz | Istnieje statyczny kalendarz referencyjny; nie jest podłączony do harmonogramu konkursów. |
+| 13. Zdarzenia losowe | Wdrożono losowanie sponsorów oraz system kontuzji z absencją, karami do morale/formy, ochroną treningu i wykluczeniem z zawodów. Kłótnia z trenerem i zagubiony sprzęt pozostają do wdrożenia. |
+| 14. Kalendarz | Sezon 1 ma zapisane 20 weekendów / 60 wydarzeń od 18.12.2026 do 02.05.2027; szczegóły skoczni i miast są jeszcze do przypisania. |
 | 15. Wiek / kariera | Nowi zawodnicy startują w wieku 16 lat; dodano stałe 20 tygodni sezonu, 2 tygodnie przerwy i +1 rok na sezon; brak automatycznego zwiększania wieku. |
 
 ## Zmiany w tym etapie
@@ -134,7 +134,18 @@ Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wc
 - W poniedziałkowym update sponsor wypłaca 25 000$ i podnosi morale o 2.00 (z ograniczeniem poziomu do 7.00). Aktywny sponsor jest wyświetlany w profilu zawodnika.
 - Dodano historię zdarzeń sponsorskich z dostępem gracza wyłącznie do własnych wpisów. Cron działa w poniedziałki, a ponowne wywołanie nie dubluje wypłaty.
 - Test transakcyjny: pierwsze wywołanie wypłaciło 25 000$, podniosło morale z 5.00 do 7.00 i przypisało sponsora; drugie wywołanie wypłaciło 0$. Test zakończony `ROLLBACK`.
-- Kontuzje, kłótnia z trenerem i zagubiony sprzęt pozostają do wdrożenia. Nie przypisano im jeszcze zachowań poza dokładnymi wartościami zapisanymi w specyfikacji.
+- System kontuzji wdrożono w osobnej sekcji poniżej. Kłótnia z trenerem i zagubiony sprzęt pozostają do wdrożenia.
+
+### Mechanika 13 — kontuzje (14.12.2026)
+- Dodano plany losowych zdarzeń dla wszystkich uczestników rosteru: graczy i botów.
+- W każdym trzysezonowym cyklu plan obejmuje 2 skręcenia stawu skokowego (1 weekend absencji, morale -1.00, forma -1.00) oraz 1 naciągnięcie mięśni czworogłowych uda (2 weekendy absencji, morale -2.00, forma -2.00).
+- Dla każdego uczestnika losowany jest również cel 1–2 zerwań ACL w całej karierze. Pierwsze ACL jest planowane w pierwszym cyklu, a ewentualne drugie w następnym cyklu trzysezonowym (4 weekendy absencji, morale -3.00, forma -3.00).
+- Daty kontuzji są losowane z dostępnych weekendów cyklu. Harmonogram nie nakłada okresów absencji jednego zawodnika; okres powrotu jest liczony w weekendach konkursowych, więc dwutygodniowa przerwa między sezonami nie skraca kontuzji.
+- W poniedziałkowym update kontuzja zostaje aktywowana. Zawodnik nie może trenować (zabezpieczenie triggerem nie zużywa jednostki treningowej ani nie podnosi licznika), nie startuje w kwalifikacjach/konkursach i nie jest nadpisywany przez tygodniowe wyliczenie formy.
+- Kara do formy jest odwzorowana na istniejącej skali kategorii: każdy punkt kary obniża formę o jeden poziom (wysoka → średnia → niska), bez zejścia poniżej niskiej. Morale jest obniżane z ograniczeniem do zakresu 1.00–7.00.
+- Po zakończeniu absencji zawodnik automatycznie wraca do treningów i zawodów. Profil gracza pokazuje typ kontuzji i sezon/tydzień powrotu.
+- Test transakcyjny: utworzono 72 plany i 288 terminów pierwszego cyklu; potwierdzono brak nakładających się kontuzji, blokadę treningu, oznaczenie startu jako `injured`, ochronę formy oraz automatyczny powrót. Test zakończony `ROLLBACK`.
+- Cron `pixel-ski-weekly-injuries` uruchamia aktualizację w poniedziałki czasu polskiego. Sezon 1 nadal ma status `setup`; test nie uruchomił zawodów ani nie pozostawił kontuzji w danych produkcyjnych.
 
 ### Mechaniki 14–15 — kalendarz i wiek
 - Powstaje nowy kalendarz 20-tygodniowego sezonu.
