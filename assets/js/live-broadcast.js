@@ -18,6 +18,7 @@ const elements = {
   wind: byId("live-wind"),
   windPoints: byId("live-wind-points"),
   distance: byId("live-distance"),
+  scoreDistance: byId("live-score-distance"),
   distancePoints: byId("live-distance-points"),
   judgeA: byId("live-judge-a"),
   judgeB: byId("live-judge-b"),
@@ -197,7 +198,7 @@ function renderEvent(event) {
 
 function resetJumpFields() {
   for (const key of [
-    "wind", "windPoints", "distance", "distancePoints", "judgeA", "judgeB",
+    "wind", "windPoints", "distance", "scoreDistance", "distancePoints", "judgeA", "judgeB",
     "judgeC", "judgeD", "judgeE", "judgeTotal", "totalPoints", "eventTotalPoints", "place"
   ]) setText(elements[key], "—");
   setText(elements.fall, "");
@@ -317,6 +318,7 @@ function renderStatus(state) {
   setText(elements.wind, current.wind_ms == null ? "—" : `${formatNumber(current.wind_ms, 1, true)} m/s`);
   setText(elements.windPoints, current.wind_points == null ? "—" : `${formatNumber(current.wind_points)} pkt`);
   setText(elements.distance, current.distance_m == null ? "—" : `${formatNumber(current.distance_m)} m`);
+  setText(elements.scoreDistance, current.distance_m == null ? "—" : `${formatNumber(current.distance_m)} m`);
   setText(elements.distancePoints, current.distance_points == null ? "—" : `${formatNumber(current.distance_points)} pkt`);
 
   setText(elements.judgeA, current.judge_a == null ? "—" : `${formatNumber(current.judge_a)} pkt`);
