@@ -1,4 +1,5 @@
 import test from "node:test";
+import { generateLiveCommentary, LIVE_COMMENTARY_TEMPLATE_COUNTS } from "../assets/js/live-commentary.mjs";
 import assert from "node:assert/strict";
 import {
   calculateDistancePoints,
@@ -138,4 +139,38 @@ test("seria czterech kolejnych poprawiających lub pogarszających miejsc zmieni
   assert.equal(calculateFormLevel([10, 8, 11, 7]).trend, "stable");
   assert.throws(() => calculateFormLevel([1, 2, 3, 4, 5, 6]), TypeError);
   assert.throws(() => calculateFormLevel([0, 51]), RangeError);
+});
+
+
+test("komentator LIVE wstawia dane zawodnika, wiatr, wynik i historię", () => {
+  const commentary = generateLiveCommentary({
+    firstName: "Jan",
+    lastName: "Chochołek",
+    age: 24,
+    nationality: "Polska",
+    wind: -0.4,
+    distance: 134.5,
+    totalPoints: 278.6,
+    place: 2,
+    lastPlace: 7,
+    worldCupWins: 3
+  }, { rng: () => 0 });
+
+  assert.match(commentary, /Jan Chochołek/);
+  assert.match(commentary, /24-letni/);
+  assert.match(commentary, /Polska/);
+  assert.match(commentary, /-0.4 m\/s/);
+  assert.match(commentary, /134.5 m/);
+  assert.match(commentary, /278.6 punktów/);
+  assert.match(commentary, /2\. miejsce/);
+  assert.match(commentary, /3 zwycięstw w Pucharze Świata/);
+  assert.match(commentary, /7\. miejsce/);
+  assert.equal(LIVE_COMMENTARY_TEMPLATE_COUNTS.opening, 4);
+});
+
+test("komentator LIVE ma bezpieczne wartości zastępcze i waliduje generator losowy", () => {
+  const commentary = generateLiveCommentary({}, { rng: () => 0 });
+  assert.ok(!commentary.includes("undefined"));
+  assert.ok(!commentary.includes("NaN"));
+  assert.throws(() => generateLiveCommentary({}, { rng: () => 1 }), RangeError);
 });
