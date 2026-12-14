@@ -52,6 +52,10 @@ function updateProfileTable(player) {
   setText("#player-id", String(player.id).padStart(3, "0"));
   setText("#player-age", String(player.age));
   setText("#player-sponsor", player.active_sponsor?.name || "Brak");
+  const fanMembers = Number(player.fan_club_members ?? 0);
+  const pendingFans = Number(player.fan_club_pending_payout_members ?? 0);
+  setText("#player-fan-club-members", `${fanMembers.toLocaleString("pl-PL")} ${fanMembers === 1 ? "osoba" : fanMembers >= 2 && fanMembers <= 4 ? "osoby" : "osób"}`);
+  setText("#player-fan-club-payout", `${(pendingFans * 150).toLocaleString("pl-PL")} zł (po sezonie)`);
   const injuryLabels = {
     ankle_sprain: "Skręcenie stawu skokowego",
     quadriceps_strain: "Naciągnięcie mięśni czworogłowych uda",
@@ -129,7 +133,7 @@ async function initProfile() {
 
   const { data: player, error } = await supabase
     .from("players")
-    .select("id, first_name, last_name, age, nationality, skill_technique, skill_takeoff, skill_landing, skill_condition, balance, morale, form_level, active_sponsor:sponsors(name), injury_type, injury_return_season, injury_return_week, gear_helmet_level, gear_goggles_level, gear_suit_level, gear_pants_level, gear_skis_level")
+    .select("id, first_name, last_name, age, nationality, skill_technique, skill_takeoff, skill_landing, skill_condition, balance, morale, form_level, fan_club_members, fan_club_pending_payout_members, active_sponsor:sponsors(name), injury_type, injury_return_season, injury_return_week, gear_helmet_level, gear_goggles_level, gear_suit_level, gear_pants_level, gear_skis_level")
     .eq("user_id", session.user.id)
     .single();
 
