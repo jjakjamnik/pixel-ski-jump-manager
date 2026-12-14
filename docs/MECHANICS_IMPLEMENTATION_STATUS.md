@@ -178,3 +178,14 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - Dodano cron `pixel-ski-weekly-bot-training`, który uruchamia funkcję w środy od 03:00 czasu `Europe/Warsaw`; idempotencja po dacie zapobiega wielokrotnemu treningowi w tym samym tygodniu.
 - Sezon 1 pozostaje w statusie `setup`, więc boty nie zaczęły jeszcze rozwijać się w realnych danych.
 - Test transakcyjny: 72 boty otrzymały po jednym losowym treningu, drugi przebieg tego samego dnia zwrócił 0; żaden bot nie przekroczył limitu wieku. Test zakończono ROLLBACK — wszystkie wartości produkcyjne pozostały bez zmian.
+
+
+### Mechanika 14 — kalendarz sezonu (14.12.2026)
+- Ustawiono roboczy start sezonu 1 na piątek 18.12.2026.
+- Sezon obejmuje 20 weekendów konkursowych; ostatni weekend przypada 30.04–02.05.2027.
+- W bazie zapisano 60 wydarzeń: kwalifikacje w piątki oraz konkursy w soboty i niedziele, zawsze o 16:00 czasu Europe/Warsaw.
+- Sezon pozostaje w statusie `setup`; żadne zawody nie zostały uruchomione. Miasta, skocznie i punkty K pozostają puste do czasu zatwierdzenia pełnej trasy sezonu.
+- Po zakończeniu sezonu przewidziana jest 2-tygodniowa przerwa; dokładny moment rozpoczęcia kolejnego sezonu będzie wyliczany od końca pierwszego.
+- Dodano `generateSeasonCalendar()` do `assets/js/competition-rules.mjs`, która generuje 60 terminów dla dowolnej daty startu przypadającej w piątek.
+- Dodano test dat początku i końca sezonu oraz walidacji piątkowej daty startowej.
+- Tryb przyspieszonego czasu nie został jeszcze wdrożony. Decyzja robocza do kolejnego etapu: tryb testowy może skracać dzień gry do około 5 minut rzeczywistych, natomiast sam konkurs powinien móc być rozgrywany w czasie rzeczywistym z 60-sekundową transmisją skoku. Nie aktywować przyspieszenia przed zakończeniem pozostałych mechanik i testem całego sezonu.
