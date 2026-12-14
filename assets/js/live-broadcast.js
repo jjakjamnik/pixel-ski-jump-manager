@@ -7,6 +7,10 @@ const elements = {
   eventName: byId("live-event-name"),
   eventMeta: byId("live-event-meta"),
   roundMeta: byId("live-round-meta"),
+  playerTurn: byId("live-player-turn"),
+  playerTurnName: byId("live-player-turn-name"),
+  playerTurnPosition: byId("live-player-turn-position"),
+  playerTurnCountdown: byId("live-player-turn-countdown"),
   card: byId("live-athlete-card"),
   startNumber: byId("live-start-number"),
   athleteName: byId("live-athlete-name"),
@@ -42,6 +46,9 @@ let commentaryKey = "";
 let commentaryStepKey = "";
 let completedStartNumber = null;
 let pollInProgress = false;
+let playerTurnEventId = null;
+let playerTurnStartNumber = null;
+let playerTurnLookupInProgress = false;
 
 function setText(element, value, fallback = "—") {
   if (element) element.textContent = value == null || value === "" ? fallback : String(value);
@@ -99,6 +106,43 @@ function seededRandom(seedText) {
   };
 }
 
+async function loadPlayerStartNumber(eventId) {
+  if (!eventId || playerTurnEventId === eventId || playerTurnLookupInProgress) return;
+  playerTurnLookupInProgress = true;
+  playerTurnEventId = eventId;
+  playerTurnStartNumber = null;
+  try {
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError) throw userError;
+    if (!userData?.user) return;
+    const { data: player, error: playerError } = await supabase.from("players").select("id, first_name, last_name").eq("user_id", userData.user.id).maybeSingle();
+    if (playerError) throw playerError;
+    if (!player) return;
+    setText(elements.playerTurnName, player.first_name + " " + player.last_name);
+    const { data: entry, error: entryError } = await supabase.from("competition_event_entries").select("start_number").eq("event_id", eventId).eq("participant_player_id", player.id).maybeSingle();
+    if (entryError) throw entryError;
+    playerTurnStartNumber = entry?.start_number == null ? null : Number(entry.start_number);
+    updatePlayerTurn();
+  } catch (error) { console.warn("LIVE player turn:", error); }
+  finally { playerTurnLookupInProgress = false; }
+}
+
+function updatePlayerTurn() {
+  if (!elements.playerTurn || !latestState?.round || playerTurnStartNumber == null) { show(elements.playerTurn, false); return; }
+  const round = latestState.round;
+  const currentOrder = Number(round.jump_number || 1);
+  const total = Number(round.participants || 0);
+  const remainingJumps = Math.max(0, playerTurnStartNumber - currentOrder);
+  setText(elements.playerTurnPosition, playerTurnStartNumber + " / " + total);
+  if (remainingJumps === 0) setText(elements.playerTurnCountdown, "TERAZ — to Twoja kolej!");
+  else {
+    const secondsUntil = Math.max(0, remainingJumps * 30 - Number(round.seconds_in_jump || 0));
+    const minutes = Math.floor(secondsUntil / 60);
+    const seconds = secondsUntil % 60;
+    setText(elements.playerTurnCountdown, "Przed Tobą " + remainingJumps + " " + (remainingJumps === 1 ? "zawodnik" : "zawodników") + " · około " + minutes + ":" + String(seconds).padStart(2, "0"));
+  }
+  show(elements.playerTurn, true);
+}
 function renderEvent(event) {
   setText(elements.eventName, eventTypeLabel(event.event_type));
   const hill = event.hill_name && event.k_point
@@ -152,7 +196,7 @@ function renderStatus(state) {
     serverOffsetMs = new Date(state.server_now).getTime() - Date.now();
   }
 
-  if (state.event) renderEvent(state.event);
+  if (state.event) { renderEvent(state.event); loadPlayerStartNumber(state.event.id); }
 
   if (state.state === "waiting") {
     show(elements.card, false);
@@ -282,6 +326,8 @@ function updateBroadcastClock() {
 
   const seconds = elapsed % 30;
   const remaining = 30 - seconds;
+  latestState.round.seconds_in_jump = seconds;
+  updatePlayerTurn();
   if (elements.progress) { elements.progress.max = 30; elements.progress.value = seconds; }
   setText(elements.clock, `${String(Math.floor(remaining / 60)).padStart(2, "0")}:${String(remaining % 60).padStart(2, "0")}`);
 }
