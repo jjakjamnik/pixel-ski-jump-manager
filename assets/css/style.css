@@ -877,3 +877,6 @@ body { overflow-x: hidden; }
 #TRESC .ZAWARTOSC table:not(.live-judges) tbody tr:nth-child(even) td { background:#e8e8e8; }
 #TRESC .ZAWARTOSC table:not(.live-judges) tbody tr:hover td { background:#fff; }
 #TRESC .ZAWARTOSC table:not(.live-judges) img { vertical-align:middle; }
+/* Dopasowanie górnego paska nawigacji do szerokości ekranu. */
+#LINKI { line-height:1.6; }
+#LINKI ul li { display:inline-block; vertical-align:middle; }
