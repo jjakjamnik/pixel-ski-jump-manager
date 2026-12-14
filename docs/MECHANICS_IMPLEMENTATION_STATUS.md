@@ -190,3 +190,18 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - Dodano test dat początku i końca sezonu oraz walidacji piątkowej daty startowej.
 - GitHub Actions: 19/19 testów zakończonych sukcesem (run 28). Pierwszy przebieg wykrył błędne escapowanie regexu daty; poprawiono je i ponowiony test przeszedł.
 - Tryb przyspieszonego czasu nie został jeszcze wdrożony. Decyzja robocza do kolejnego etapu: tryb testowy może skracać dzień gry do około 5 minut rzeczywistych, natomiast sam konkurs powinien móc być rozgrywany w czasie rzeczywistym z 60-sekundową transmisją skoku. Nie aktywować przyspieszenia przed zakończeniem pozostałych mechanik i testem całego sezonu.
+
+
+### Mechanika 7 — automatyczne morale po weekendzie (14.12.2026)
+- Dodano `players.morale` z wartością początkową 5,00 oraz zakresem 1,00–7,00.
+- Typ morale botów zmieniono na `numeric(3,2)`, aby obsługiwać przyrosty co 0,25; dotychczasowe wartości zostały zachowane.
+- Dodano `competition_events.host_country` na potrzeby bonusu za start w ojczyźnie. Kalendarz nie ma jeszcze przypisanych lokalizacji, więc ten bonus pozostaje nieaktywny, dopóki nie uzupełnimy kraju gospodarza.
+- Dodano tabelę `competition_weekend_morale` z historią naliczeń i unikalnością sezon/tydzień/zawodnik.
+- Funkcja `process_weekend_morale(uuid)` rozlicza morale po zakończeniu niedzielnego konkursu, dopiero gdy kwalifikacje, sobota i niedziela są zakończone.
+- Naliczane sytuacje: zwycięstwo kwalifikacji (+0,50), zwycięstwo konkursu (+1,00), poprawa/pogorszenie miejsca względem poprzedniego konkursu tego samego dnia (+/-0,25 za pozycję), brak kwalifikacji (-0,75), brak awansu do top30 (-0,50), start w kraju ojczystym (+0,25).
+- Zgodnie z ustaleniem użytkownika zdarzenia w jednym weekendzie nie sumują się: wybierana jest pojedyncza zmiana o największej wartości bezwzględnej. Przy remisie wybierana jest dodatnia zmiana. Morale jest ograniczane do zakresu 1,00–7,00.
+- Trigger automatycznie uruchamia rozliczenie po ukończeniu niedzieli; jeśli wydarzenia weekendu kończą się w innej kolejności, próbuje ponownie po ukończeniu pozostałych wydarzeń. Unikalny zapis chroni przed podwójnym naliczeniem.
+- RLS jest włączone dla historii; funkcje wykonawcze są niedostępne dla `anon` i `authenticated`, a RPC może wywołać `service_role`.
+- Test całego weekendu w transakcji: 72 zawodników otrzymało wpis historii, 51 miało zmianę morale, wartości pozostały w przedziale 4,25–6,00; drugie wywołanie zwróciło `already_processed`.
+- Test zakończono `ROLLBACK`: po teście 0 zapisanych wpisów historii, 0 wydarzeń poza statusem `scheduled`, sezon nadal `setup`, żaden bot ani gracz nie zachował zmienionego morale.
+- Forma pozostaje osobnym, następnym etapem. Nie dodano progów ani reguł przejść, ponieważ użytkownik nie zatwierdził jeszcze szczegółowego algorytmu.
