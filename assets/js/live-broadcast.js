@@ -50,7 +50,7 @@ let playerTurnStartNumber = null;
 let playerTurnLookupInProgress = false;
 
 const flagPaths = {
-  "Austria":"../assets/source/flags/AUT.png","Czechy":"../assets/source/flags/CZE.png",
+  "Austria":"../assets/source/flags/AUT.png","Bułgaria":"../assets/source/flags/BUL.png","Estonia":"../assets/source/flags/EST.png","Korea Południowa":"../assets/source/flags/KOR.png","Rosja":"../assets/source/flags/RUS.png","Turcja":"../assets/source/flags/TUR.png","Ukraina":"../assets/source/flags/UKR.png","Czechy":"../assets/source/flags/CZE.png",
   "Finlandia":"../assets/source/flags/FIN.png","Francja":"../assets/source/flags/FRA.png",
   "Japonia":"../assets/images/flags/JPN.svg","Kanada":"../assets/source/flags/CAN.png",
   "Niemcy":"../assets/images/flags/GER.svg","Norwegia":"../assets/source/flags/NOR.png",
