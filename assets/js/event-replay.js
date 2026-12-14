@@ -48,7 +48,10 @@ async function init(){
  if(error){text("event-results-meta","Nie udało się pobrać wyników wydarzenia.");console.error(error);return;}
  if(!data?.length){text("event-results-meta","Wyniki będą dostępne po zakończeniu zawodów i zapisaniu wszystkich serii.");$("event-results-body").innerHTML='<tr><td colspan="12">Brak zapisanych wyników.</td></tr>';return;}
  state.jumps=data.map(r=>({...r,start_number:Number(r.start_number),round_number:Number(r.round_number)}));
- const {data:calendar}=await supabase.rpc("get_public_season_calendar",{p_season_number:null});\n const event=calendar?.find(item=>item.event_id===eventId);\n const eventName=event?(event.city+" · "+event.hill_name+" K-"+event.k_point+" · "+({qualification:"Kwalifikacje",saturday:"Konkurs sobotni",sunday:"Konkurs niedzielny"}[event.event_type]||"Zawody")):"Zapisane wydarzenie";\n text("event-results-meta",eventName+" · "+new Set(state.jumps.map(j=>j.round_number)).size+" serii · "+new Set(state.jumps.map(j=>j.start_number)).size+" zawodników · "+(state.jumps.length*30)+" sekund retransmisji w tempie 1×");
+ const {data:calendar}=await supabase.rpc("get_public_season_calendar",{p_season_number:null});
+ const event=calendar?.find(item=>item.event_id===eventId);
+ const eventName=event?(event.city+" · "+event.hill_name+" K-"+event.k_point+" · "+({qualification:"Kwalifikacje",saturday:"Konkurs sobotni",sunday:"Konkurs niedzielny"}[event.event_type]||"Zawody")):"Zapisane wydarzenie";
+ text("event-results-meta",eventName+" · "+new Set(state.jumps.map(j=>j.round_number)).size+" serii · "+new Set(state.jumps.map(j=>j.start_number)).size+" zawodników · "+(state.jumps.length*30)+" sekund retransmisji w tempie 1×");
  $("replay-seek").max=String(Math.max(0,state.jumps.length-1));renderTable();bind();renderJump();
 }
 init();
