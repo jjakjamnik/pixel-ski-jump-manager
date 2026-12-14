@@ -1,5 +1,5 @@
 import { supabase } from "./supabase-client.js";
-import { generateLiveCommentary } from "./live-commentary.mjs";
+import { generateLiveCommentarySegment } from "./live-commentary.mjs";
 
 const byId = (id) => document.getElementById(id);
 const elements = {
@@ -38,7 +38,7 @@ const elements = {
 
 let latestState = null;
 let serverOffsetMs = 0;
-let commentaryKey = "";
+let commentaryKey = "";\nlet commentaryStepKey = "";\nlet completedStartNumber = null;
 let pollInProgress = false;
 
 function setText(element, value, fallback = "—") {
@@ -115,7 +115,7 @@ function resetJumpFields() {
   if (elements.commentary) delete elements.commentary.dataset.finalCommentary;
   show(elements.fall, false);
   show(elements.next, false);
-  commentaryKey = "";
+  commentaryKey = "";\n  commentaryStepKey = "";
 }
 
 function renderLeaderboard(rows) {
@@ -133,7 +133,7 @@ function renderLeaderboard(rows) {
   }
   for (const result of rows) {
     const row = document.createElement('tr');
-    if (latestState && latestState.current && latestState.current.start_number === result.start_number && latestState.current.total_points != null) row.classList.add('is-current');
+    if (completedStartNumber != null && Number(completedStartNumber) === Number(result.start_number)) row.classList.add('is-current');
     const values = [String(result.place) + '.', result.start_number, [result.first_name, result.last_name].filter(Boolean).join(' '), result.nationality || '—', result.distance_m == null ? '—' : `${formatNumber(result.distance_m)} m`, formatNumber(result.total_points)];
     for (const value of values) {
       const cell = document.createElement('td');
@@ -217,15 +217,39 @@ function renderStatus(state) {
   setText(elements.totalPoints, current.total_points == null ? "—" : formatNumber(current.total_points));
   setText(elements.eventTotalLabel, state.round.round_number === 1 ? "Suma po I serii" : "Suma konkursu");
   setText(elements.eventTotalPoints, current.event_total_points == null ? "—" : formatNumber(current.event_total_points));
-  setText(elements.place, current.place == null ? "—" : `${current.place}. miejsce (na teraz)`);
+  setText(elements.place, current.place == null ? "—" : `${current.place}. miejsce`);\n\n  if (current.total_points != null && current.judge_total != null) {\n    completedStartNumber = current.start_number;\n  }
 
   if (current.fell === true) {
     setText(elements.fall, "UPADEK");
     show(elements.fall, true);
   }
 
-  if (newJump) {
-    setText(elements.commentary, `Na belce ${current.first_name} ${current.last_name}. Rozpoczyna się jego próba na skoczni Ještěd. Obserwujemy lot zawodnika — za chwilę poznamy odległość i noty sędziowskie.`);
+  const secondsInJump = Number(state.round.seconds_in_jump ?? 0);
+  const commentaryPhases = [
+    [0, "opening"], [3, "approach"], [6, "takeoff"], [9, "flight"],
+    [12, "distance"], [15, "wind"], [18, "style"], [21, "landing"],
+    [24, "judges"], [27, "total"], [29, "ranking"]
+  ];
+  const activePhase = commentaryPhases.filter(([second]) => secondsInJump >= second).at(-1);
+  if (activePhase) {
+    const [phaseStart, phase] = activePhase;
+    const stepKey = `${key}:${phaseStart}`;
+    if (stepKey !== commentaryStepKey) {
+      const commentaryContext = {
+        ...current,
+        firstName: current.first_name,
+        lastName: current.last_name,
+        distance: current.distance_m,
+        distancePoints: current.distance_points,
+        wind: current.wind_ms,
+        windPoints: current.wind_points,
+        judgeTotal: current.judge_total,
+        totalPoints: current.total_points
+      };
+      const seed = seededRandom(`${stepKey}:${current.start_number}`);
+      setText(elements.commentary, generateLiveCommentarySegment(commentaryContext, phase, { rng: seed }));
+      commentaryStepKey = stepKey;
+    }
   }
 
   if (state.next) {
