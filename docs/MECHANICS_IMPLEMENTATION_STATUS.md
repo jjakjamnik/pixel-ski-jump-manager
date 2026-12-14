@@ -188,4 +188,5 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - Po zakończeniu sezonu przewidziana jest 2-tygodniowa przerwa; dokładny moment rozpoczęcia kolejnego sezonu będzie wyliczany od końca pierwszego.
 - Dodano `generateSeasonCalendar()` do `assets/js/competition-rules.mjs`, która generuje 60 terminów dla dowolnej daty startu przypadającej w piątek.
 - Dodano test dat początku i końca sezonu oraz walidacji piątkowej daty startowej.
+- GitHub Actions: 19/19 testów zakończonych sukcesem (run 28). Pierwszy przebieg wykrył błędne escapowanie regexu daty; poprawiono je i ponowiony test przeszedł.
 - Tryb przyspieszonego czasu nie został jeszcze wdrożony. Decyzja robocza do kolejnego etapu: tryb testowy może skracać dzień gry do około 5 minut rzeczywistych, natomiast sam konkurs powinien móc być rozgrywany w czasie rzeczywistym z 60-sekundową transmisją skoku. Nie aktywować przyspieszenia przed zakończeniem pozostałych mechanik i testem całego sezonu.
