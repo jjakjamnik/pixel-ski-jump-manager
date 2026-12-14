@@ -23,7 +23,7 @@
   justify-items: center;
   gap: 4px;
   min-width: 0;
-  transform: translateX(-6px);
+  transform: translate(-6px, 8px);
 }
 .skier-head {
   display: contents;
@@ -52,7 +52,7 @@
   grid-row: 1 / span 4;
   align-self: stretch;
   align-items: flex-end;
-  transform: translateX(-6px);
+  transform: translate(-6px, 8px);
 }
 .skier-figure img {
   display: block;
