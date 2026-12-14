@@ -118,3 +118,16 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - Początkowa forma: średnia; morale: 5,00.
 - Tabela ma włączone RLS. Zalogowani użytkownicy mogą odczytywać roster, ale nie mogą samodzielnie dodawać ani modyfikować botów.
 - Ważne: jest to przygotowana pula danych. Nie jest jeszcze podłączona do silnika konkursowego, losowania 72 uczestników ani zastępowania botów przez graczy.
+
+
+### Mechanika 8 — roster sezonu i zasady awansów (14.12.2026)
+- Utworzono `public.competition_seasons`; sezon 1 ma status `setup` i nie uruchamia jeszcze automatycznie zawodów.
+- Utworzono `public.competition_roster`; sezon 1 ma dokładnie 72 obsadzone sloty z botami.
+- Trzy postacie specjalne (Jan Chochołek, Szymon Banan, Dawid Pyszny) są na razie chronione przed zastąpieniem, aby pozostały w świecie gry.
+- Dodano trigger po utworzeniu profilu gracza: przydziela gracza do losowego wolnego slotu bota w aktywnym sezonie; punkty sezonowe slotu pozostają bez zmian, a ID zastąpionego bota jest zachowane.
+- Dodano trigger przed usunięciem profilu: przywraca bota do slotu, jeżeli gracz zostanie usunięty.
+- Tabele sezonu i rosteru mają RLS; bezpośredni odczyt i zapis przez role `anon` i `authenticated` są odebrane.
+- Dodano `assets/js/competition-engine.mjs`: walidację pola 72 zawodników, ranking wyników, awans z remisem na granicy limitu 50/30 oraz naliczanie punktów i nagród wyłącznie pierwszej trzydziestce.
+- Dodano 6 testów silnika konkursowego. Testy lokalne Node.js: 6/6 zaliczone.
+- Workflow GitHub Actions zmieniono tak, aby uruchamiał wszystkie pliki `tests/*.test.mjs`. Uruchomienia dla ostatniego commita nie pojawiły się jeszcze w API; nie deklarować zaliczenia CI.
+- Nie ma jeszcze symulatora skoków botów, zapisu wyników konkursów ani harmonogramu piątek/sobota/niedziela. Te elementy pozostają kolejnym etapem.
