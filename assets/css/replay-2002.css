@@ -1,0 +1,101 @@
+/* Pixel Ski Jump Manager — oprawa retransmisji inspirowana telewizyjną grafiką sportową 2002/03. */
+:root{color-scheme:light;--navy:#061a30;--navy2:#0b2b4a;--blue:#174e78;--blue2:#2b6f9d;--ice:#dce7ef;--silver:#b9c7d1;--paper:#edf1f3;--ink:#142638;--yellow:#ffc928;--orange:#e58a16;--line:#8c9eac;--white:#fff}
+*{box-sizing:border-box}
+html{min-width:320px;background:#aeb8c0}
+body.replay-page{margin:0;padding:22px 12px 34px;background:linear-gradient(180deg,#c7d0d7 0,#e4e8eb 230px,#aeb8c0 100%);color:var(--ink);font:13px/1.45 Arial,Helvetica,sans-serif}
+.replay-page a{color:inherit}
+.broadcast-shell{width:min(1120px,100%);margin:0 auto;background:#f3f5f6;border:1px solid #53697a;box-shadow:0 8px 28px #152b3c55}
+.broadcast-masthead{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:84px;padding:13px 22px;background:linear-gradient(180deg,#153b5c 0,#061b31 100%);border-bottom:4px solid var(--yellow);color:#fff}
+.brand-lockup{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:49px;height:49px;border:2px solid #d5e0e8;background:linear-gradient(145deg,#2c6e9a,#071c33);color:var(--yellow);font-size:21px;font-weight:900;font-style:italic;box-shadow:inset 0 0 0 2px #ffffff22}
+.brand-copy{display:flex;flex-direction:column;gap:3px}
+.brand-copy strong{font-size:clamp(16px,2.4vw,23px);font-style:italic;letter-spacing:1px;text-shadow:1px 2px #000}
+.brand-copy small{color:#b9d1e2;font-size:9px;font-weight:700;letter-spacing:2.1px}
+.masthead-season{display:flex;flex-direction:column;align-items:flex-end;padding-left:15px;border-left:1px solid #6c8499}
+.masthead-season span{color:#a9c1d3;font-size:9px;font-weight:bold;letter-spacing:1.5px}
+.masthead-season strong{color:var(--yellow);font-size:16px;font-style:italic}
+.broadcast-nav{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:linear-gradient(#e9eef1,#c8d2d9);border-bottom:1px solid #8597a4}
+.broadcast-nav a,.broadcast-nav .nav-current{display:block;padding:11px 15px;border-right:1px solid #a8b6c0;color:#15334b;font-size:10px;font-weight:900;letter-spacing:.7px;text-decoration:none}
+.broadcast-nav a:hover{background:#fff;color:#a45c00}
+.broadcast-nav .nav-current{background:linear-gradient(#ffdc62,#f2a91e);color:#172a3a}
+.broadcast-main{padding:18px 20px 20px}
+.section-ribbon{display:flex;align-items:center;gap:9px;min-height:30px;padding:5px 10px;background:linear-gradient(90deg,#0b2d4b,#174f79 68%,#0b2d4b);color:#fff;font-size:10px;font-weight:900;letter-spacing:1px}
+.ribbon-mark{width:7px;height:18px;background:var(--yellow);transform:skew(-18deg)}
+.section-ribbon strong{color:var(--yellow)}
+.ribbon-side{margin-left:auto;color:#c0d2df;font-size:9px}
+.event-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 3px 15px;border-bottom:1px solid #aab8c2}
+.eyebrow{color:#a15e0c;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.event-heading h1{margin:3px 0 4px;color:#0b2944;font-size:clamp(21px,3vw,31px);font-style:italic;line-height:1.05;text-shadow:1px 1px #fff}
+.event-heading p{margin:0;color:#4e6272;font-size:11px;font-weight:700}
+.event-stamp{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 76px;height:65px;border:1px solid #748b9c;background:linear-gradient(145deg,#f8fbfc,#aabac5);box-shadow:inset 0 0 0 3px #fff;color:#143653;transform:skew(-5deg)}
+.event-stamp span{font-size:9px;font-weight:900;letter-spacing:2px}
+.event-stamp strong{font-size:12px;line-height:1.05;text-align:center}
+.replay-panel,.results-section{margin-top:17px;border:1px solid #8194a2;background:#dce3e8;box-shadow:0 2px 4px #20384b20}
+.panel-titlebar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:37px;padding:7px 11px;background:linear-gradient(180deg,#174d75,#08243f);border-bottom:2px solid var(--yellow);color:#fff;font-size:12px;font-weight:900;letter-spacing:1px}
+.panel-titlebar>div{display:flex;align-items:center;gap:9px}
+.panel-index{display:grid;place-items:center;width:22px;height:21px;background:var(--yellow);color:#142a3d;font-size:10px;font-style:italic}
+.panel-titlebar>strong{color:#ffda62;font-size:9px;letter-spacing:1px}
+.replay-status{padding:4px 8px;border:1px solid #7894a8;background:#041a2c;color:#b9e2ff!important}
+.replay-screen{padding:12px;background:linear-gradient(180deg,#f9fbfc,#d7e0e6);border-bottom:1px solid #a0b0bb}
+.replay-screen-top{display:flex;justify-content:space-between;align-items:center;padding:0 1px 8px;border-bottom:1px solid #9aabb7}
+.screen-label{color:#486276;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.screen-clock{min-width:67px;padding:4px 8px;background:#071c30;color:#ffe16a;font:700 19px/1 'Courier New',monospace;text-align:center;border:1px solid #536d81;box-shadow:inset 0 0 5px #000}
+.replay-athlete{display:grid;grid-template-columns:74px minmax(0,1fr) minmax(125px,180px);align-items:center;gap:13px;padding:13px 2px}
+.athlete-number{display:flex;flex-direction:column;align-items:center;justify-content:center;height:67px;background:linear-gradient(145deg,#174e78,#071c31);border:2px solid #9aabb7;box-shadow:inset 0 0 0 2px #ffffff30;color:#fff}
+.athlete-number span{color:#b7d0e0;font-size:9px;font-weight:900;letter-spacing:1px}
+.athlete-number strong{color:var(--yellow);font:900 30px/.95 Arial,sans-serif}
+.athlete-identity{min-width:0}
+.round-label{color:#a15e0c;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.athlete-identity h2{margin:3px 0 2px;color:#092744;font-size:clamp(18px,2.8vw,27px);font-style:italic;line-height:1.05;overflow-wrap:anywhere}
+.athlete-identity p{margin:0;color:#4e6576;font-size:11px;font-weight:bold}
+.replay-distance-box{padding:8px 10px;border-left:4px solid var(--yellow);background:linear-gradient(90deg,#153e5e,#09243d);color:#fff;text-align:right}
+.replay-distance-box span{display:block;color:#b8d2e3;font-size:9px;font-weight:900;letter-spacing:1px}
+.replay-distance-box strong{display:block;margin-top:1px;color:#ffdc55;font:900 27px/1.15 Arial,sans-serif;font-style:italic}
+.replay-scoreboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;padding:1px;background:#526d82;border:1px solid #526d82}
+.score-cell{min-width:0;padding:9px 10px;background:linear-gradient(180deg,#f8fafb,#dce4e9)}
+.score-cell span{display:block;min-height:22px;color:#526b7e;font-size:9px;font-weight:900;letter-spacing:.5px}
+.score-cell strong{display:block;color:#102f4b;font:900 18px/1.15 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.score-total{background:linear-gradient(180deg,#fff1b7,#f4c94d)}
+.score-total span{color:#654a0c}
+.score-total strong{color:#071f36;font-size:23px}
+.judges-strip{display:grid;grid-template-columns:155px minmax(0,1fr);align-items:center;gap:10px;margin-top:10px;padding:8px 10px;background:#c5d0d8;border:1px solid #9aaab5}
+.judges-heading{color:#1b3c56;font-size:9px;font-weight:900;letter-spacing:1px}
+.replay-judges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.replay-judges span{padding:7px 3px;border:1px solid #a1b0ba;background:linear-gradient(#fff,#e3e9ed);color:#17334b;font-size:11px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
+.replay-commentary-line{display:flex;align-items:flex-start;gap:9px;margin-top:9px;padding:9px 11px;border-left:4px solid var(--orange);background:#fff;color:#293f51}
+.commentary-bullet{color:#bb6d0b;font-size:12px;font-weight:900}
+.replay-commentary-line p{margin:0;font-size:11px;line-height:1.5}
+.replay-console{padding:10px 12px;background:linear-gradient(#e6ebef,#c5d0d8)}
+.replay-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.replay-buttons button{min-height:34px;padding:7px 13px;border:1px solid #071d31;border-radius:2px;font:900 10px Arial,sans-serif;letter-spacing:.6px;cursor:pointer;box-shadow:inset 0 1px #ffffff55}
+.control-primary{background:linear-gradient(#2c6f9e,#0c3556);color:#fff}
+.control-secondary{background:linear-gradient(#fff,#d5dde3);color:#19364e}
+.replay-buttons button:hover{filter:brightness(1.08)}
+.replay-buttons label{margin-left:auto;color:#344f63;font-size:9px;font-weight:900;letter-spacing:1px}
+.replay-buttons select{min-height:32px;padding:5px 8px;border:1px solid #718695;background:#f8fafb;color:#15324b;font-size:10px;font-weight:bold}
+.replay-seek{display:block;width:100%;height:17px;margin:9px 0 2px;accent-color:#d58b17;cursor:pointer}
+.replay-progress-row{display:flex;justify-content:space-between;gap:10px;color:#4c6273;font-size:9px;font-weight:900;letter-spacing:.5px}
+.results-titlebar{margin-bottom:0}
+.results-intro{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:linear-gradient(#edf2f5,#cbd6de);border-bottom:1px solid #a1b0ba;color:#1b3b55;font-size:9px;font-weight:900;letter-spacing:.8px}
+.results-intro span{color:#a35f0c}
+.replay-table-wrap{width:100%;overflow:auto;background:#fff}
+.replay-results-table{width:100%;min-width:970px;border-collapse:collapse;border-spacing:0;color:#162d40;font-size:10px;font-variant-numeric:tabular-nums}
+.replay-results-table thead th{position:sticky;top:0;padding:9px 6px;background:linear-gradient(#1c527b,#0a2b49);border-right:1px solid #496a83;border-bottom:2px solid var(--yellow);color:#fff;font-size:9px;font-weight:900;letter-spacing:.3px;text-align:center;white-space:nowrap}
+.replay-results-table thead th:nth-child(3){text-align:left}
+.replay-results-table tbody td{padding:8px 6px;border-right:1px solid #d5dde2;border-bottom:1px solid #c7d1d8;background:#f7f9fa;text-align:center;white-space:nowrap}
+.replay-results-table tbody tr:nth-child(even) td{background:#e8eef2}
+.replay-results-table tbody td:nth-child(3){min-width:155px;text-align:left;font-weight:700}
+.replay-results-table tbody td:nth-child(1){font-weight:900;color:#173c5b}
+.replay-results-table tbody td:nth-child(11){font-weight:900;color:#0b2e4c}
+.replay-results-table tbody tr.is-replay-current td,.replay-results-table tbody tr.is-replay-current:nth-child(even) td{background:#ffe17a!important;color:#172c3c;border-top:2px solid #c37b0d;border-bottom:2px solid #c37b0d;font-weight:900}
+.replay-results-table tbody tr.is-replay-current td:first-child{border-left:4px solid #bd7410}
+.replay-results-table tbody tr.is-replay-current td:last-child{border-right:3px solid #bd7410}
+.table-footnote{padding:7px 9px;background:#d3dce2;color:#506476;font-size:8px;font-weight:900;letter-spacing:.8px}
+.backline{display:flex;justify-content:space-between;gap:12px;margin-top:15px;padding:9px 2px;border-top:1px solid #aab8c2;color:#536879;font-size:9px;font-weight:900;letter-spacing:.7px}
+.backline a{color:#123c5d;text-decoration:none}
+.backline a:hover{color:#a15e0c;text-decoration:underline}
+.broadcast-footer{display:flex;justify-content:space-between;gap:10px;padding:10px 20px;background:#071b30;border-top:3px solid var(--yellow);color:#a9bdcc;font-size:8px;font-weight:900;letter-spacing:1px}
+.replay-page button:focus-visible,.replay-page a:focus-visible,.replay-page select:focus-visible,.replay-page input:focus-visible{outline:2px solid #d88710;outline-offset:2px}
+@media(max-width:700px){body.replay-page{padding:0;background:#c5ced5}.broadcast-shell{border:0}.broadcast-masthead{min-height:72px;padding:10px 12px}.brand-mark{width:41px;height:41px}.brand-copy strong{font-size:15px}.brand-copy small{font-size:8px;letter-spacing:1.2px}.masthead-season strong{font-size:13px}.broadcast-nav a,.broadcast-nav .nav-current{padding:10px 9px;font-size:9px}.broadcast-main{padding:12px 10px 16px}.section-ribbon{font-size:9px}.ribbon-side{font-size:8px}.event-heading{padding:14px 2px}.event-stamp{flex-basis:60px;height:57px}.replay-athlete{grid-template-columns:58px minmax(0,1fr);gap:9px}.athlete-number{height:60px}.athlete-number strong{font-size:25px}.replay-distance-box{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:7px 10px}.replay-distance-box strong{font-size:22px}.replay-scoreboard{grid-template-columns:repeat(2,minmax(0,1fr))}.score-cell{padding:8px}.score-cell span{min-height:0;margin-bottom:4px}.judges-strip{grid-template-columns:1fr;gap:6px}.replay-judges{gap:4px}.replay-judges span{font-size:10px;padding:7px 2px}.replay-buttons label{margin-left:0}.replay-progress-row{font-size:8px}.results-intro{flex-direction:column;gap:3px}.broadcast-footer{padding:10px 12px}}
+@media(max-width:420px){.brand-copy strong{font-size:12px;letter-spacing:.4px}.brand-copy small{font-size:7px}.masthead-season{padding-left:8px}.masthead-season strong{font-size:11px}.broadcast-nav a,.broadcast-nav .nav-current{padding:9px 6px;font-size:8px}.broadcast-main{padding-right:7px;padding-left:7px}.section-ribbon{gap:5px;padding-right:6px;padding-left:6px;font-size:8px}.ribbon-side{display:none}.event-heading h1{font-size:22px}.panel-titlebar{font-size:10px}.replay-buttons button{padding:7px 9px;font-size:9px}.replay-buttons select{flex:1;min-width:0}.replay-progress-row span:last-child{max-width:48%;text-align:right}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
