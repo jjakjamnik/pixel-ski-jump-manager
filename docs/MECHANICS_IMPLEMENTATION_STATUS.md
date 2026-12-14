@@ -302,7 +302,7 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - W kalendarzu sezonu 1 przypisano 15 lokalizacji. Hakuba jest jedynym weekendem K-90; Vikersund K-200 i Planica K-185 są dwoma weekendami lotów.
 - Kolejność czterech skoczni zachowano: Oberstdorf, Garmisch-Partenkirchen, Innsbruck, Bischofshofen.
 - Funkcja końca sezonu wymaga dokładnie 45 wydarzeń i ich statusu completed. Nie zmienia wieku; zapisuje tylko 14-dniową przerwę i zamyka sezon.
-- Nowa funkcja `process_due_competition_offseasons` podnosi wiek wszystkich graczy i botów dopiero po upływie przerwy, o 00:05 czasu Europe/Warsaw. `age_updated_at` oraz blokada wiersza chronią przed podwójnym naliczeniem.
+- Nowa funkcja `process_due_competition_offseasons` podnosi wiek wszystkich graczy i botów dopiero po upływie przerwy, w pierwszym przebiegu crona po upływie 14 dni. `age_updated_at` oraz blokada wiersza chronią przed podwójnym naliczeniem.
 - Test transakcyjny: potwierdzono 45 wydarzeń, zamknięcie sezonu, brak zmiany wieku przed końcem pauzy, +1 rok po pauzie i brak drugiego naliczenia. Test zakończony ROLLBACK.
 - Weryfikacja produkcyjna po migracji: sezon 1 nadal `setup`, 45 wydarzeń, 15 weekendów, 45 wydarzeń z kompletem lokalizacji; 3 wydarzenia K-90 (weekend Hakuba) i 6 wydarzeń lotów (weekendy Vikersund i Planica).
 - Migracja: `docs/sql/season-length-and-age-after-offseason.sql`.
