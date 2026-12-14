@@ -907,3 +907,17 @@ body { overflow-x: hidden; }
   .shop-level-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
   .shop-variant-card img { height:64px; }
 }
+
+/* Tabela klasyfikacji aktualizowana razem z transmisją live. */
+.live-leaderboard-panel { margin:14px 0 10px; padding:10px; border:1px solid #aaa; background:#f1f1f1; color:#222; }
+.live-leaderboard-panel h3 { margin:-10px -10px 8px; padding:9px 10px; background:#222; color:#fff; font-size:13px; }
+.live-leaderboard-note { margin:0 0 8px; color:#555; font-size:10px; }
+.live-table-wrap { max-height:420px; overflow:auto; }
+.live-leaderboard { width:100%; border-collapse:collapse; font-size:11px; font-variant-numeric:tabular-nums; }
+.live-leaderboard th { position:sticky; top:0; padding:7px 5px; background:#333; color:#fff; text-align:center; }
+.live-leaderboard td { padding:7px 5px; border-bottom:1px solid #ccc; background:#fff; text-align:center; }
+.live-leaderboard tbody tr:nth-child(even) td { background:#e8e8e8; }
+.live-leaderboard tbody tr.is-current td { background:#fff0d9; font-weight:bold; }
+.live-leaderboard th:nth-child(3), .live-leaderboard td:nth-child(3) { text-align:left; }
+.live-leaderboard td:last-child { font-weight:bold; }
+@media (max-width:560px) { .live-leaderboard { font-size:10px; } .live-leaderboard th, .live-leaderboard td { padding:6px 3px; } }
