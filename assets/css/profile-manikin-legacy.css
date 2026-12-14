@@ -60,11 +60,11 @@
   image-rendering: auto;
   mix-blend-mode: multiply;
 }
-.skier-helmet img { max-width: 78%; max-height: 54px; }
-.skier-goggles img { max-width: 72%; max-height: 42px; }
-.skier-suit img { max-width: 100%; max-height: 130px; }
-.skier-pants img { max-width: 100%; max-height: 112px; }
-.skier-skis img { max-width: 100%; max-height: 100%; }
+.skier-helmet img { max-width: 78%; max-height: 54px; transform: scale(3); transform-origin: center; z-index: 3; }
+.skier-goggles img { max-width: 72%; max-height: 42px; transform: scale(4); transform-origin: center; z-index: 4; }
+.skier-suit img { max-width: 100%; max-height: 130px; transform: scale(1.5); transform-origin: center; z-index: 2; }
+.skier-pants img { max-width: 100%; max-height: 112px; transform: scale(1.5); transform-origin: center; z-index: 2; }
+.skier-skis img { max-width: 100%; max-height: 100%; transform: scale(2); transform-origin: center; z-index: 1; }
 @media (max-width: 700px) {
   .profile-skier-layout { grid-template-columns: minmax(150px, 210px) minmax(0, 1fr); gap: 8px; }
   .skier-figure { min-height: 280px; padding: 7px; }
