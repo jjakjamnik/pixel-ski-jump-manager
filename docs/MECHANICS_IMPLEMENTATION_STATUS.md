@@ -134,3 +134,11 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 
 - Test transakcyjny triggerów (z użyciem istniejącego profilu wyłącznie w transakcji zakończonej ROLLBACK): przypisanie gracza zajęło dokładnie jeden slot, zachowało punkty sezonowe; trigger usuwania przywrócił bota i zwolnił slot. Po teście stan bazy wrócił do 72 botów i 0 graczy w rosterze.
 - GitHub Actions dla commita `91c0c6a63ff7d3f656d2d795a08f8d41d6272785`: workflow testowy zakończył się `success`; obejmuje wszystkie pliki `tests/*.test.mjs`.
+
+
+### Mechanika 8/9 — struktura wydarzeń i wyników (14.12.2026)
+- Dodano tabele `competition_events`, `competition_event_entries`, `competition_rounds` i `competition_jump_results`.
+- Model obsługuje wydarzenia tygodnia, listę startową z numerami, status awansu/eliminacji, dwie serie oraz odległość, wiatr, pięć not sędziowskich, sumę punktów, miejsce, punkty PŚ i nagrodę.
+- Wszystkie nowe tabele mają RLS; role `anon` i `authenticated` nie mają bezpośredniego INSERT/UPDATE/SELECT.
+- Na razie nie utworzono wydarzeń kalendarzowych ani wyników. Sezon 1 pozostaje w statusie `setup`; nie wystartował żaden konkurs.
+- Weryfikacja schematu: 72 boty, 72 sloty rosteru, 0 wydarzeń, 0 startów, 0 serii i 0 wyników; wszystkie cztery nowe tabele mają RLS.
