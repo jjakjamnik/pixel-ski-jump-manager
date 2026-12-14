@@ -1,7 +1,7 @@
 import { supabase } from "./supabase-client.js";
 import { generateLiveCommentarySegment } from "./live-commentary.mjs";
 const $=id=>document.getElementById(id),eventId=new URLSearchParams(location.search).get("event");
-const flagPaths={"Polska":"../assets/source/flags/POL.png","Czechy":"../assets/source/flags/CZE.png","Niemcy":"../assets/images/flags/GER.svg","Austria":"../assets/source/flags/AUT.png","Francja":"../assets/source/flags/FRA.png","Japonia":"../assets/images/flags/JPN.svg","Włochy":"../assets/source/flags/ITA.png","USA":"../assets/source/flags/USA.png","Norwegia":"../assets/source/flags/NOR.png","Słowenia":"../assets/images/flags/SLO.svg","Finlandia":"../assets/source/flags/FIN.png","Kanada":"../assets/source/flags/CAN.png","Rumunia":"../assets/source/flags/ROM.png","Szwajcaria":"../assets/source/flags/SUI.png","Szwecja":"../assets/images/flags/SWE.svg"};
+const flagPaths={"Polska":"../assets/source/flags/POL.png","Bułgaria":"../assets/source/flags/BUL.png","Estonia":"../assets/source/flags/EST.png","Korea Południowa":"../assets/source/flags/KOR.png","Rosja":"../assets/source/flags/RUS.png","Turcja":"../assets/source/flags/TUR.png","Ukraina":"../assets/source/flags/UKR.png","Czechy":"../assets/source/flags/CZE.png","Niemcy":"../assets/images/flags/GER.svg","Austria":"../assets/source/flags/AUT.png","Francja":"../assets/source/flags/FRA.png","Japonia":"../assets/images/flags/JPN.svg","Włochy":"../assets/source/flags/ITA.png","USA":"../assets/source/flags/USA.png","Norwegia":"../assets/source/flags/NOR.png","Słowenia":"../assets/images/flags/SLO.svg","Finlandia":"../assets/source/flags/FIN.png","Kanada":"../assets/source/flags/CAN.png","Rumunia":"../assets/source/flags/ROM.png","Szwajcaria":"../assets/source/flags/SUI.png","Szwecja":"../assets/images/flags/SWE.svg"};
 function flagImage(nationality){const img=document.createElement("img");img.className="nationality-flag";img.alt="Flaga: "+(nationality||"");img.width=24;img.height=16;img.loading="lazy";img.src=flagPaths[nationality]||"";return img;}
 
 const phases=[[0,"opening"],[3,"approach"],[6,"takeoff"],[9,"flight"],[12,"distance"],[15,"wind"],[18,"style"],[21,"landing"],[24,"judges"],[27,"total"],[29,"ranking"]];
@@ -21,12 +21,18 @@ function renderTable(force=false){
  if(!force&&completed===state.renderedCompletedCount)return;
  state.renderedCompletedCount=completed;
  body.replaceChildren();
- const finalRound=Math.max(...state.jumps.map(j=>j.round_number));
- const ranked=state.jumps.slice(0,completed).filter(j=>j.round_number===finalRound)
-  .sort((a,b)=>Number(b.event_total_points??b.total_points??0)-Number(a.event_total_points??a.total_points??0)||a.start_number-b.start_number);
+ const visibleJumps=state.jumps.slice(0,completed);
+ const currentRound=visibleJumps.length?visibleJumps[visibleJumps.length-1].round_number:1;
+ const roundOne=new Map(),roundTwo=new Map();
+ for(const jump of visibleJumps){
+  const target=jump.round_number===1?roundOne:roundTwo;
+  target.set(Number(jump.start_number),jump);
+ }
+ const currentRows=currentRound===1?[...roundOne.values()]:[...roundTwo.values()];
+ const ranked=currentRows.sort((a,b)=>Number(b.event_total_points??b.total_points??0)-Number(a.event_total_points??a.total_points??0)||a.start_number-b.start_number);
  if(!ranked.length){
   const tr=document.createElement("tr"),td=document.createElement("td");
-  td.colSpan=6;td.textContent="Tabela na żywo — klasyfikacja pojawi się po pierwszym zakończonym skoku w tej serii.";
+  td.colSpan=7;td.textContent="Tabela na żywo — klasyfikacja pojawi się po pierwszym zakończonym skoku.";
   tr.append(td);body.append(tr);return;
  }
  ranked.forEach((r,i)=>{
@@ -34,7 +40,8 @@ function renderTable(force=false){
   const vals=[i+1,r.start_number,r.first_name+" "+r.last_name];
   vals.forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});
   const country=document.createElement("td");const flag=flagPaths[r.nationality];if(flag)country.append(flagImage(r.nationality));country.append(document.createTextNode(" "+(r.nationality||"—")));tr.append(country);
-  [r.distance_m==null?"—":fmt(r.distance_m)+" m",fmt(r.event_total_points??r.total_points)+" pkt"].forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});
+  const first=roundOne.get(Number(r.start_number)),second=roundTwo.get(Number(r.start_number));
+  [first?.distance_m==null?"—":fmt(first.distance_m)+" m",second?.distance_m==null?"—":fmt(second.distance_m)+" m",fmt(r.event_total_points??r.total_points)+" pkt"].forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});
   body.append(tr);
  });
 }
