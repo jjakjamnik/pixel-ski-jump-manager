@@ -16,6 +16,17 @@ alter table public.competition_bots
   add column if not exists gear_pants_level smallint not null default 0,
   add column if not exists gear_skis_level smallint not null default 0;
 
+do $gear_check$
+begin
+  if not exists(select 1 from pg_constraint where conname='competition_bots_gear_levels_check') then
+    alter table public.competition_bots add constraint competition_bots_gear_levels_check
+      check (gear_helmet_level between 0 and 4 and gear_goggles_level between 0 and 4
+        and gear_suit_level between 0 and 4 and gear_pants_level between 0 and 4
+        and gear_skis_level between 0 and 4);
+  end if;
+end;
+$gear_check$;
+
 -- Rebuild future random schedules; preserve already active/recovered injuries and applied random events.
 delete from public.competition_injury_schedule where status='scheduled';
 update public.competition_injury_plans p
