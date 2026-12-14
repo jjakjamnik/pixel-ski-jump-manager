@@ -1,3 +1,6 @@
+-- HISTORYCZNE / SUPERSEDED: używaj docs/sql/season-engine-automation-and-potential.sql.
+-- Ten plik dokumentuje wcześniejszy wariant 20-week / 60-event season i nie powinien być uruchamiany samodzielnie.
+
 
 create table if not exists public.competition_season_transitions (
   id bigint generated always as identity primary key,
