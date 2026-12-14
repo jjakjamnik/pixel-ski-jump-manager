@@ -2,6 +2,7 @@ import { supabase } from "./supabase-client.js";
 import { generateLiveCommentarySegment } from "./live-commentary.mjs";
 
 const byId = (id) => document.getElementById(id);
+const countryFlags = {"Polska":"🇵🇱","Czechy":"🇨🇿","Niemcy":"🇩🇪","Austria":"🇦🇹","Francja":"🇫🇷","Japonia":"🇯🇵","Włochy":"🇮🇹","Rosja":"🇷🇺","USA":"🇺🇸","Norwegia":"🇳🇴","Słowenia":"🇸🇮","Finlandia":"🇫🇮","Kanada":"🇨🇦"};
 const elements = {
   status: byId("live-status"),
   eventName: byId("live-event-name"),
@@ -172,7 +173,7 @@ function renderLeaderboard(rows) {
   if (!Array.isArray(rows) || rows.length === 0) {
     const row = document.createElement('tr');
     const cell = document.createElement('td');
-    cell.colSpan = 6;
+    cell.colSpan = 4;
     cell.textContent = 'Klasyfikacja pojawi się po pierwszym skoku.';
     row.append(cell);
     body.append(row);
@@ -181,12 +182,13 @@ function renderLeaderboard(rows) {
   for (const result of rows) {
     const row = document.createElement('tr');
     if (highlightedStartNumber != null && Number(highlightedStartNumber) === Number(result.start_number)) row.classList.add('is-current');
-    const values = [String(result.place) + '.', result.start_number, [result.first_name, result.last_name].filter(Boolean).join(' '), result.nationality || '—', result.distance_m == null ? '—' : `${formatNumber(result.distance_m)} m`, `${formatNumber(result.total_points)} pkt`];
-    for (const value of values) {
-      const cell = document.createElement('td');
-      cell.textContent = String(value);
-      row.append(cell);
-    }
+    const rank = document.createElement("td"); rank.className = "rank-cell"; rank.textContent = String(result.place) + ".";
+    const athlete = document.createElement("td"); athlete.className = "athlete-cell";
+    const flag = countryFlags[result.nationality] || "🏳️";
+    athlete.textContent = `${[result.first_name, result.last_name].filter(Boolean).join(" ")}  ${flag}`;
+    const meter = document.createElement("td"); meter.className = "meter-cell"; meter.textContent = result.distance_m == null ? "—" : formatNumber(result.distance_m);
+    const points = document.createElement("td"); points.className = "points-cell"; points.textContent = formatNumber(result.total_points);
+    row.append(rank, athlete, meter, points);
     body.append(row);
   }
 }
