@@ -9,6 +9,9 @@ alter table public.competition_season_transitions
   add column if not exists player_ages_advanced integer not null default 0,
   add column if not exists bot_ages_advanced integer not null default 0;
 
+alter table public.competition_jump_results
+  add column if not exists event_total_points numeric(8,1);
+
 alter table public.competition_bots
   add column if not exists gear_helmet_level smallint not null default 0,
   add column if not exists gear_goggles_level smallint not null default 0,
@@ -1343,6 +1346,193 @@ AS $function$
 $function$
 ;
 
+-- advance_competition_round
+CREATE OR REPLACE FUNCTION public.advance_competition_round(p_round_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_round public.competition_rounds%rowtype;
+  v_event public.competition_events%rowtype;
+  v_expected integer;
+  v_result_count integer;
+  v_cutoff integer;
+  v_cutoff_points numeric(8,1);
+  v_qualified integer := 0;
+begin
+  select r.* into v_round
+  from public.competition_rounds r
+  where r.id = p_round_id
+  for update;
+
+  if not found then
+    raise exception 'Nie znaleziono serii konkursowej.';
+  end if;
+
+  select e.* into v_event
+  from public.competition_events e
+  where e.id = v_round.event_id
+  for update;
+
+  if v_round.status = 'completed' then
+    return jsonb_build_object('status','already_completed','event_id',v_event.id,'round_number',v_round.round_number);
+  end if;
+
+  if v_round.round_number = 2 and v_event.event_type = 'qualification' then
+    raise exception 'Kwalifikacje mają tylko jedną serię.';
+  end if;
+
+  if v_round.round_number = 1 then
+    select count(*) into v_expected
+    from public.competition_event_entries ee
+    where ee.event_id = v_event.id
+      and ee.entry_status in ('entered','qualified');
+  else
+    select count(*) into v_expected
+    from public.competition_event_entries ee
+    where ee.event_id = v_event.id
+      and ee.entry_status = 'qualified';
+  end if;
+
+  select count(*) into v_result_count
+  from public.competition_jump_results jr
+  where jr.round_id = p_round_id;
+
+  if v_expected = 0 or v_result_count <> v_expected then
+    raise exception 'Niekompletne wyniki serii: oczekiwano %, zapisano %.', v_expected, v_result_count;
+  end if;
+
+  if v_round.round_number = 1 then
+    v_cutoff := case when v_event.event_type = 'qualification' then 50 else 30 end;
+
+    with ranked as (
+      select
+        jr.id as result_id,
+        ee.id as entry_id,
+        jr.total_points,
+        row_number() over (order by jr.total_points desc, ee.start_number asc) as place
+      from public.competition_jump_results jr
+      join public.competition_event_entries ee on ee.id = jr.event_entry_id
+      where jr.round_id = p_round_id
+    )
+    select total_points into v_cutoff_points
+    from ranked
+    where place = v_cutoff;
+
+    if v_cutoff_points is null then
+      raise exception 'Brak wyniku na granicy awansu.';
+    end if;
+
+    with ranked as (
+      select
+        jr.id as result_id,
+        ee.id as entry_id,
+        jr.total_points,
+        row_number() over (order by jr.total_points desc, ee.start_number asc) as place
+      from public.competition_jump_results jr
+      join public.competition_event_entries ee on ee.id = jr.event_entry_id
+      where jr.round_id = p_round_id
+    )
+    update public.competition_event_entries ee
+    set qualification_place = ranked.place::smallint,
+        entry_status = case
+          when ranked.place <= v_cutoff or ranked.total_points >= v_cutoff_points then 'qualified'
+          else 'eliminated'
+        end,
+        updated_at = now()
+    from ranked
+    where ee.id = ranked.entry_id;
+
+    update public.competition_jump_results jr
+    set place = ranked.place::smallint
+    from (
+      select jr2.id,
+             row_number() over (order by jr2.total_points desc, ee.start_number asc) as place
+      from public.competition_jump_results jr2
+      join public.competition_event_entries ee on ee.id = jr2.event_entry_id
+      where jr2.round_id = p_round_id
+    ) ranked
+    where jr.id = ranked.id;
+
+    select count(*) into v_qualified
+    from public.competition_event_entries ee
+    where ee.event_id = v_event.id and ee.entry_status = 'qualified';
+
+    update public.competition_rounds set status='completed', updated_at=now() where id=p_round_id;
+
+    if v_event.event_type = 'qualification' then
+      update public.competition_events set status='completed', updated_at=now() where id=v_event.id;
+    else
+      insert into public.competition_rounds (event_id, round_number)
+      values (v_event.id, 2)
+      on conflict (event_id, round_number) do nothing;
+      update public.competition_events set status='live', updated_at=now() where id=v_event.id;
+    end if;
+
+    return jsonb_build_object(
+      'status','round_completed',
+      'event_type',v_event.event_type,
+      'round_number',1,
+      'participants',v_result_count,
+      'qualified',v_qualified,
+      'cutoff_points',v_cutoff_points
+    );
+  end if;
+
+  with totals as (
+    select
+      jr.event_entry_id,
+      sum(jr.total_points)::numeric(8,1) as event_total_points
+    from public.competition_jump_results jr
+    join public.competition_rounds rr on rr.id=jr.round_id
+    where rr.event_id=v_event.id and rr.round_number in (1,2)
+    group by jr.event_entry_id
+  ),
+  ranked as (
+    select
+      totals.event_entry_id,
+      totals.event_total_points,
+      row_number() over(order by totals.event_total_points desc,ee.start_number asc) as place
+    from totals
+    join public.competition_event_entries ee on ee.id=totals.event_entry_id
+    where ee.entry_status='qualified'
+  )
+  update public.competition_jump_results jr
+  set place=ranked.place::smallint,
+      event_total_points=ranked.event_total_points,
+      world_cup_points=case when ranked.place<=30 then public.get_placement_points(ranked.place::integer) else 0 end,
+      prize=case when ranked.place<=30 then public.get_competition_prize(ranked.place::integer) else 0 end
+  from ranked
+  where jr.round_id=p_round_id and jr.event_entry_id=ranked.event_entry_id;
+
+  update public.competition_roster r
+  set season_points = r.season_points + awarded.points,
+      updated_at = now()
+  from (
+    select ee.roster_entry_id, sum(jr.world_cup_points)::numeric as points
+    from public.competition_jump_results jr
+    join public.competition_event_entries ee on ee.id = jr.event_entry_id
+    where jr.round_id = p_round_id and jr.world_cup_points > 0
+    group by ee.roster_entry_id
+  ) awarded
+  where r.id = awarded.roster_entry_id;
+
+  update public.competition_rounds set status='completed', updated_at=now() where id=p_round_id;
+  update public.competition_events set status='completed', updated_at=now() where id=v_event.id;
+
+  return jsonb_build_object(
+    'status','event_completed',
+    'event_type',v_event.event_type,
+    'round_number',2,
+    'participants',v_result_count,
+    'scoring_places',least(v_result_count,30)
+  );
+end;
+$function$
+;
+
 -- get_public_latest_competition_results
 CREATE OR REPLACE FUNCTION public.get_public_latest_competition_results(p_season_number integer DEFAULT NULL::integer)
  RETURNS TABLE(season_number integer, city text, host_country text, hill_name text, k_point smallint, scheduled_at timestamp with time zone, event_type text, place bigint, start_number smallint, first_name text, last_name text, nationality text, distance_m numeric, wind_ms numeric, distance_points numeric, wind_points numeric, judge_a numeric, judge_b numeric, judge_c numeric, judge_d numeric, judge_e numeric, judge_total numeric, total_points numeric, fell boolean)
@@ -1374,7 +1564,7 @@ AS $function$
       coalesce(p.nationality,b.nationality,'—') as nationality,
       jr.distance_m,jr.wind_ms,jr.distance_points,jr.wind_points,
       jr.judge_a,jr.judge_b,jr.judge_c,jr.judge_d,jr.judge_e,
-      jr.judge_total,jr.total_points,jr.fell
+      jr.judge_total,jr.event_total_points as total_points,jr.place as final_place,jr.fell
     from final_round fr
     join latest_event e on e.id=fr.event_id
     join public.competition_jump_results jr on jr.round_id=fr.id
@@ -1384,15 +1574,14 @@ AS $function$
     left join public.competition_bots b on b.id=roster.bot_id
   )
   select r.season_number,r.city,r.host_country,r.hill_name,r.k_point,r.scheduled_at,r.event_type,
-    row_number() over(order by r.total_points desc,r.start_number)::bigint,
+    r.final_place::bigint,
     r.start_number,r.first_name,r.last_name,r.nationality,r.distance_m,r.wind_ms,
     r.distance_points,r.wind_points,r.judge_a,r.judge_b,r.judge_c,r.judge_d,r.judge_e,
     r.judge_total,r.total_points,r.fell
   from results r
-  order by r.total_points desc,r.start_number;
+  order by r.final_place;
 $function$
 ;
-
 
 -- Keep the three named Polish prototype bots in the roster when players join.
 do $backfill$
