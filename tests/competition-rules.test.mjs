@@ -17,7 +17,9 @@ import {
   CAREER_START_AGE,
   AGE_INCREMENT_PER_SEASON,
   SEASON_START_DATE,
-  generateSeasonCalendar
+  generateSeasonCalendar,
+  calculateFormLevel,
+  FORM_RULES
 } from "../assets/js/competition-rules.mjs";
 
 test("punkty za odległość używają stawek przypisanych do punktu K", () => {
@@ -113,4 +115,27 @@ test("kalendarz sezonu rozpoczyna się 18.12.2026 i obejmuje 20 weekendów", () 
   assert.ok(calendar.every((event) => event.startTime === "16:00"));
   assert.throws(() => generateSeasonCalendar("2026-12-19"), RangeError);
   assert.throws(() => generateSeasonCalendar("2026-02-30"), RangeError);
+});
+
+
+test("forma korzysta z pięciu ostatnich konkursów i startuje ze średniego poziomu", () => {
+  assert.deepEqual(calculateFormLevel([]), {
+    level: "medium", trend: "stable", averagePlace: null, resultsUsed: 0
+  });
+  assert.equal(calculateFormLevel([10, 12, 14, 11, 13]).level, "high");
+  assert.equal(calculateFormLevel([22, 24, 26, 25, 23]).level, "medium");
+  assert.equal(calculateFormLevel([38, 40, 36, 39, 37]).level, "low");
+  assert.equal(FORM_RULES.recentResults, 5);
+});
+
+test("seria czterech kolejnych poprawiających lub pogarszających miejsc zmienia formę o jeden poziom", () => {
+  assert.deepEqual(calculateFormLevel([45, 43, 41, 39]), {
+    level: "medium", trend: "up", averagePlace: 42, resultsUsed: 4
+  });
+  assert.deepEqual(calculateFormLevel([5, 7, 9, 11]), {
+    level: "medium", trend: "down", averagePlace: 8, resultsUsed: 4
+  });
+  assert.equal(calculateFormLevel([10, 8, 11, 7]).trend, "stable");
+  assert.throws(() => calculateFormLevel([1, 2, 3, 4, 5, 6]), TypeError);
+  assert.throws(() => calculateFormLevel([0, 51]), RangeError);
 });
