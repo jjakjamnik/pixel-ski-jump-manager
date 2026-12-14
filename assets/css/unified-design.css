@@ -49,3 +49,7 @@ button,a,input,select{accent-color:var(--ps-blue)}
  .psjm-broadcast-sidebar{padding:10px;border-right:0;border-bottom:1px solid #91a5b3}
  .psjm-broadcast-sidebar .MENU{margin-bottom:7px}
 }
+
+#LINKI .psjm-clock{margin-left:auto!important;padding:8px 14px!important;color:#163650;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:1px}
+#LINKI ul{width:100%!important}
+@media(max-width:600px){#LINKI .psjm-clock{margin-left:0!important;padding:8px 12px!important}}
