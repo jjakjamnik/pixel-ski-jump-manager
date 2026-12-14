@@ -49,6 +49,11 @@ revoke all on public.competition_fan_club_payouts from public,anon,authenticated
 grant all on public.competition_fan_club_weekly_updates to service_role;
 grant all on public.competition_fan_club_payouts to service_role;
 
+create index if not exists competition_fan_club_weekly_updates_player_id_idx
+  on public.competition_fan_club_weekly_updates(player_id);
+create index if not exists competition_fan_club_payouts_player_id_idx
+  on public.competition_fan_club_payouts(player_id);
+
 create or replace function public.process_weekly_competition_fan_club(
   p_current_date date default ((now() at time zone 'Europe/Warsaw'))::date
 )
@@ -161,6 +166,74 @@ begin
   );
 end;
 $function$;
+
+create or replace function public.process_competition_season_end(p_season_id uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path=''
+as $function$
+declare
+  v_season public.competition_seasons%rowtype;
+  v_event_count integer;
+  v_transition_id bigint;
+  v_fan_update_date date;
+  v_completed_at timestamptz:=clock_timestamp();
+begin
+  select * into v_season
+  from public.competition_seasons
+  where id=p_season_id
+  for update;
+
+  if not found or v_season.status<>'running' then
+    return false;
+  end if;
+
+  select count(*) into v_event_count
+  from public.competition_events
+  where season_id=p_season_id;
+
+  if v_event_count<>45 or exists(
+    select 1 from public.competition_events
+    where season_id=p_season_id and status<>'completed'
+  ) then
+    return false;
+  end if;
+
+  select max((scheduled_at at time zone 'Europe/Warsaw')::date)+1
+  into v_fan_update_date
+  from public.competition_events
+  where season_id=p_season_id and event_type in ('saturday','sunday');
+
+  if v_fan_update_date is not null then
+    perform public.process_weekly_competition_fan_club(v_fan_update_date);
+  end if;
+  perform public.process_competition_fan_club_payout(p_season_id);
+
+  insert into public.competition_season_transitions(
+    season_id,season_number,completed_at,offseason_ends_at
+  )
+  values(
+    p_season_id,v_season.season_number,v_completed_at,
+    v_completed_at+interval '14 days'
+  )
+  on conflict(season_id) do nothing
+  returning id into v_transition_id;
+
+  if v_transition_id is null then
+    return false;
+  end if;
+
+  update public.competition_seasons
+  set status='completed',updated_at=v_completed_at
+  where id=p_season_id;
+
+  return true;
+end;
+$function$;
+
+revoke all on function public.process_competition_season_end(uuid) from public,anon,authenticated;
+grant execute on function public.process_competition_season_end(uuid) to service_role;
 
 create or replace function public.process_due_competition_offseasons(
   p_now timestamptz default null
