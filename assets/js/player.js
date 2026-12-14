@@ -120,7 +120,7 @@ function updateProfileTable(player) {
   const balanceCell = document.querySelector("#player-balance");
   if (balanceCell) {
     const balance = new Intl.NumberFormat("pl-PL").format(Number(player.balance ?? 0));
-    balanceCell.textContent = `${balance}$`;
+    balanceCell.textContent = `${balance} zł`;
   }
 }
 
