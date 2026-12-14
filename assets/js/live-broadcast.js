@@ -1,0 +1,253 @@
+import { supabase } from "./supabase-client.js";
+import { generateLiveCommentary } from "./live-commentary.mjs";
+
+const byId = (id) => document.getElementById(id);
+const elements = {
+  status: byId("live-status"),
+  eventName: byId("live-event-name"),
+  eventMeta: byId("live-event-meta"),
+  roundMeta: byId("live-round-meta"),
+  card: byId("live-athlete-card"),
+  startNumber: byId("live-start-number"),
+  athleteName: byId("live-athlete-name"),
+  nationality: byId("live-nationality"),
+  wind: byId("live-wind"),
+  windPoints: byId("live-wind-points"),
+  distance: byId("live-distance"),
+  distancePoints: byId("live-distance-points"),
+  judgeA: byId("live-judge-a"),
+  judgeB: byId("live-judge-b"),
+  judgeC: byId("live-judge-c"),
+  judgeD: byId("live-judge-d"),
+  judgeE: byId("live-judge-e"),
+  judgeTotal: byId("live-judge-total"),
+  totalPoints: byId("live-total-points"),
+  place: byId("live-place"),
+  fall: byId("live-fall"),
+  commentary: byId("live-commentary"),
+  next: byId("live-next"),
+  nextName: byId("live-next-name"),
+  nextNumber: byId("live-next-number"),
+  progress: byId("live-progress"),
+  clock: byId("live-clock"),
+  jumpPosition: byId("live-jump-position")
+};
+
+let latestState = null;
+let serverOffsetMs = 0;
+let commentaryKey = "";
+let pollInProgress = false;
+
+function setText(element, value, fallback = "—") {
+  if (element) element.textContent = value == null || value === "" ? fallback : String(value);
+}
+
+function show(element, visible) {
+  if (element) element.hidden = !visible;
+}
+
+function formatNumber(value, digits = 1, signed = false) {
+  if (value == null || !Number.isFinite(Number(value))) return "—";
+  const number = Number(value);
+  const formatted = number.toLocaleString("pl-PL", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits
+  });
+  return signed && number > 0 ? `+${formatted}` : formatted;
+}
+
+function eventTypeLabel(type) {
+  return ({
+    qualification: "Kwalifikacje",
+    saturday: "Konkurs Pucharu Świata — sobota",
+    sunday: "Konkurs Pucharu Świata — niedziela"
+  })[type] || "Zawody";
+}
+
+function eventHeading(event) {
+  const location = [event.city, event.host_country].filter(Boolean).join(", ");
+  return location || "Miejsce zawodów zostanie ogłoszone";
+}
+
+function formatSchedule(value) {
+  if (!value) return "Termin do ustalenia";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Termin do ustalenia";
+  return date.toLocaleString("pl-PL", {
+    weekday: "long", day: "2-digit", month: "2-digit", year: "numeric",
+    hour: "2-digit", minute: "2-digit"
+  });
+}
+
+function seededRandom(seedText) {
+  let seed = 2166136261;
+  for (const character of String(seedText)) {
+    seed ^= character.charCodeAt(0);
+    seed = Math.imul(seed, 16777619);
+  }
+  return () => {
+    seed += 0x6D2B79F5;
+    let value = seed;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function renderEvent(event) {
+  setText(elements.eventName, eventTypeLabel(event.event_type));
+  const hill = event.hill_name && event.k_point
+    ? `${event.hill_name} · K-${event.k_point}`
+    : event.hill_name || (event.k_point ? `Punkt K-${event.k_point}` : "Skocznia do ogłoszenia");
+  setText(elements.eventMeta, `${eventHeading(event)} · ${hill}`);
+}
+
+function resetJumpFields() {
+  for (const key of [
+    "wind", "windPoints", "distance", "distancePoints", "judgeA", "judgeB",
+    "judgeC", "judgeD", "judgeE", "judgeTotal", "totalPoints", "place"
+  ]) setText(elements[key], "—");
+  setText(elements.fall, "");
+  setText(elements.commentary, "");
+  show(elements.fall, false);
+  show(elements.next, false);
+  commentaryKey = "";
+}
+
+function renderStatus(state) {
+  latestState = state;
+  if (state.server_now) {
+    serverOffsetMs = new Date(state.server_now).getTime() - Date.now();
+  }
+
+  if (state.event) renderEvent(state.event);
+
+  if (state.state === "waiting") {
+    show(elements.card, false);
+    show(elements.progress, false);
+    show(elements.next, false);
+    setText(elements.status, "Transmisja jeszcze się nie rozpoczęła.");
+    setText(elements.roundMeta, `Następne wydarzenie: tydzień ${state.event.week_number} · ${formatSchedule(state.event.scheduled_at)}`);
+    setText(elements.clock, "—");
+    return;
+  }
+
+  if (state.state === "between_rounds") {
+    show(elements.card, false);
+    show(elements.progress, false);
+    show(elements.next, false);
+    setText(elements.status, "Przerwa między seriami. Oczekiwanie na rozpoczęcie kolejnej serii.");
+    setText(elements.roundMeta, `Seria ${state.round.round_number} będzie następna.`);
+    setText(elements.clock, "—");
+    return;
+  }
+
+  if (state.state === "ready_to_advance") {
+    show(elements.card, false);
+    show(elements.progress, false);
+    show(elements.next, false);
+    setText(elements.status, "Wszystkie skoki tej serii zostały pokazane. Oczekiwanie na zatwierdzenie wyników.");
+    setText(elements.roundMeta, `Zakończono serię ${state.round.round_number} · ${state.round.participants} skoczków`);
+    setText(elements.clock, "00:00");
+    return;
+  }
+
+  if (state.state !== "live" || !state.current || !state.round) {
+    show(elements.card, false);
+    show(elements.progress, false);
+    setText(elements.status, "Brak aktywnej transmisji.");
+    setText(elements.roundMeta, "Gdy rozpoczną się zawody, transmisja pojawi się tutaj.");
+    setText(elements.clock, "—");
+    return;
+  }
+
+  show(elements.card, true);
+  show(elements.progress, true);
+  setText(elements.status, "TRANSMISJA NA ŻYWO");
+  setText(elements.roundMeta, `Seria ${state.round.round_number} · Skoczek ${state.round.jump_number} z ${state.round.participants}`);
+
+  const current = state.current;
+  const key = `${state.round.id}:${state.round.jump_number}`;
+  if (key !== commentaryKey) resetJumpFields();
+  setText(elements.startNumber, current.start_number);
+  setText(elements.athleteName, [current.first_name, current.last_name].filter(Boolean).join(" "));
+  setText(elements.nationality, current.nationality || "—");
+
+  setText(elements.wind, current.wind_ms == null ? "—" : `${formatNumber(current.wind_ms, 1, true)} m/s`);
+  setText(elements.windPoints, current.wind_points == null ? "—" : formatNumber(current.wind_points));
+  setText(elements.distance, current.distance_m == null ? "—" : `${formatNumber(current.distance_m)} m`);
+  setText(elements.distancePoints, current.distance_points == null ? "—" : formatNumber(current.distance_points));
+
+  setText(elements.judgeA, current.judge_a == null ? "—" : formatNumber(current.judge_a));
+  setText(elements.judgeB, current.judge_b == null ? "—" : formatNumber(current.judge_b));
+  setText(elements.judgeC, current.judge_c == null ? "—" : formatNumber(current.judge_c));
+  setText(elements.judgeD, current.judge_d == null ? "—" : formatNumber(current.judge_d));
+  setText(elements.judgeE, current.judge_e == null ? "—" : formatNumber(current.judge_e));
+  setText(elements.judgeTotal, current.judge_total == null ? "—" : formatNumber(current.judge_total));
+  setText(elements.totalPoints, current.total_points == null ? "—" : formatNumber(current.total_points));
+  setText(elements.place, current.place == null ? "—" : `${current.place}. miejsce`);
+
+  if (current.fell === true) {
+    setText(elements.fall, "UPADEK");
+    show(elements.fall, true);
+  }
+
+  if (current.total_points != null && commentaryKey !== key) {
+    setText(elements.commentary, generateLiveCommentary({
+      firstName: current.first_name,
+      lastName: current.last_name,
+      age: current.age,
+      nationality: current.nationality,
+      wind: current.wind_ms,
+      distance: current.distance_m,
+      totalPoints: current.total_points,
+      place: current.place
+    }, { rng: seededRandom(key) }));
+    commentaryKey = key;
+  }
+
+  if (state.next) {
+    setText(elements.nextNumber, state.next.start_number);
+    setText(elements.nextName, [state.next.first_name, state.next.last_name].filter(Boolean).join(" "));
+    show(elements.next, true);
+  } else {
+    show(elements.next, false);
+  }
+}
+
+function updateBroadcastClock() {
+  if (!latestState || latestState.state !== "live" || !latestState.round) return;
+  const startedAt = new Date(latestState.round.broadcast_started_at).getTime();
+  if (!Number.isFinite(startedAt)) return;
+
+  const elapsed = Math.max(0, Math.floor((Date.now() + serverOffsetMs - startedAt) / 1000));
+  const jumpIndex = Math.floor(elapsed / 60);
+  if (jumpIndex + 1 !== latestState.round.jump_number) {
+    if (elements.clock) elements.clock.textContent = "00:00";
+    return;
+  }
+
+  const seconds = elapsed % 60;
+  const remaining = 60 - seconds;
+  if (elements.progress) elements.progress.value = seconds;
+  setText(elements.clock, `00:${String(remaining).padStart(2, "0")}`);
+}
+
+async function pollBroadcast() {
+  if (pollInProgress) return;
+  pollInProgress = true;
+  try {
+    const { data, error } = await supabase.rpc("get_live_broadcast_state");
+    if (error) throw error;
+    if (data) renderStatus(data);
+  } catch (error) {
+    setText(elements.status, "Nie udało się pobrać stanu transmisji. Ponawiam próbę…");
+    console.error("LIVE broadcast:", error);
+  } finally {
+    pollInProgress = false;
+  }
+}
+
+pollBroadcast();
+window.setInterval(pollBroadcast, 1000);
+window.setInterval(updateBroadcastClock, 250);
