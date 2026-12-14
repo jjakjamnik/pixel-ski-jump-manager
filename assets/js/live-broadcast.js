@@ -321,6 +321,7 @@ function updateBroadcastClock() {
   const elapsed = Math.max(0, Math.floor((Date.now() + serverOffsetMs - startedAt) / 1000));
   const jumpIndex = Math.floor(elapsed / 30);
   if (jumpIndex + 1 !== latestState.round.jump_number) {
+    highlightedStartNumber = null;
     if (elements.clock) elements.clock.textContent = "00:00";
     return;
   }
@@ -328,6 +329,9 @@ function updateBroadcastClock() {
   const seconds = elapsed % 30;
   const remaining = 30 - seconds;
   latestState.round.seconds_in_jump = seconds;
+  if (seconds >= 29 && latestState.current?.total_points != null && latestState.current?.judge_total != null) {
+    highlightedStartNumber = Number(latestState.current.start_number);
+  }
   updatePlayerTurn();
   if (elements.progress) { elements.progress.max = 30; elements.progress.value = seconds; }
   setText(elements.clock, `${String(Math.floor(remaining / 60)).padStart(2, "0")}:${String(remaining % 60).padStart(2, "0")}`);
