@@ -140,3 +140,27 @@ body.replay-page{margin:0;padding:22px 12px 34px;background:linear-gradient(180d
 
 /* Zegar i data w nagłówku transmisji. */
 .masthead-clock{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:145px;padding:5px 13px;border-left:1px solid #6c8499;border-right:1px solid #6c8499;font-variant-numeric:tabular-nums}.masthead-clock strong{color:#ffdc55;font:900 23px/1.1 'Courier New',monospace;letter-spacing:1px;text-shadow:0 1px 3px #000}.masthead-clock span{margin-top:4px;color:#c5d8e5;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:capitalize}@media(max-width:700px){.masthead-clock{min-width:0;padding:4px 8px}.masthead-clock strong{font-size:17px}.masthead-clock span{font-size:8px}}@media(max-width:420px){.masthead-clock{display:none}}
+
+
+/* Czytelniejsza klasyfikacja — większy, mocniejszy druk na desktopie i telefonie. */
+.replay-results-table{font-size:13px;font-weight:700}
+.replay-results-table thead th{padding:12px 9px;font-size:12px;font-weight:900;letter-spacing:.45px}
+.replay-results-table tbody td{padding:10px 9px;font-size:13px;font-weight:700}
+.replay-results-table tbody td:nth-child(1),
+.replay-results-table tbody td:nth-child(2){font-weight:900}
+.replay-results-table tbody td:nth-child(3){font-size:14px;font-weight:900;min-width:175px}
+.replay-results-table tbody td:nth-child(5),
+.replay-results-table tbody td:nth-child(6),
+.replay-results-table tbody td:nth-child(7){font-weight:900;font-size:14px}
+.replay-results-table tbody td:last-child{font-size:15px;font-weight:900;color:#082b49}
+.replay-results-table tbody tr.is-replay-current td{font-weight:900}
+@media(max-width:700px){
+ .replay-results-table{font-size:13px}
+ .replay-results-table thead th{padding:11px 8px;font-size:12px}
+ .replay-results-table tbody td{padding:10px 8px;font-size:13px}
+ .replay-results-table tbody td:nth-child(3){font-size:14px}
+ .replay-results-table tbody td:nth-child(5),
+ .replay-results-table tbody td:nth-child(6),
+ .replay-results-table tbody td:nth-child(7){font-size:14px}
+ .replay-results-table tbody td:last-child{font-size:15px}
+}
