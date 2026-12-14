@@ -1,0 +1,171 @@
+<!DOCTYPE html 
+	PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="pl" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="Description" content="Manager skoków narciarskich" />
+<meta name="Keywords" content="Pixel Art Ski Jumping Manager" />
+<title>Pixel Ski Jump Manager - manager skokow narciarskich online</title>
+<link rel="Stylesheet" type="text/css" href="../assets/css/style.css" />
+</head>
+<body>
+<div id="top">
+	<div id="BODY">
+		<div id="LOGO"><!--LOGO--><img src="../assets/images/inne/banner.png" alt="Pixel Ski Jump Manager - manager skokow narciarskich online" /><!--/LOGO--></div>
+		<div id="LINKI">
+		<!--LINKI-->
+			<ul>
+			<li><a href="?">WIADOMOŚCI <font color="#ff8a00"><b>(2)</b></font></a></li>
+			<li><a href="transmisja.html">TRANSMISJA <font color="#ff8a00"><i>(live)</i></font></a></li>
+			<li><a href="?">USTAWIENIA</a></li><br>
+			<div id="czas"></div>
+<script type="text/javascript">
+function getTime() 
+{
+    return (new Date()).toLocaleTimeString();
+}
+ 
+document.getElementById('czas').innerHTML = getTime();
+ 
+setInterval(function() {
+ 
+    document.getElementById('czas').innerHTML = getTime();
+     
+}, 1000);
+</script></li>
+			</ul>
+		<!--/LINKI-->
+		</div>
+		<div id="MENU">
+			<!--MENU-->
+			<div class="MENU">
+				<div class="NAGLOWEK" id="MENU_NAGLOWEK"><!--NAGLOWEK MENU-->Start<!--/NAGLOWEK MENU--></div>
+				<div class="ZAWARTOSC">
+				<!--ZAWARTOSC MENU-->
+					<ul>
+					<li><a href="../index.html">Home »</a></li>
+					<li><a href="podrecznik.html">Podręcznik »</a></li>
+					<li><a href="news.html">News »</a>  <font color="#ff8a00"><b>(2)</b></font> </li>
+					</ul>
+				<!--/ZAWARTOSC MENU-->
+				</div>
+			</div>
+			<!--/MENU-->
+			<!--MENU-->
+			<div class="MENU">
+				<div class="NAGLOWEK" id="MENU_NAGLOWEK"><!--NAGLOWEK MENU-->Zawodnik<!--/NAGLOWEK MENU--></div>
+				<div class="ZAWARTOSC">
+				<!--ZAWARTOSC MENU-->
+					<ul>
+					<li><a href="dane.html">Dane »</a></li>
+					<li><a href="kariera.html">Kariera »</a></li>
+					<li><a href="trening.html">Trening »</a></li>
+					</ul>
+				<!--/ZAWARTOSC MENU-->
+				</div>
+			</div>
+			<!--/MENU-->
+				<!--MENU-->
+			<div class="MENU">
+				<div class="NAGLOWEK" id="MENU_NAGLOWEK"><!--NAGLOWEK MENU-->Świat<!--/NAGLOWEK MENU--></div>
+				<div class="ZAWARTOSC">
+				<!--ZAWARTOSC MENU-->
+					<ul>
+					<li><a href="kalendarz.html">Kalendarz »</a></li>
+					<li><a href="pucharswiata.html">Puchar Świata »</a></li>
+					<li><a href="skocznie.html">Rekordy skoczni »</a></li>
+					</ul>
+				<!--/ZAWARTOSC MENU-->
+				</div>
+			</div>
+			<!--/MENU-->
+			<!--MENU-->
+			<div class="MENU">
+				<div class="NAGLOWEK" id="MENU_NAGLOWEK"><!--NAGLOWEK MENU-->Sklep<!--/NAGLOWEK MENU--></div>
+				<div class="ZAWARTOSC">
+				<!--ZAWARTOSC MENU-->
+					<ul>
+					<li><a href="kombinezon.html">Kombinezon »</a></li>
+					<li><a href="spodnie.html">Spodnie »</a></li>
+					<li><a href="narty.html">Narty »</a></li>
+					<li><a href="kask.html">Kask »</a></li>
+					<li><a href="gogle.html">Gogle »</a></li>
+					</ul>
+<br>
+<br>
+<br>
+<ul>
+<li><a href="dane.html">Wyloguj się »</a></li>
+					</ul>
+				<!--/ZAWARTOSC MENU-->
+				</div>
+			</div>
+			<!--/MENU-->
+		</div>
+		<div id="TRESC">
+				<div id="TRESC">
+						<div class="NAGLOWEK" id="TRESC_NAGLOWEK"><!--NAGLOWEK MENU-->Świat » Puchar Świata<!--/NAGLOWEK MENU--></div>
+		<div class="ZAWARTOSC">
+		<!--TRESC-->
+<section class="live-broadcast" aria-live="polite">
+  <p id="live-status" class="live-status" role="status">Łączenie z transmisją…</p>
+  <h2 id="live-event-name">Puchar Świata</h2>
+  <p id="live-event-meta">Oczekiwanie na dane zawodów…</p>
+  <p id="live-round-meta" class="live-round-meta"></p>
+
+  <div id="live-athlete-card" class="live-athlete-card" hidden>
+    <div class="live-athlete-heading">
+      <span class="live-start-label">NUMER STARTOWY <strong id="live-start-number">—</strong></span>
+      <span id="live-place" class="live-place">—</span>
+    </div>
+    <h2 id="live-athlete-name">—</h2>
+    <p id="live-nationality" class="live-nationality">—</p>
+
+    <div class="live-clock-panel">
+      <strong id="live-clock">00:60</strong>
+      <progress id="live-progress" max="60" value="0"></progress>
+      <span>pozostały czas skoku</span>
+    </div>
+
+    <div class="live-score-grid">
+      <div><span>Wiatr</span><strong id="live-wind">—</strong></div>
+      <div><span>Punkty za wiatr</span><strong id="live-wind-points">—</strong></div>
+      <div><span>Odległość</span><strong id="live-distance">—</strong></div>
+      <div><span>Punkty za odległość</span><strong id="live-distance-points">—</strong></div>
+    </div>
+
+    <h3>Oceny sędziowskie</h3>
+    <table class="live-judges">
+      <thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>Suma</th></tr></thead>
+      <tbody><tr>
+        <td id="live-judge-a">—</td><td id="live-judge-b">—</td>
+        <td id="live-judge-c">—</td><td id="live-judge-d">—</td>
+        <td id="live-judge-e">—</td><td id="live-judge-total">—</td>
+      </tr></tbody>
+    </table>
+
+    <p id="live-fall" class="live-fall" hidden></p>
+    <div class="live-total-panel">
+      <span>Łączna nota</span>
+      <strong id="live-total-points">—</strong>
+    </div>
+    <p id="live-commentary" class="live-commentary"></p>
+    <div id="live-next" class="live-next" hidden>
+      <span>NASTĘPNY NA BELCE</span>
+      <strong><span id="live-next-number"></span> · <span id="live-next-name"></span></strong>
+    </div>
+  </div>
+
+  <p class="live-footnote">Transmisja synchronizuje się z zegarem serwera. Każdy skok trwa 60 sekund.</p>
+</section>
+<!--/TRESC-->
+		</div>
+		</div>
+		</div>
+		<div id="STOPKA"><!--STOPKA-->&copy; Pixel Ski Jump Manager<!--/STOPKA--></div>
+	</div>
+</div>
+<script type="module" src="../assets/js/live-broadcast.js"></script>
+</body>
+</html>
