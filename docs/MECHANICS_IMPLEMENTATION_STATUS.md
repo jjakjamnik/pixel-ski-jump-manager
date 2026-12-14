@@ -131,3 +131,6 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - Dodano 6 testów silnika konkursowego. Testy lokalne Node.js: 6/6 zaliczone.
 - Workflow GitHub Actions zmieniono tak, aby uruchamiał wszystkie pliki `tests/*.test.mjs`. Uruchomienia dla ostatniego commita nie pojawiły się jeszcze w API; nie deklarować zaliczenia CI.
 - Nie ma jeszcze symulatora skoków botów, zapisu wyników konkursów ani harmonogramu piątek/sobota/niedziela. Te elementy pozostają kolejnym etapem.
+
+- Test transakcyjny triggerów (z użyciem istniejącego profilu wyłącznie w transakcji zakończonej ROLLBACK): przypisanie gracza zajęło dokładnie jeden slot, zachowało punkty sezonowe; trigger usuwania przywrócił bota i zwolnił slot. Po teście stan bazy wrócił do 72 botów i 0 graczy w rosterze.
+- GitHub Actions dla commita `91c0c6a63ff7d3f656d2d795a08f8d41d6272785`: workflow testowy zakończył się `success`; obejmuje wszystkie pliki `tests/*.test.mjs`.
