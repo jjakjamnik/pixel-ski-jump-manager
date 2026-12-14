@@ -1,27 +1,27 @@
-# Status wdrożenia mechanik — 13.12.2026
+# Status wdrożenia mechanik — 14.12.2026
 
 Praca odbywa się na gałęzi `odbudowa-projektu`. Gałąź `main` pozostaje nietknięta.
 Backup przed tym etapem: `backup/przed-wdrozeniem-pozostalych-mechanik-2026-12-13`.
 
-## Stan wdrożenia
+## Stan wdrożenia — aktualizacja 14.12.2026
 
 | Mechanika | Stan |
 |---|---|
-| 1. Czas gry | Częściowo: istnieje harmonogram tygodniowy treningu; kwalifikacje i konkursy nie są uruchamiane przez scheduler. |
-| 2. Zawodnik | Częściowo: konto, profil, narodowość, wiek startowy i podstawowe dane działają przez Supabase. |
-| 3. Potencjał | Uzgodnione wagi: umiejętności 60%, strój 20%, forma 15%, morale 5%; końcowa formuła przeliczenia na wspólną skalę wymaga doprecyzowania. |
-| 4. Trening | Wdrożony backend tygodniowy, wybór jednej umiejętności i postęp do 70 treningów. |
-| 5. Strój | Wdrożona baza poziomów i ważony bonus stroju. |
-| 6. Forma | Wdrożona: analiza 5 ostatnich konkursów, trend serii, zapis tygodniowy w Supabase i widok profilu; wpływ na fizykę skoku czeka na finalną formułę potencjału. |
-| 7. Morale | Wdrożone: start 5,00, tygodniowe rozliczenie po weekendzie, historia zmian i blokada podwójnego naliczenia. |
-| 8. Weekend / Puchar Świata | Wdrożony roster 72 miejsc, boty i gracze, kwalifikacje oraz konkursy sobota/niedziela, awanse z remisami, wyniki i serie konkursowe. Sezon 1 jest przygotowany, ale nadal ma status setup. |
-| 9. Punktacja | Wdrożona symulacja skoków: odległość, wiatr, pięć not sędziowskich, upadki, ranking, punkty PŚ i nagrody; część parametrów modelu dystansu pozostaje testowa. |
-| 10. LIVE | Wspólny zegar 60 sekund na skok, serwerowe ujawnianie danych etapami, publiczny stan transmisji i strona LIVE z komentatorem. |
-| 11. Finanse | Nagrody konkursowe wypłacane automatycznie w poniedziałkowym update; historia transakcji i ochrona przed duplikatami. Fan Club i sponsorzy pozostają do wdrożenia. |
-| 12. Sklep | Wdrożony zakup wyposażenia przez kontrolowaną funkcję bazodanową. |
-| 13. Zdarzenia losowe | Wdrożono sponsorów, kontuzje, kłótnię z trenerem i zagubiony sprzęt; harmonogramy losują terminy, zapisują historię i rozliczają efekty w poniedziałkowym update. |
-| 14. Kalendarz | Sezon 1 ma 15 weekendów / 45 wydarzeń od 18.12.2026 do 28.03.2027. Przypisano 15 lokalizacji; Hakuba K-90 oraz weekendy lotów w Vikersund K-200 i Planicy K-185. |
-| 15. Wiek / kariera | Nowi zawodnicy startują w wieku 16 lat; po zakończeniu 45 wydarzeń sezonu zapisuje 14-dniową przerwę; dopiero po jej upływie aktualizuje wiek wszystkich graczy i botów o +1. Automatyczne utworzenie kolejnego sezonu pozostaje do wdrożenia. |
+| 1. Czas gry i harmonogram | Automatyczny scheduler konkursów działa co minutę; uruchamia sezon w dniu startu, przygotowuje wydarzenia, serie i transmisje. |
+| 2. Zawodnik | Profil gracza działa. Istniejący profil jest przypisany do slotu rosteru sezonu 1. |
+| 3. Potencjał | Wdrożono wspólną skalę 0–20: umiejętności 60%, strój 20%, forma 15%, morale 5%; wynik wpływa na dystans i noty w symulacji skoku. |
+| 4. Trening | Trening gracza i botów działa tygodniowo; boty rozwijają losową umiejętność z ograniczeniem wieku. |
+| 5. Strój | Zakupy i ważony bonus stroju działają; poziomy wyposażenia botów są przechowywane w bazie. |
+| 6. Forma | Poziom high/medium/low jest wyliczany z ostatnich 5 konkursów; forma wpływa na potencjał. Kary zdarzeń do formy nadal wymagają końcowego potwierdzenia sposobu mapowania wartości ułamkowych. |
+| 7. Morale | Morale 1–7 jest rozliczane po weekendzie, z historią i blokadą podwójnego naliczenia; wpływa na potencjał. |
+| 8. Weekend / Puchar Świata | Roster ma 72 miejsca: aktualnie 1 gracz i 71 botów; 72 boty rezerwowe są poza podstawowym składem, a 12 aktualnie zastępuje kontuzjowanych. |
+| 9. Punktacja i konkursy | Silnik automatycznie rozgrywa kwalifikacje oraz obie serie konkursowe; obsługuje remisy, wyniki, punkty PŚ i nagrody. |
+| 10. LIVE | Transmisja serwerowa: 60 sekund na skok, etapowe ujawnianie wyniku i automatyczne przechodzenie między seriami. |
+| 11. Finanse | Nagrody konkursowe wypłacane są w poniedziałkowym update; sponsorzy są losowani raz na dwa sezony. Fan Club czeka na potwierdzenie kwoty wejścia i algorytmu liczby członków. |
+| 12. Sklep | Zakup wyposażenia przez kontrolowaną funkcję bazodanową działa. |
+| 13. Zdarzenia losowe | Działają kontuzje, zastępstwa rezerwowych, kłótnia z trenerem, zagubiony sprzęt i sponsor. Harmonogramy korzystają z 15-tygodniowego sezonu. |
+| 14. Kalendarz | Sezon 1: 15 weekendów / 45 wydarzeń, 18.12.2026–28.03.2027, 15 lokalizacji; Hakuba K-90, Vikersund K-200 i Planica K-185. |
+| 15. Wiek / kariera | Po 45 wydarzeniach sezon zostaje zamknięty; po 14 dniach wiek wszystkich graczy i botów rośnie o rok, a następny sezon i jego 72-osobowy roster tworzą się automatycznie. |
 
 ## Zmiany w tym etapie
 
@@ -308,3 +308,61 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - Migracja: `docs/sql/season-length-and-age-after-offseason.sql`.
 - Kalendarz startowy: `docs/sql/season-1-calendar-2026-12-18.sql`.
 - Automatyczne utworzenie następnego sezonu i jego rosteru pozostaje osobnym zadaniem; pierwszy sezon nie został uruchomiony.
+
+
+---
+
+## Stan bieżący i test gotowości — 14.12.2026
+
+Ta sekcja jest nadrzędna wobec starszych notatek historycznych w tym pliku. Opisuje aktualny stan gałęzi `odbudowa-projektu` i bazy Supabase.
+
+### Sezon i kalendarz
+- Sezon 1 ma 15 weekendów i 45 wydarzeń: kwalifikacje w piątek, konkursy w sobotę i niedzielę, wszystkie o 16:00 czasu Europe/Warsaw.
+- Pierwsze kwalifikacje: 18.12.2026. Ostatni konkurs: 28.03.2027.
+- Przypisano 15 lokalizacji. Hakuba to jedyny weekend K-90; Vikersund K-200 i Planica K-185 to dwa weekendy lotów. Zachowano wszystkie miasta z kalendarza wstępnego oraz cztery skocznie Turnieju Czterech Skoczni.
+- Sezon 1 ma nadal status `setup`; żadne rzeczywiste wydarzenie konkursowe nie zostało uruchomione. Pierwsze zawody zostaną uruchomione automatycznie w terminie kalendarza.
+
+### Automatyczny przebieg konkursów
+- Cron `pixel-ski-season-engine` uruchamia funkcję `process_due_competition_events()` co minutę.
+- Funkcja aktywuje sezon w dniu jego rozpoczęcia, przygotowuje listę startową, symuluje serię i przechodzi do następnej serii po 60 sekundach na każdego uczestnika.
+- Wyniki skoków są obliczane z wyprzedzeniem dla serii, a transmisja ujawnia je stopniowo według wspólnego zegara serwera.
+- Test transakcyjny całego weekendu: 5 serii, co najmniej 232 skoki, 3 zakończone wydarzenia. Po teście wykonano `ROLLBACK`; sezon 1 pozostał `setup`, bez testowych wyników.
+
+### Potencjał i symulacja skoków
+- Wspólny potencjał ma skalę 0–20 i wagi: umiejętności 60%, strój 20%, forma 15%, morale 5%.
+- Bonus stroju jest wyliczany z pięciu elementów i ich wag; boty mają własne poziomy wyposażenia.
+- Forma high/medium/low i morale 1–7 są uwzględnione w potencjale.
+- Potencjał wpływa na odległość oraz bazę not sędziowskich w symulacji SQL i w module JavaScript. Testy JS potwierdzają zgodność wag i zakres 0–20.
+
+### Skład i kontuzje
+- W sezonie 1 jest dokładnie 72 slotów: 1 profil gracza i 71 botów. Trzy polskie postacie kluczowe (Jan Chochołek, Szymon Banan, Dawid Pyszny) pozostają w składzie i nie są losowane do zastąpienia przez nowego gracza.
+- Pula rezerwowa liczy 72 boty. Aktualnie 12 zdrowych rezerwowych zastępuje 12 kontuzjowanych uczestników.
+- Harmonogram kontuzji wyklucza boty rezerwowe z własnego planowania urazów, aby nie tworzyć podwójnych zastępstw w jednym slocie.
+- Poprawiono błąd cronów, który wcześniej powodował konflikt unikalności przy próbie kontuzjowania bota rezerwowego. Job `pixel-ski-weekly-injuries` został przywrócony; ostatnie uruchomienie zakończyło się sukcesem.
+
+### Zdarzenia i finanse
+- Harmonogramy kontuzji, zdarzeń losowych i sponsorów przeliczono na 15 tygodni sezonu.
+- Pierwszy tydzień ma zapisane zdarzenia losowe; sponsor gracza jest zaplanowany w sezonie 2, tygodniu 9.
+- Nagrody konkursowe są wypłacane w poniedziałek, z ochroną przed powtórną wypłatą. Sponsor zapewnia 25 000$ i +2 morale.
+- Fan Club nie został jeszcze wdrożony, ponieważ nie ma zatwierdzonej kwoty jednorazowego wejścia ani reguły wyliczania liczby członków.
+
+### Przejście między sezonami
+- Po ukończeniu dokładnie 45 wydarzeń sezon otrzymuje status `completed`; zapisuje się koniec 14-dniowej pauzy.
+- Funkcja `process_due_competition_offseasons()` po pauzie zwiększa wiek graczy i wszystkich botów dokładnie o rok, zapisuje liczbę aktualizacji i tworzy kolejny sezon.
+- Nowy sezon zaczyna się dokładnie w dniu zakończenia pauzy; pierwszy weekend konkursowy zaczyna się w najbliższy piątek. Tworzonych jest 45 wydarzeń i 72 sloty rosteru; aktywne zastępstwa kontuzjowanych są przenoszone do odpowiednich slotów.
+- Test transakcyjny potwierdził utworzenie sezonu 2, 45 wydarzeń, 72 slotów, przeniesienie 12 aktywnych zastępstw, aktualizację wieku o +1 oraz brak podwójnego naliczenia. Test zakończony `ROLLBACK`.
+
+### Publiczne strony
+- `pages/kalendarz.html` pobiera kalendarz bezpośrednio przez publiczne, tylko-odczytowe RPC Supabase.
+- `pages/pucharswiata.html` pokazuje klasyfikację sezonu i wyniki ostatniego konkursu przez publiczne RPC. Nie pokazuje już statycznych, nieaktualnych tabel.
+
+### Pozostałe decyzje przed pełnym testem
+- Fan Club: potrzebna jest dokładna stała opłata za jednorazowe dołączenie oraz zasada, jak liczba członków rośnie.
+- Forma po zdarzeniach: obecny kod mapuje ujemne delty na spadek kategorii; wartości ułamkowe, np. -1,5, wymagają potwierdzenia.
+- Parametry losowego dystansu i upadków pozostają testowe i będą kalibrowane podczas próbnego sezonu.
+
+### Testy i kopie
+- Test weekendu konkursowego i test przejścia sezonu wykonano w transakcjach zakończonych `ROLLBACK`.
+- Testy GitHub Actions dla reguł mechanik przeszły; publikacja GitHub Pages jest osobnym workflow i musi zakończyć się sukcesem.
+- Zmiany są na `odbudowa-projektu`. `main` pozostaje na pierwotnym commicie i nie jest gałęzią roboczą.
+- Migracje i aktualny stan mechanik są opisane w `docs/sql/season-engine-automation-and-potential.sql`, `docs/sql/season-1-calendar-2026-12-18.sql` oraz tym pliku.
