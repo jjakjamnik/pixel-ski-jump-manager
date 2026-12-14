@@ -24,6 +24,55 @@ export const COMPETITION_FORMAT = Object.freeze({
 
 export const SEASON_LENGTH_WEEKS = 20;
 export const OFFSEASON_LENGTH_WEEKS = 2;
+export const SEASON_START_DATE = "2026-12-18";
+export const COMPETITION_START_TIME = "16:00";
+
+export function generateSeasonCalendar(startDate = SEASON_START_DATE) {
+  if (typeof startDate !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(startDate)) {
+    throw new TypeError("Data startu sezonu musi mieć format YYYY-MM-DD.");
+  }
+
+  const [year, month, day] = startDate.split("-").map(Number);
+  const start = new Date(Date.UTC(year, month - 1, day));
+  if (
+    start.getUTCFullYear() !== year ||
+    start.getUTCMonth() !== month - 1 ||
+    start.getUTCDate() !== day
+  ) {
+    throw new RangeError("Podano nieprawidłową datę startu sezonu.");
+  }
+  if (start.getUTCDay() !== 5) {
+    throw new RangeError("Sezon musi rozpoczynać się w piątek, w dniu kwalifikacji.");
+  }
+
+  const events = [];
+  const schedule = [
+    { eventType: "qualification", dayOffset: 0 },
+    { eventType: "saturday", dayOffset: 1 },
+    { eventType: "sunday", dayOffset: 2 }
+  ];
+
+  for (let weekNumber = 1; weekNumber <= SEASON_LENGTH_WEEKS; weekNumber += 1) {
+    for (const event of schedule) {
+      const eventDate = new Date(start);
+      eventDate.setUTCDate(start.getUTCDate() + (weekNumber - 1) * 7 + event.dayOffset);
+      const date = [
+        eventDate.getUTCFullYear(),
+        String(eventDate.getUTCMonth() + 1).padStart(2, "0"),
+        String(eventDate.getUTCDate()).padStart(2, "0")
+      ].join("-");
+
+      events.push({
+        weekNumber,
+        eventType: event.eventType,
+        date,
+        startTime: COMPETITION_START_TIME
+      });
+    }
+  }
+
+  return events;
+}
 export const CAREER_START_AGE = 16;
 export const AGE_INCREMENT_PER_SEASON = 1;
 
