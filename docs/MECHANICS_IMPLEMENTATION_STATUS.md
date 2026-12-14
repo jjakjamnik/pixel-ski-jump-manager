@@ -167,3 +167,5 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - Strój, forma i morale nie są jeszcze włączone do symulacji skoku; wymagają dopięcia wspólnej formuły potencjału.
 - Test transakcyjny: wygenerowano 72 skoki, wiatr pozostał w zakresie, a maksymalna zmiana między zawodnikami wyniosła 0.4 m/s. Po ROLLBACK baza pozostała bez wydarzeń, wyników i punktów sezonowych.
 - Funkcja symulacji jest zamknięta przed bezpośrednim wywołaniem przez `anon` i `authenticated`; nie jest jeszcze podpięta do automatycznego harmonogramu ani interfejsu LIVE.
+
+- Dodatkowy test całego weekendu w transakcji: 72 skoki kwalifikacyjne, 50 sobotnich I serii, 30 sobotnich II serii, 50 niedzielnych I serii i 30 niedzielnych II serii — łącznie 232 skoki, 3 zakończone wydarzenia i 5 zakończonych serii. Rozliczenie przyznało testowo 1436 punktów PŚ. Po ROLLBACK baza wróciła do 0 wydarzeń/wyników i 0 punktów sezonowych.
