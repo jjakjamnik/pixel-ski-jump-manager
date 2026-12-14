@@ -427,3 +427,134 @@ a img {
 }
 .shop-buy-button:disabled { opacity: .55; cursor: default; }
 .shop-buy-button[hidden] { display: none; }
+
+
+/* Transmisja LIVE — zachowuje szaro-czarną kolorystykę oryginalnego managera. */
+.live-broadcast {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #222;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+}
+.live-broadcast [hidden] { display: none !important; }
+.live-status {
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid #777;
+  background: #e7e7e7;
+  color: #222;
+  font-weight: bold;
+  text-align: center;
+}
+.live-broadcast > h2 {
+  margin: 10px 0 4px;
+  padding: 7px;
+  background: #000;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+}
+.live-broadcast > p { line-height: 1.5; }
+.live-round-meta {
+  padding: 6px;
+  background: #d4d2d2;
+  text-align: center;
+  font-weight: bold;
+}
+.live-athlete-card {
+  margin: 12px 0;
+  padding: 10px;
+  border: 1px solid #777;
+  background: #f4f4f4;
+}
+.live-athlete-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px;
+  background: #d4d2d2;
+  font-weight: bold;
+}
+.live-start-label { letter-spacing: .4px; }
+.live-start-label strong { margin-left: 6px; font-size: 16px; }
+.live-place { color: #176b27; font-size: 14px; }
+.live-athlete-card > h2 {
+  margin: 12px 0 3px;
+  text-align: center;
+  font-size: 19px;
+}
+.live-nationality { margin: 3px 0 12px; text-align: center; }
+.live-clock-panel {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  align-items: center;
+  gap: 5px 10px;
+  margin: 10px 0;
+  padding: 8px;
+  background: #222;
+  color: #fff;
+}
+.live-clock-panel strong { grid-row: span 2; font-size: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+.live-clock-panel progress { width: 100%; height: 12px; accent-color: #ff8a00; }
+.live-clock-panel span { color: #ddd; font-size: 10px; }
+.live-score-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin: 10px 0;
+}
+.live-score-grid > div {
+  padding: 8px 4px;
+  border: 1px solid #c5c5c5;
+  background: #fff;
+  text-align: center;
+}
+.live-score-grid span, .live-total-panel span {
+  display: block;
+  margin-bottom: 5px;
+  color: #555;
+  font-size: 10px;
+}
+.live-score-grid strong { font-size: 15px; }
+.live-athlete-card > h3 { margin: 12px 0 5px; font-size: 12px; }
+.live-judges { width: 100%; border-collapse: collapse; text-align: center; }
+.live-judges th { padding: 6px 3px; background: #222; color: #fff; }
+.live-judges td { padding: 8px 3px; border: 1px solid #ccc; background: #fff; font-weight: bold; }
+.live-total-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding: 9px;
+  background: #d4d2d2;
+}
+.live-total-panel span { margin: 0; font-weight: bold; }
+.live-total-panel strong { font-size: 20px; }
+.live-fall { margin: 10px 0; color: #a00000; font-size: 16px; font-weight: bold; text-align: center; }
+.live-commentary {
+  min-height: 44px;
+  margin: 12px 0 4px;
+  padding: 10px;
+  border-left: 4px solid #ff8a00;
+  background: #fff;
+  line-height: 1.6;
+}
+.live-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px;
+  background: #222;
+  color: #fff;
+}
+.live-next span { color: #ffb34d; font-weight: bold; }
+.live-footnote { color: #666; font-size: 10px; text-align: center; }
+@media (max-width: 560px) {
+  .live-score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .live-athlete-card { padding: 6px; }
+  .live-judges th, .live-judges td { padding: 6px 1px; font-size: 10px; }
+}
