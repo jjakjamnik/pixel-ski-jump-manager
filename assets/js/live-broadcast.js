@@ -112,6 +112,7 @@ function resetJumpFields() {
   ]) setText(elements[key], "—");
   setText(elements.fall, "");
   setText(elements.commentary, "");
+  if (elements.commentary) delete elements.commentary.dataset.finalCommentary;
   show(elements.fall, false);
   show(elements.next, false);
   commentaryKey = "";
@@ -222,7 +223,12 @@ function renderStatus(state) {
     show(elements.fall, true);
   }
 
-  if (current.total_points != null && commentaryKey !== key) {
+  if (commentaryKey !== key) {
+    setText(elements.commentary, `Na belce ${current.first_name} ${current.last_name}. Rozpoczyna się jego próba na skoczni Ještěd. Za chwilę poznamy odległość i noty sędziowskie.`);
+    commentaryKey = key;
+  }
+
+  if (current.total_points != null && !elements.commentary?.dataset?.finalCommentary) {
     setText(elements.commentary, generateLiveCommentary({
       firstName: current.first_name,
       lastName: current.last_name,
@@ -233,7 +239,7 @@ function renderStatus(state) {
       totalPoints: current.total_points,
       place: current.place
     }, { rng: seededRandom(key) }));
-    commentaryKey = key;
+    if (elements.commentary) elements.commentary.dataset.finalCommentary = key;
   }
 
   if (state.next) {
@@ -251,15 +257,15 @@ function updateBroadcastClock() {
   if (!Number.isFinite(startedAt)) return;
 
   const elapsed = Math.max(0, Math.floor((Date.now() + serverOffsetMs - startedAt) / 1000));
-  const jumpIndex = Math.floor(elapsed / 25);
+  const jumpIndex = Math.floor(elapsed / 30);
   if (jumpIndex + 1 !== latestState.round.jump_number) {
     if (elements.clock) elements.clock.textContent = "00:00";
     return;
   }
 
-  const seconds = elapsed % 25;
-  const remaining = 25 - seconds;
-  if (elements.progress) { elements.progress.max = 25; elements.progress.value = seconds; }
+  const seconds = elapsed % 30;
+  const remaining = 30 - seconds;
+  if (elements.progress) { elements.progress.max = 30; elements.progress.value = seconds; }
   setText(elements.clock, `${String(Math.floor(remaining / 60)).padStart(2, "0")}:${String(remaining % 60).padStart(2, "0")}`);
 }
 
