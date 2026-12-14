@@ -17,7 +17,7 @@ Backup przed tym etapem: `backup/przed-wdrozeniem-pozostalych-mechanik-2026-12-1
 | 8. Weekend / Puchar Świata | Roster ma 72 miejsca: aktualnie 1 gracz i 71 botów; 72 boty rezerwowe są poza podstawowym składem, a 12 aktualnie zastępuje kontuzjowanych. |
 | 9. Punktacja i konkursy | Silnik automatycznie rozgrywa kwalifikacje oraz obie serie konkursowe; obsługuje remisy, wyniki, punkty PŚ i nagrody. |
 | 10. LIVE | Transmisja serwerowa: 60 sekund na skok, etapowe ujawnianie wyniku i automatyczne przechodzenie między seriami. |
-| 11. Finanse | Nagrody konkursowe wypłacane są w poniedziałkowym update; sponsorzy są losowani raz na dwa sezony. Fan Club czeka na potwierdzenie kwoty wejścia i algorytmu liczby członków. |
+| 11. Finanse | Nagrody konkursowe i sponsorzy są rozliczani automatycznie. Fan Club: 0 osób na starcie, 1 nowy członek za każde 5 punktów PŚ, 150 zł jednorazowo za nowego fana; wypłata na koniec sezonu. |
 | 12. Sklep | Zakup wyposażenia przez kontrolowaną funkcję bazodanową działa. |
 | 13. Zdarzenia losowe | Działają kontuzje, zastępstwa rezerwowych, kłótnia z trenerem, zagubiony sprzęt i sponsor. Harmonogramy korzystają z 15-tygodniowego sezonu. |
 | 14. Kalendarz | Sezon 1: 15 weekendów / 45 wydarzeń, 18.12.2026–28.03.2027, 15 lokalizacji; Hakuba K-90, Vikersund K-200 i Planica K-185. |
