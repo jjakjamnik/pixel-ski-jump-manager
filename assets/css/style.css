@@ -921,3 +921,16 @@ body { overflow-x: hidden; }
 .live-leaderboard th:nth-child(3), .live-leaderboard td:nth-child(3) { text-align:left; }
 .live-leaderboard td:last-child { font-weight:bold; }
 @media (max-width:560px) { .live-leaderboard { font-size:10px; } .live-leaderboard th, .live-leaderboard td { padding:6px 3px; } }
+
+/* Cały wiersz ostatniego zawodnika po zakończeniu skoku i ujawnieniu not. */
+.live-leaderboard tbody tr.is-current td,
+.live-leaderboard tbody tr.is-current:nth-child(even) td {
+  background:#ffe0a6 !important;
+  color:#241600;
+  font-weight:bold;
+  border-top:2px solid #b87513;
+  border-bottom:2px solid #b87513;
+}
+.live-leaderboard tbody tr.is-current td:first-child { border-left:3px solid #b87513; }
+.live-leaderboard tbody tr.is-current td:last-child { border-right:3px solid #b87513; }
+.live-commentary { min-height:72px; padding:10px 12px; border-left:4px solid #b87513; background:#f0f0f0; color:#222; line-height:1.55; text-align:left; }
