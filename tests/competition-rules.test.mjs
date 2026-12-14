@@ -74,7 +74,8 @@ test("częstotliwość i skutki zdarzeń losowych odpowiadają ustalonym reguło
   assert.equal(RANDOM_EVENT_RULES.quadriceps_strain.absenceWeekends, 2);
   assert.equal(RANDOM_EVENT_RULES.acl_tear.minOccurrences, 1);
   assert.equal(RANDOM_EVENT_RULES.acl_tear.maxOccurrences, 2);
-  assert.equal(RANDOM_EVENT_RULES.trainer_argument.moraleChange, -1);
+  assert.equal(RANDOM_EVENT_RULES.trainer_argument.moraleChange, -1.5);
+  assert.equal(RANDOM_EVENT_RULES.trainer_argument.formChange, -1.5);
   assert.equal(RANDOM_EVENT_RULES.sponsor_payment.balanceChange, 25000);
   assert.equal(MORALE_EVENTS.qualification_missed, -0.75);
 });
