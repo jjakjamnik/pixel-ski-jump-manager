@@ -118,6 +118,15 @@ function formatSchedule(value) {
   });
 }
 
+function updateSiteClock() {
+  const now = new Date();
+  const time = byId("site-clock");
+  const date = byId("site-date");
+  const options = { timeZone: "Europe/Warsaw" };
+  if (time) time.textContent = new Intl.DateTimeFormat("pl-PL", { ...options, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now);
+  if (date) date.textContent = new Intl.DateTimeFormat("pl-PL", { ...options, weekday: "long", day: "2-digit", month: "long", year: "numeric" }).format(now);
+}
+
 function seededRandom(seedText) {
   let seed = 2166136261;
   for (const character of String(seedText)) {
@@ -407,6 +416,8 @@ async function pollBroadcast() {
   }
 }
 
+updateSiteClock();
+window.setInterval(updateSiteClock, 1000);
 pollBroadcast();
 window.setInterval(pollBroadcast, 1000);
 window.setInterval(updateBroadcastClock, 250);
