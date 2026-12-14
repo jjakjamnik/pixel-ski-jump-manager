@@ -20,8 +20,8 @@ Backup przed tym etapem: `backup/przed-wdrozeniem-pozostalych-mechanik-2026-12-1
 | 11. Finanse | Nagrody konkursowe wypłacane automatycznie w poniedziałkowym update; historia transakcji i ochrona przed duplikatami. Fan Club i sponsorzy pozostają do wdrożenia. |
 | 12. Sklep | Wdrożony zakup wyposażenia przez kontrolowaną funkcję bazodanową. |
 | 13. Zdarzenia losowe | Wdrożono sponsorów, kontuzje, kłótnię z trenerem i zagubiony sprzęt; harmonogramy losują terminy, zapisują historię i rozliczają efekty w poniedziałkowym update. |
-| 14. Kalendarz | Sezon 1 ma zapisane 20 weekendów / 60 wydarzeń od 18.12.2026 do 02.05.2027; szczegóły skoczni i miast są jeszcze do przypisania. |
-| 15. Wiek / kariera | Nowi zawodnicy startują w wieku 16 lat; automatyczne +1 rok dla wszystkich graczy i botów po ukończeniu 60 wydarzeń sezonu; zapis 14-dniowej przerwy międzysezonowej. Automatyczne utworzenie kolejnego sezonu pozostaje do wdrożenia. |
+| 14. Kalendarz | Sezon 1 ma 15 weekendów / 45 wydarzeń od 18.12.2026 do 28.03.2027. Przypisano 15 lokalizacji; Hakuba K-90 oraz weekendy lotów w Vikersund K-200 i Planicy K-185. |
+| 15. Wiek / kariera | Nowi zawodnicy startują w wieku 16 lat; po zakończeniu 45 wydarzeń sezonu zapisuje 14-dniową przerwę; dopiero po jej upływie aktualizuje wiek wszystkich graczy i botów o +1. Automatyczne utworzenie kolejnego sezonu pozostaje do wdrożenia. |
 
 ## Zmiany w tym etapie
 
@@ -294,3 +294,17 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - Test zakończono `ROLLBACK`: sezon 1 pozostał `setup`, 0 wpisów przejścia, 0 wydarzeń zmienionych, 6 aktywnych zastępstw kontuzjowanych botów pozostało bez zmian.
 - Migracja: `docs/sql/season-age-transition.sql`.
 - Kolejny sezon nie jest jeszcze tworzony automatycznie po 14 dniach; wymaga osobnego generatora kalendarza i przygotowania rosteru.
+
+
+### Mechanika 14–15 — sezon 3,5 miesiąca i wiek po pauzie (14.12.2026)
+- Długość sezonu zmieniono z 20 na 15 weekendów konkursowych (45 wydarzeń: kwalifikacje + sobota + niedziela).
+- Sezon 1: 18.12.2026–28.03.2027. Po jego zakończeniu przewidziano 14 dni przerwy; następnie aktualizuje się wiek o +1 rok i dopiero potem rozpoczyna kolejny sezon.
+- W kalendarzu sezonu 1 przypisano 15 lokalizacji. Hakuba jest jedynym weekendem K-90; Vikersund K-200 i Planica K-185 są dwoma weekendami lotów.
+- Kolejność czterech skoczni zachowano: Oberstdorf, Garmisch-Partenkirchen, Innsbruck, Bischofshofen.
+- Funkcja końca sezonu wymaga dokładnie 45 wydarzeń i ich statusu completed. Nie zmienia wieku; zapisuje tylko 14-dniową przerwę i zamyka sezon.
+- Nowa funkcja `process_due_competition_offseasons` podnosi wiek wszystkich graczy i botów dopiero po upływie przerwy, o 00:05 czasu Europe/Warsaw. `age_updated_at` oraz blokada wiersza chronią przed podwójnym naliczeniem.
+- Test transakcyjny: potwierdzono 45 wydarzeń, zamknięcie sezonu, brak zmiany wieku przed końcem pauzy, +1 rok po pauzie i brak drugiego naliczenia. Test zakończony ROLLBACK.
+- Weryfikacja produkcyjna po migracji: sezon 1 nadal `setup`, 45 wydarzeń, 15 weekendów, 45 wydarzeń z kompletem lokalizacji; 3 wydarzenia K-90 (weekend Hakuba) i 6 wydarzeń lotów (weekendy Vikersund i Planica).
+- Migracja: `docs/sql/season-length-and-age-after-offseason.sql`.
+- Kalendarz startowy: `docs/sql/season-1-calendar-2026-12-18.sql`.
+- Automatyczne utworzenie następnego sezonu i jego rosteru pozostaje osobnym zadaniem; pierwszy sezon nie został uruchomiony.
