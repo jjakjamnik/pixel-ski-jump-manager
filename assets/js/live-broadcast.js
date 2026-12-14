@@ -22,6 +22,8 @@ const elements = {
   judgeE: byId("live-judge-e"),
   judgeTotal: byId("live-judge-total"),
   totalPoints: byId("live-total-points"),
+  eventTotalPoints: byId("live-event-total"),
+  eventTotalLabel: byId("live-event-total-label"),
   place: byId("live-place"),
   fall: byId("live-fall"),
   commentary: byId("live-commentary"),
@@ -105,7 +107,7 @@ function renderEvent(event) {
 function resetJumpFields() {
   for (const key of [
     "wind", "windPoints", "distance", "distancePoints", "judgeA", "judgeB",
-    "judgeC", "judgeD", "judgeE", "judgeTotal", "totalPoints", "place"
+    "judgeC", "judgeD", "judgeE", "judgeTotal", "totalPoints", "eventTotalPoints", "place"
   ]) setText(elements[key], "—");
   setText(elements.fall, "");
   setText(elements.commentary, "");
@@ -185,7 +187,9 @@ function renderStatus(state) {
   setText(elements.judgeE, current.judge_e == null ? "—" : formatNumber(current.judge_e));
   setText(elements.judgeTotal, current.judge_total == null ? "—" : formatNumber(current.judge_total));
   setText(elements.totalPoints, current.total_points == null ? "—" : formatNumber(current.total_points));
-  setText(elements.place, current.place == null ? "—" : `${current.place}. miejsce`);
+  setText(elements.eventTotalLabel, state.round.round_number === 1 ? "Suma po I serii" : "Suma konkursu");
+  setText(elements.eventTotalPoints, current.event_total_points == null ? "—" : formatNumber(current.event_total_points));
+  setText(elements.place, current.place == null ? "—" : `${current.place}. miejsce (na teraz)`);
 
   if (current.fell === true) {
     setText(elements.fall, "UPADEK");
