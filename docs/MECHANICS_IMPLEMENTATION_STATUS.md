@@ -148,6 +148,14 @@ Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wc
 - Pierwszy rzeczywisty poniedziałkowy update zapisał 72 plany i 288 terminów. Losowanie aktywowało w 1. tygodniu 3 zerwania ACL i 3 skręcenia kostki (wszyscy to boty); pozostałe 282 zdarzenia są zaplanowane. Konto gracza nie jest kontuzjowane ani nie zajmuje jeszcze slotu rosteru.
 - Cron `pixel-ski-weekly-injuries` uruchamia aktualizację w poniedziałki czasu polskiego. Sezon 1 nadal ma status `setup`; test nie uruchomił zawodów ani nie pozostawił kontuzji w danych produkcyjnych.
 
+- Dodano 72 dodatkowe boty rezerwowe (sloty techniczne 73–144), z własnymi nazwami, narodowościami, wiekiem i umiejętnościami; nie zajmują miejsc w podstawowym rosterze 72 zawodników.
+- Gdy kontuzja zostaje aktywowana, zdrowy rezerwowy zajmuje dokładnie ten sam slot rosteru co kontuzjowany. Oryginalny zawodnik i identyfikator zastępcy są zapisane w `competition_roster_substitutions`.
+- Po zmianie statusu kontuzji na `recovered` trigger automatycznie przywraca oryginalnego zawodnika, a rezerwowy wraca do puli. Nowy gracz nie może zająć slotu, który jest aktualnie obsadzony przez zastępcę.
+- Wyniki skoków zapisują faktycznego uczestnika (rezerwowego), natomiast punkty sezonowe pozostają przypisane do tego samego slotu rosteru. To zachowuje ciągłość miejsca w klasyfikacji podczas absencji.
+- Test transakcyjny: potwierdzono podstawienie i powrót kontuzjowanego bota, podstawienie i powrót gracza, zachowanie `replaced_bot_id`, 72 wpisy kwalifikacji oraz brak startów kontuzjowanych botów. Test zakończony `ROLLBACK`.
+- Po wdrożeniu podłączono 6 już aktywnych kontuzji z 1. tygodnia do rezerw: Tobias Keller → Yuma Nakamoto; Ethan Miller → Pavel Nakamoto; Gabriel Morel → Theo Petrov; Jonas Weber → Niklas Nakamoto; Yuto Kobayashi → Kasper Lindholm; Marco Rossi → Marek Nakamoto.
+- Migracja: `docs/sql/injury-roster-substitutions.sql`.
+
 ### Mechanika 13 — kłótnia z trenerem i zagubiony sprzęt (14.12.2026)
 - Dodano oddzielny harmonogram zdarzeń niepowodujących absencji, dla graczy i botów.
 - Kłótnia z trenerem jest losowana raz na dwa sezony: morale -1.50, forma -1.50.
