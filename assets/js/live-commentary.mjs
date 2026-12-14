@@ -132,3 +132,84 @@ export const LIVE_COMMENTARY_TEMPLATE_COUNTS = Object.freeze({
   topThirty: TOP_THIRTY_TEMPLATES.length,
   outsideThirty: OUTSIDE_THIRTY_TEMPLATES.length
 });
+
+
+const LIVE_SEGMENTS = Object.freeze({
+  opening: [
+    "Na belce {name}. Przed zawodnikiem pełne trzydzieści sekund transmisji — za chwilę ruszy w dół rozbiegu.",
+    "{name} koncentruje się przed próbą. To ważny moment konkursu, a każdy punkt może mieć znaczenie dla końcowego miejsca.",
+    "Teraz swoją próbę rozpoczyna {name}. Obserwujemy przygotowanie, pozycję najazdową i warunki panujące na skoczni."
+  ],
+  approach: [
+    "{name} rusza z belki. Nabiera prędkości na rozbiegu, pilnuje stabilnej sylwetki i przygotowuje się do odbicia.",
+    "Najazd przebiega płynnie. Zawodnik utrzymuje pozycję, a prędkość rośnie z każdym metrem rozbiegu.",
+    "Jesteśmy w fazie najazdu. Teraz liczy się rytm, równowaga i dobre wyczucie progu."
+  ],
+  takeoff: [
+    "Odbicie! {name} opuszcza próg i przechodzi do fazy lotu. Teraz najważniejsze będą stabilność oraz kontrola nart.",
+    "Jest wybicie z progu. Zawodnik układa się do lotu i szuka optymalnej pozycji aerodynamicznej.",
+    "Skoczek jest już w powietrzu. Dobre odbicie daje szansę na daleki lot, ale próba wciąż wymaga pełnej kontroli."
+  ],
+  flight: [
+    "Lot trwa. {name} utrzymuje sylwetkę, a każdy ruch w powietrzu wpływa na stabilność i możliwość uzyskania dobrego wyniku.",
+    "Zawodnik szybuje nad zeskokiem. Czekamy na dalszy rozwój próby i pomiar odległości.",
+    "W tej fazie kluczowa jest równowaga. Skoczek kontroluje tor lotu i przygotowuje się do lądowania."
+  ],
+  distance: [
+    "Mamy pomiar: {distance} metrów. To pierwszy konkretny rezultat tej próby; przeliczenie daje {distancePoints} punktów za odległość.",
+    "{name} ląduje na {distance} metrach. Za samą odległość zapisujemy {distancePoints} punktów.",
+    "Odległość została zmierzona — {distance} m. W przeliczeniu na punkty odległościowe daje to {distancePoints}."
+  ],
+  wind: [
+    "Warunki wietrzne: {wind} m/s. Korekta za wiatr wynosi {windPoints} punktów, zgodnie z kierunkiem i siłą podmuchu.",
+    "Poznaliśmy wpływ wiatru: {wind} m/s, czyli {windPoints} punktów rekompensaty. Ten składnik zostanie doliczony do noty.",
+    "Wiatr został przeliczony na punkty: {windPoints}. To ważna część wyniku, która może wyraźnie zmienić końcową notę."
+  ],
+  style: [
+    "Sędziowie oceniają styl. Każda z pięciu not jest prezentowana osobno, a do sumy wchodzą trzy środkowe oceny.",
+    "Teraz oceny za styl. Oprócz odległości i wiatru to właśnie noty sędziowskie składają się na końcowy rezultat.",
+    "Przechodzimy do ocen sędziowskich. Liczy się jakość odbicia, pozycja w locie i pewność lądowania."
+  ],
+  landing: [
+    "Próba zakończona. {name} bezpiecznie kończy skok, a my czekamy na komplet pięciu not i oficjalne podsumowanie.",
+    "Zawodnik jest już po lądowaniu. Za moment poznamy pełny zestaw ocen i ostateczną notę za tę próbę.",
+    "Koniec lotu i lądowanie. Wynik nie zostanie jeszcze dopisany do tabeli — najpierw muszą pojawić się wszystkie noty."
+  ],
+  judges: [
+    "Komplet ocen sędziowskich jest już widoczny. Po odrzuceniu skrajnych not suma trzech środkowych wynosi {judgeTotal} punktów.",
+    "Znamy noty wszystkich pięciu sędziów. Do wyniku wliczamy trzy środkowe oceny, co daje {judgeTotal} punktów za styl.",
+    "Oceny zostały podane: {judges}. Suma punktów za styl wynosi {judgeTotal}. Teraz łączymy wszystkie składniki."
+  ],
+  total: [
+    "Oficjalna nota za skok to {total} punktów. Po uwzględnieniu dotychczasowych wyników zawodnik zajmuje {place}. miejsce.",
+    "Mamy końcowe rozliczenie: {distancePoints} pkt za odległość, {windPoints} pkt za wiatr i {judgeTotal} pkt za styl. Łącznie {total} punktów.",
+    "Wynik zatwierdzony: {total} punktów. Aktualna pozycja w konkursie to {place}. miejsce."
+  ],
+  ranking: [
+    "{name} zostaje sklasyfikowany na {place}. miejscu. Cały wiersz zawodnika jest teraz wyróżniony w tabeli wyników.",
+    "Po pokazaniu wszystkich not i przeliczeniu punktów znamy pozycję: {place}. miejsce. Wynik trafia do klasyfikacji.",
+    "To już oficjalna pozycja po tej próbie — {place}. miejsce i {total} punktów. Zawodnik zostaje dopisany do tabeli."
+  ]
+});
+
+export function generateLiveCommentarySegment(context = {}, phase = "opening", options = {}) {
+  const rng = options.rng ?? Math.random;
+  if (typeof rng !== "function") throw new TypeError("Generator losowy musi być funkcją.");
+  const templates = LIVE_SEGMENTS[phase] ?? LIVE_SEGMENTS.opening;
+  const firstName = requiredText(context.firstName ?? context.first_name, "Zawodnik");
+  const lastName = requiredText(context.lastName ?? context.last_name, "");
+  const values = {
+    name: [firstName, lastName].filter(Boolean).join(" "),
+    distance: numericText(context.distance ?? context.distance_m),
+    distancePoints: numericText(context.distancePoints ?? context.distance_points),
+    wind: Number.isFinite(Number(context.wind ?? context.wind_ms))
+      ? Number(context.wind ?? context.wind_ms).toFixed(1) : "—",
+    windPoints: numericText(context.windPoints ?? context.wind_points),
+    judgeTotal: numericText(context.judgeTotal ?? context.judge_total),
+    total: numericText(context.totalPoints ?? context.total_points),
+    place: Number.isInteger(Number(context.place)) && Number(context.place) > 0 ? String(context.place) : "—",
+    judges: ["judge_a","judge_b","judge_c","judge_d","judge_e"]
+      .map(key => context[key] == null ? "—" : numericText(context[key])).join(" / ")
+  };
+  return pick(templates, rng).replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "—");
+}
