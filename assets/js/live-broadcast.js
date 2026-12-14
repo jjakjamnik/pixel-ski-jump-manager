@@ -81,6 +81,13 @@ function setText(element, value, fallback = "—") {
   if (element) element.textContent = value == null || value === "" ? fallback : String(value);
 }
 
+function setLiveStatus(label, isLive = false) {
+  setText(elements.status, label);
+  if (elements.status) {
+    elements.status.classList.toggle("is-live", isLive);
+  }
+}
+
 function show(element, visible) {
   if (element) element.hidden = !visible;
 }
