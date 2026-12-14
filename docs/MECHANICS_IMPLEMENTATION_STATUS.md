@@ -16,7 +16,7 @@ Backup przed tym etapem: `backup/przed-wdrozeniem-pozostalych-mechanik-2026-12-1
 | 7. Morale | Wdrożone: start 5,00, tygodniowe rozliczenie po weekendzie, historia zmian i blokada podwójnego naliczenia. |
 | 8. Weekend / Puchar Świata | Dodano stałe formatu 72 uczestników, 50 kwalifikujących się i 30 w II serii; brak backendu konkursowego i wspólnego zestawu botów/graczy. |
 | 9. Punktacja | Dodano jawne reguły punktów za odległość, wiatr oraz punkty i nagrody za miejsca 1–30. Ocena sędziowska i pełna suma skoku wymagają doprecyzowania. |
-| 10. LIVE | Oś czasu 60-sekundowego skoku oraz silnik dynamicznych komentarzy w języku polskim; pozostaje podpięcie do transmisji rzeczywistych wyników. |
+| 10. LIVE | Wspólny zegar 60 sekund na skok, serwerowe ujawnianie danych etapami, publiczny stan transmisji i strona LIVE z komentatorem. |
 | 11. Finanse | Nagrody konkursowe wypłacane automatycznie w poniedziałkowym update; historia transakcji i ochrona przed duplikatami. Fan Club i sponsorzy pozostają do wdrożenia. |
 | 12. Sklep | Wdrożony zakup wyposażenia przez kontrolowaną funkcję bazodanową. |
 | 13. Zdarzenia losowe | Dodano konfigurację częstotliwości i skutków; brak losowania, historii i obsługi kontuzji w zawodach/treningu. |
@@ -99,7 +99,17 @@ Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wc
 - Opcjonalnie dodaje ostatnie miejsce zawodnika oraz liczbę wcześniejszych zwycięstw Pucharu Świata.
 - Generator przyjmuje wstrzykiwany RNG, dzięki czemu jest testowalny i powtarzalny w testach. Brakujące dane otrzymują bezpieczne wartości zastępcze.
 - Dodano testy danych dynamicznych, wartości zastępczych i polskiej odmiany liczby zwycięstw.
-- Komentarz nie jest jeszcze podłączony do interfejsu LIVE ani do automatycznego odtwarzania 60-sekundowego skoku.
+- Silnik komentarzy jest podłączony do strony transmisji LIVE; wypowiedź jest generowana po ujawnieniu noty i miejsca zawodnika.
+
+### Mechanika 10 — synchronizacja transmisji LIVE (14.12.2026)
+- Dodano `broadcast_started_at` do `competition_rounds`. Znacznik czasu zapisuje się automatycznie przy przejściu serii do statusu `live`.
+- Dodano publiczne RPC `get_live_broadcast_state()`. Zwraca tylko aktualnego skoczka, a wartości wyniku są ujawniane etapami; dane kolejnych skoczków nie są przesyłane przed ich kolejką.
+- Zegar jest oparty na czasie serwera Supabase, więc wszyscy widzowie widzą tego samego zawodnika i tę samą sekundę skoku. Strona odpytuje RPC co sekundę.
+- Harmonogram ujawniania: wiatr 10 s, punkty za wiatr 15 s, odległość 20 s, punkty za odległość 25 s, oceny A–E w sekundach 32/34/36/38/40, suma sędziowska 45 s, nota i miejsce 50 s. W ostatnich 10 sekundach pokazywany jest następny zawodnik i komentarz.
+- Dodano blokadę zakończenia serii przed upływem 60 sekund na każdego uczestnika. Obejmuje kwalifikacje oraz obie serie konkursowe.
+- Strona `pages/transmisja.html` i skrypt `assets/js/live-broadcast.js` prezentują skok, zegar, wiatr, odległość, sędziów, wynik, upadek i komentarz. Link do transmisji jest dostępny na stronie głównej i w nagłówku nowej strony.
+- Test transakcyjny Supabase potwierdził: automatyczny zapis czasu startu, ukrywanie wiatru przed 10 sekundą, blokadę przedwczesnego zakończenia i możliwość zakończenia po wymaganym czasie. Test zakończony `ROLLBACK`.
+- Aktualny sezon pozostaje `setup`; transmisja czeka na pierwsze zawody 18.12.2026. Miasta, skocznie i punkty K nie zostały jeszcze przypisane.
 
 ### Mechanika 11 — ekonomia i Fan Club
 - Fan Club zależy głównie od wyników, a także wieku i historycznych sukcesów zawodnika.
