@@ -8,7 +8,7 @@
   ["Sklep",[["Kombinezon",root+"pages/kombinezon.html"],["Spodnie",root+"pages/spodnie.html"],["Narty",root+"pages/narty.html"],["Kask",root+"pages/kask.html"],["Gogle",root+"pages/gogle.html"]]]
  ];
  const currentPath=location.pathname.replace(/\/+$/,"");
- const fillMenu=(menu,sidebar=false)=>{
+ const fillMenu=(menu,sidebar=false,logoutNode=null)=>{
   groups.forEach(([heading,items])=>{
    const section=document.createElement("section");section.className="MENU";
    const title=document.createElement("div");title.className="NAGLOWEK";title.textContent=heading;section.append(title);
@@ -24,13 +24,13 @@
   const logoutSection=document.createElement("section");logoutSection.className="MENU";
   const logoutContent=document.createElement("div");logoutContent.className="ZAWARTOSC";
   const logoutList=document.createElement("ul");logoutList.className="menu-logout";
-  const logoutItem=document.createElement("li"),logout=document.createElement("a");
-  logout.href=root+"pages/dane.html";logout.textContent="Wyloguj się »";
+  const logoutItem=document.createElement("li"),logout=logoutNode||document.createElement("a");
+  if(!logoutNode){logout.href=root+"pages/dane.html";logout.textContent="Wyloguj się »";}
   if(!sidebar)logout.id="logout-button";
   logoutItem.append(logout);logoutList.append(logoutItem);logoutContent.append(logoutList);logoutSection.append(logoutContent);menu.append(logoutSection);
  };
  const menu=document.querySelector("#MENU");
- if(menu){menu.replaceChildren();fillMenu(menu);}
+ if(menu){const logoutNode=menu.querySelector("#logout-button")||Array.from(menu.querySelectorAll("a")).find(a=>/wyloguj/i.test(a.textContent));menu.replaceChildren();fillMenu(menu,false,logoutNode||null);}
  const utility=document.querySelector("#LINKI");
  if(utility){
   utility.innerHTML='<ul><li><a href="'+root+'pages/mailbox.html">WIADOMOŚCI</a></li><li><a href="'+root+'pages/transmisja.html">TRANSMISJA LIVE</a></li><li class="psjm-clock"><span id="psjm-site-clock"></span></li></ul>';
