@@ -21,7 +21,7 @@ Backup przed tym etapem: `backup/przed-wdrozeniem-pozostalych-mechanik-2026-12-1
 | 12. Sklep | Wdrożony zakup wyposażenia przez kontrolowaną funkcję bazodanową. |
 | 13. Zdarzenia losowe | Wdrożono sponsorów, kontuzje, kłótnię z trenerem i zagubiony sprzęt; harmonogramy losują terminy, zapisują historię i rozliczają efekty w poniedziałkowym update. |
 | 14. Kalendarz | Sezon 1 ma zapisane 20 weekendów / 60 wydarzeń od 18.12.2026 do 02.05.2027; szczegóły skoczni i miast są jeszcze do przypisania. |
-| 15. Wiek / kariera | Nowi zawodnicy startują w wieku 16 lat; dodano stałe 20 tygodni sezonu, 2 tygodnie przerwy i +1 rok na sezon; brak automatycznego zwiększania wieku. |
+| 15. Wiek / kariera | Nowi zawodnicy startują w wieku 16 lat; automatyczne +1 rok dla wszystkich graczy i botów po ukończeniu 60 wydarzeń sezonu; zapis 14-dniowej przerwy międzysezonowej. Automatyczne utworzenie kolejnego sezonu pozostaje do wdrożenia. |
 
 ## Zmiany w tym etapie
 
@@ -281,3 +281,16 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - Test całego weekendu w transakcji: 72 zawodników otrzymało wpis historii, 51 miało zmianę morale, wartości pozostały w przedziale 4,25–6,00; drugie wywołanie zwróciło `already_processed`.
 - Test zakończono `ROLLBACK`: po teście 0 zapisanych wpisów historii, 0 wydarzeń poza statusem `scheduled`, sezon nadal `setup`, żaden bot ani gracz nie zachował zmienionego morale.
 - Forma pozostaje osobnym, następnym etapem. Nie dodano progów ani reguł przejść, ponieważ użytkownik nie zatwierdził jeszcze szczegółowego algorytmu.
+
+
+### Mechanika 15 — automatyczny wiek i przerwa między sezonami (14.12.2026)
+- Dodano tabelę `competition_season_transitions` z unikalnym wpisem na sezon, datą ukończenia oraz końcem 14-dniowej przerwy.
+- Funkcja `process_competition_season_end(uuid)` kończy sezon wyłącznie wtedy, gdy ma dokładnie 60 wydarzeń i wszystkie mają status `completed`, a sezon jest aktywny (`running`).
+- Po spełnieniu warunków funkcja zwiększa wiek wszystkich graczy oraz wszystkich botów (w tym rezerwowych) dokładnie o rok i zmienia status sezonu na `completed`.
+- Trigger na zmianę statusu wydarzenia automatycznie próbuje zamknąć sezon po zakończeniu każdego wydarzenia; unikalność `season_id` zapobiega podwójnemu zwiększeniu wieku.
+- Usunięto górny limit wieku botów 45 lat, ponieważ specyfikacja nie definiuje wieku emerytalnego, a każdy sezon ma zwiększać wiek o rok.
+- Dostęp do funkcji przyznano wyłącznie `service_role`; tabela przejść ma RLS i brak dostępu klienta.
+- Test transakcyjny: symulowano ukończenie wszystkich 60 wydarzeń sezonu 1; wiek gracza i bota wzrósł dokładnie o rok, sezon otrzymał status `completed`, a liczby zaktualizowanych graczy i botów zgadzały się z liczebnością tabel.
+- Test zakończono `ROLLBACK`: sezon 1 pozostał `setup`, 0 wpisów przejścia, 0 wydarzeń zmienionych, 6 aktywnych zastępstw kontuzjowanych botów pozostało bez zmian.
+- Migracja: `docs/sql/season-age-transition.sql`.
+- Kolejny sezon nie jest jeszcze tworzony automatycznie po 14 dniach; wymaga osobnego generatora kalendarza i przygotowania rosteru.
