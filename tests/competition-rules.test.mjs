@@ -157,7 +157,7 @@ test("komentator LIVE wstawia dane zawodnika, wiatr, wynik i historię", () => {
   }, { rng: () => 0 });
 
   assert.match(commentary, /Jan Chochołek/);
-  assert.match(commentary, /24-letni/);
+  assert.match(commentary, /24 lata/);
   assert.match(commentary, /Polska/);
   assert.match(commentary, /-0.4 m\/s/);
   assert.match(commentary, /134.5 m/);
