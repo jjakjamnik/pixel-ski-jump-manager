@@ -8,7 +8,7 @@ export const GEAR_ITEMS = Object.freeze([
 export const GEAR_LEVEL_BONUSES = Object.freeze([0, 5, 10, 15, 25]);
 export function gearImagePath(item, variant) {
   const selectedVariant = Math.max(1, Math.min(8, Number(variant) || 1));
-  const number = String(selectedVariant - (item.key === "skis" ? 0 : 1)).padStart(2, "0");
+  const number = String(selectedVariant).padStart(2, "0");
   return `../assets/images/${item.folder}/${item.prefix}${number}.png`;
 }
 export function calculateGearBonus(player) {

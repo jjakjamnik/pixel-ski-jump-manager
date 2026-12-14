@@ -32,11 +32,11 @@ function render(state) {
   const balance=make("p","shop-balance","Stan konta: "+money(state.player.balance));
   const ownedLevel=Number(state.player[item.field]||0);
   const summary=make("p","shop-current",`Odblokowany poziom: ${ownedLevel} · bonus poziomu: +${GEAR_LEVEL_BONUSES[ownedLevel]}%`);
-  const note=make("p","shop-help","Każdy poziom ma 8 wariantów. Zakupiony wariant automatycznie zakłada się na skoczka. Możesz później zmienić go na inny posiadany.");
+  const note=make("p","shop-help","Na razie dostępny jest poziom 1 — 8 wariantów. Kolejne poziomy dodamy później. Zakupiony wariant automatycznie zakłada się na skoczka. Możesz później zmienić go na inny posiadany.");
   const status=make("p","shop-message","");
   const grid=make("div","shop-variant-grid");
   const owned=new Map(state.inventory.map((entry)=>[`${entry.gear_level}:${entry.variant}`,entry]));
-  for(let level=1;level<=4;level++){
+  for(let level=1;level<=1;level++){
     const section=make("section","shop-level-section");
     section.append(make("h3","",`Poziom ${level}${level>ownedLevel+1?" · zablokowany":""}`));
     const cards=make("div","shop-level-grid");
