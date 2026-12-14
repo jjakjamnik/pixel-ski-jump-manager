@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   validateCompetitionRoster,
   rankJumpResults,
+  rankEventResults,
   selectQualificationAdvancers,
   selectFinalRoundAdvancers,
   awardCompetitionPoints
@@ -120,4 +121,27 @@ test("bot jump simulation rejects invalid skill values", async () => {
     skill_landing: 10,
     skill_condition: 10
   }, { k_point: 120 }, 0), /Umiejętności zawodnika/);
+});
+
+
+test("końcowa klasyfikacja konkursu sumuje punkty z obu serii", () => {
+  const ranked = rankEventResults(
+    [
+      { eventEntryId: "a", startNumber: 1, totalPoints: 100 },
+      { eventEntryId: "b", startNumber: 2, totalPoints: 80 },
+      { eventEntryId: "c", startNumber: 3, totalPoints: 70 }
+    ],
+    [
+      { eventEntryId: "a", startNumber: 1, totalPoints: 50 },
+      { eventEntryId: "b", startNumber: 2, totalPoints: 80 },
+      { eventEntryId: "c", startNumber: 3, totalPoints: 90 }
+    ]
+  );
+  assert.deepEqual(ranked.map((result) => [result.eventEntryId,result.eventTotalPoints,result.place]), [
+    ["b",160,1],["c",160,2],["a",150,3]
+  ]);
+  assert.throws(() => rankEventResults(
+    [{eventEntryId:"a",startNumber:1,totalPoints:100}],
+    [{eventEntryId:"b",startNumber:2,totalPoints:90}]
+  ), TypeError);
 });
