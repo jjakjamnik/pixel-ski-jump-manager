@@ -32,7 +32,8 @@ const elements = {
   nextNumber: byId("live-next-number"),
   progress: byId("live-progress"),
   clock: byId("live-clock"),
-  jumpPosition: byId("live-jump-position")
+  jumpPosition: byId("live-jump-position"),
+  leaderboardBody: byId("live-leaderboard-body")
 };
 
 let latestState = null;
@@ -116,6 +117,31 @@ function resetJumpFields() {
   commentaryKey = "";
 }
 
+function renderLeaderboard(rows) {
+  const body = elements.leaderboardBody;
+  if (!body) return;
+  body.replaceChildren();
+  if (!Array.isArray(rows) || rows.length === 0) {
+    const row = document.createElement('tr');
+    const cell = document.createElement('td');
+    cell.colSpan = 5;
+    cell.textContent = 'Klasyfikacja pojawi się po pierwszym skoku.';
+    row.append(cell);
+    body.append(row);
+    return;
+  }
+  for (const result of rows) {
+    const row = document.createElement('tr');
+    if (latestState && latestState.current && latestState.current.start_number === result.start_number && latestState.current.total_points != null) row.classList.add('is-current');
+    const values = [String(result.place) + '.', result.start_number, [result.first_name, result.last_name].filter(Boolean).join(' '), result.nationality || '—', formatNumber(result.total_points)];
+    for (const value of values) {
+      const cell = document.createElement('td');
+      cell.textContent = String(value);
+      row.append(cell);
+    }
+    body.append(row);
+  }
+}
 function renderStatus(state) {
   latestState = state;
   if (state.server_now) {
@@ -225,15 +251,15 @@ function updateBroadcastClock() {
   if (!Number.isFinite(startedAt)) return;
 
   const elapsed = Math.max(0, Math.floor((Date.now() + serverOffsetMs - startedAt) / 1000));
-  const jumpIndex = Math.floor(elapsed / 12);
+  const jumpIndex = Math.floor(elapsed / 25);
   if (jumpIndex + 1 !== latestState.round.jump_number) {
     if (elements.clock) elements.clock.textContent = "00:00";
     return;
   }
 
-  const seconds = elapsed % 12;
-  const remaining = 12 - seconds;
-  if (elements.progress) elements.progress.value = seconds;
+  const seconds = elapsed % 25;
+  const remaining = 25 - seconds;
+  if (elements.progress) { elements.progress.max = 25; elements.progress.value = seconds; }
   setText(elements.clock, `${String(Math.floor(remaining / 60)).padStart(2, "0")}:${String(remaining % 60).padStart(2, "0")}`);
 }
 
@@ -241,9 +267,17 @@ async function pollBroadcast() {
   if (pollInProgress) return;
   pollInProgress = true;
   try {
-    const { data, error } = await supabase.rpc("get_live_broadcast_state");
-    if (error) throw error;
-    if (data) renderStatus(data);
+    const [stateResult, leaderboardResult] = await Promise.all([
+      supabase.rpc("get_live_broadcast_state"),
+      supabase.rpc("get_live_broadcast_leaderboard")
+    ]);
+    if (stateResult.error) throw stateResult.error;
+    if (stateResult.data) renderStatus(stateResult.data);
+    if (leaderboardResult.error) {
+      console.warn("LIVE leaderboard:", leaderboardResult.error);
+    } else {
+      renderLeaderboard(leaderboardResult.data);
+    }
   } catch (error) {
     setText(elements.status, "Nie udało się pobrać stanu transmisji. Ponawiam próbę…");
     console.error("LIVE broadcast:", error);
