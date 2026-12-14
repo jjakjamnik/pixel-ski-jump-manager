@@ -206,6 +206,11 @@ function renderLeaderboard(rows) {
     body.append(row);
     return;
   }
+  const isQualification = latestState?.event?.event_type === "qualification";
+  const remainingQualificationJumpers = isQualification
+    ? Math.max(0, Number(latestState?.round?.participants || 0) - rows.length)
+    : 0;
+
   for (const result of rows) {
     const row = document.createElement('tr');
     const startNumber = Number(result.start_number);
@@ -219,6 +224,16 @@ function renderLeaderboard(rows) {
     }
     const nameCell = document.createElement('td');
     nameCell.textContent = [result.first_name, result.last_name].filter(Boolean).join(' ');
+    const hasClinchedQualification = isQualification
+      && Number.isFinite(Number(result.place))
+      && Number(result.place) + remainingQualificationJumpers <= 50;
+    if (hasClinchedQualification) {
+      const marker = document.createElement('span');
+      marker.className = 'qualification-row-marker';
+      marker.textContent = 'Q';
+      marker.title = 'Awans do pierwszej serii zapewniony';
+      nameCell.append(marker);
+    }
     if (playerTurnStartNumber === startNumber) {
       const marker = document.createElement('span');
       marker.className = 'player-row-marker';
