@@ -51,7 +51,7 @@ body.replay-page{margin:0;padding:22px 12px 34px;background:linear-gradient(180d
 .replay-distance-box{padding:8px 10px;border-left:4px solid var(--yellow);background:linear-gradient(90deg,#153e5e,#09243d);color:#fff;text-align:right}
 .replay-distance-box span{display:block;color:#b8d2e3;font-size:9px;font-weight:900;letter-spacing:1px}
 .replay-distance-box strong{display:block;margin-top:1px;color:#ffdc55;font:900 27px/1.15 Arial,sans-serif;font-style:italic}
-.replay-scoreboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;padding:1px;background:#526d82;border:1px solid #526d82}
+.replay-scoreboard{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;padding:1px;background:#526d82;border:1px solid #526d82}
 .score-cell{min-width:0;padding:9px 10px;background:linear-gradient(180deg,#f8fafb,#dce4e9)}
 .score-cell span{display:block;min-height:22px;color:#526b7e;font-size:9px;font-weight:900;letter-spacing:.5px}
 .score-cell strong{display:block;color:#102f4b;font:900 18px/1.15 Arial,sans-serif;font-variant-numeric:tabular-nums}
