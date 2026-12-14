@@ -1646,6 +1646,8 @@ create policy "Players can read their own sponsor history"
   using (exists(select 1 from public.players p
     where p.id=player_sponsor_events.player_id and p.user_id=(select auth.uid())));
 
+revoke all on function public.advance_competition_round(uuid) from public,anon,authenticated;
+grant execute on function public.advance_competition_round(uuid) to service_role;
 revoke all on function public.create_next_competition_season(uuid,timestamptz) from public,anon,authenticated;
 grant execute on function public.create_next_competition_season(uuid,timestamptz) to service_role;
 revoke all on function public.process_due_competition_offseasons(timestamptz) from public,anon,authenticated;
