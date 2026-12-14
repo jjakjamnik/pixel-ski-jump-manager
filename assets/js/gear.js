@@ -7,11 +7,8 @@ export const GEAR_ITEMS = Object.freeze([
 ]);
 export const GEAR_LEVEL_BONUSES = Object.freeze([0, 5, 10, 15, 25]);
 export function gearImagePath(item, variant) {
-  return `../assets/images/gear-new/${item.key}-level1.svg`;
-}
-export function gearColorFilter(variant) {
-  const filters = ["none","hue-rotate(25deg) saturate(1.25)","hue-rotate(48deg) saturate(1.45) brightness(1.12)","hue-rotate(105deg) saturate(1.25)","hue-rotate(8deg) saturate(.72) brightness(.78)","hue-rotate(205deg) saturate(1.3)","hue-rotate(265deg) saturate(1.2)","hue-rotate(320deg) saturate(1.15) brightness(1.08)"];
-  return filters[Math.max(1,Math.min(8,Number(variant)||1))-1];
+  const number = String(Math.max(1, Math.min(8, Number(variant) || 1)) - 1).padStart(2, "0");
+  return `../assets/images/${item.folder}/${item.prefix}${number}.png`;
 }
 export function calculateGearBonus(player) {
   return GEAR_ITEMS.reduce((total, item) => {

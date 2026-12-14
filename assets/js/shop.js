@@ -1,5 +1,5 @@
 import { supabase } from "./supabase-client.js";
-import { GEAR_ITEMS, GEAR_LEVEL_BONUSES, gearImagePath, gearColorFilter } from "./gear.js";
+import { GEAR_ITEMS, GEAR_LEVEL_BONUSES, gearImagePath } from "./gear.js";
 
 const item = GEAR_ITEMS.find((entry) => entry.key === document.body?.dataset?.gearItem);
 const content = document.querySelector("#TRESC .ZAWARTOSC");
@@ -44,7 +44,6 @@ function render(state) {
       const card=make("article","shop-variant-card");
       const image=document.createElement("img");
       image.src=gearImagePath(item,variant);
-      image.style.filter=gearColorFilter(variant);
       image.alt=`${item.label}, poziom ${level}, wariant ${variant}`;
       image.loading="lazy";
       const label=make("strong","","Wariant "+variant);
