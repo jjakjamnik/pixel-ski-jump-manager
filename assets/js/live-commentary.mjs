@@ -81,7 +81,7 @@ export function generateLiveCommentary(context = {}, options = {}) {
       .replaceAll("{lastName}", lastName || "")
       .replaceAll("{age}", String(age))
       .replaceAll("{nationality}", nationality)
-      .replace(/\\s+\\./g, "."),
+      .replace(/\\s+,/g, ",").replace(/\\s+\\./g, "."),
   ];
 
   const wins = Number(context.worldCupWins ?? context.world_cup_wins ?? 0);
