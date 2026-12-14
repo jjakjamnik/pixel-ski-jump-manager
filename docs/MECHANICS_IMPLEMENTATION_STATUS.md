@@ -108,3 +108,13 @@ Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wc
 9. Testy integracyjne całego cyklu sezonu.
 
 Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mechaniki. Status "wdrożono" nadawać dopiero po podłączeniu do przepływu gry i testach.
+
+
+### Boty — pierwszy roster wygenerowany (14.12.2026)
+- Utworzono tabelę `public.competition_bots` i wygenerowano dokładnie 72 rekordy startowej puli.
+- Roster obejmuje 15 narodowości; wiek zawodników: 18–33 lata.
+- Stałe postacie z Polski: Jan Chochołek (slot 1, oznaczony jako postać kluczowa/prototyp), Szymon Banan (slot 2) i Dawid Pyszny (slot 3).
+- Umiejętności czterech kategorii wygenerowano losowo z limitem zależnym od wieku; najmłodsi nie otrzymują maksymalnych wartości. Weryfikacja: 72 rekordy, 3 postacie kluczowe, 15 narodowości, 0 naruszeń limitu dla 18-latków.
+- Początkowa forma: średnia; morale: 5,00.
+- Tabela ma włączone RLS. Zalogowani użytkownicy mogą odczytywać roster, ale nie mogą samodzielnie dodawać ani modyfikować botów.
+- Ważne: jest to przygotowana pula danych. Nie jest jeszcze podłączona do silnika konkursowego, losowania 72 uczestników ani zastępowania botów przez graczy.
