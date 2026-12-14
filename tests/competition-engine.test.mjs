@@ -76,3 +76,48 @@ test("wind generator rejects invalid initial wind and invalid sample values", as
   assert.throws(() => generateWindSequence(3, { initialWind: 2.1 }), /Wiatr musi/);
   assert.throws(() => generateWindSequence(3, { rng: () => 1 }), /Generator losowy/);
 });
+
+test("bot jump simulation uses skill average, 17.0 judge base and separate distance/wind points", async () => {
+  const { simulateBotJump } = await import("../assets/js/competition-engine.mjs");
+  const bot = {
+    skill_technique: 10,
+    skill_takeoff: 10,
+    skill_landing: 10,
+    skill_condition: 10
+  };
+  const jump = simulateBotJump(bot, { k_point: 120 }, 0, { rng: () => 0.5 });
+  assert.equal(jump.distance, 120);
+  assert.equal(jump.distancePoints, 60);
+  assert.equal(jump.windPoints, 0);
+  assert.deepEqual(jump.judgeScores, [17,17,17,17,17]);
+  assert.equal(jump.judgeTotal, 51);
+  assert.equal(jump.totalPoints, 111);
+});
+
+test("fall deducts 7.0 from each judge and wind remains a separate score component", async () => {
+  const { simulateBotJump } = await import("../assets/js/competition-engine.mjs");
+  const bot = {
+    skill_technique: 10,
+    skill_takeoff: 10,
+    skill_landing: 10,
+    skill_condition: 10
+  };
+  const jump = simulateBotJump(bot, { k_point: 120 }, 0.4, {
+    rng: () => 0.5,
+    fell: true
+  });
+  assert.deepEqual(jump.judgeScores, [10,10,10,10,10]);
+  assert.equal(jump.judgeTotal, 30);
+  assert.equal(jump.windPoints, 6);
+  assert.equal(jump.totalPoints, 96);
+});
+
+test("bot jump simulation rejects invalid skill values", async () => {
+  const { simulateBotJump } = await import("../assets/js/competition-engine.mjs");
+  assert.throws(() => simulateBotJump({
+    skill_technique: 21,
+    skill_takeoff: 10,
+    skill_landing: 10,
+    skill_condition: 10
+  }, { k_point: 120 }, 0), /Umiejętności zawodnika/);
+});
