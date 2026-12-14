@@ -1,6 +1,8 @@
 import {
   getPlacementPoints,
-  getCompetitionPrize
+  getCompetitionPrize,
+  calculateDistancePoints,
+  calculateWindPoints
 } from "./competition-rules.mjs";
 
 export const QUALIFICATION_CUTOFF = 50;
@@ -116,4 +118,82 @@ export function generateWindSequence(count, options = {}) {
   }
 
   return sequence;
+}
+
+export const BOT_JUMP_MODEL = Object.freeze({
+  skillReference: 10,
+  metersPerSkillPoint: 1,
+  distanceNoiseMeters: 6,
+  judgeBaseNote: 17,
+  judgeSkillInfluence: 0.15,
+  judgeNoiseHalfPoints: 2,
+  fallDeduction: 7
+});
+
+function randomInteger(rng, min, max) {
+  const sample = Number(rng());
+  if (!Number.isFinite(sample) || sample < 0 || sample >= 1) {
+    throw new RangeError("Generator losowy musi zwracać wartości od 0 do mniej niż 1.");
+  }
+  return min + Math.floor(sample * (max - min + 1));
+}
+
+function roundToHalf(value) {
+  return Math.round(value * 2) / 2;
+}
+
+export function simulateBotJump(bot, hill, wind, options = {}) {
+  const rng = options.rng ?? Math.random;
+  if (typeof rng !== "function") throw new TypeError("Generator losowy musi być funkcją.");
+
+  const skill = (camel, snake) => {
+    const value = Number(bot?.[camel] ?? bot?.[snake]);
+    if (!Number.isFinite(value) || value < 0 || value > 20) {
+      throw new RangeError("Umiejętności zawodnika muszą mieścić się w zakresie 0–20.");
+    }
+    return value;
+  };
+
+  const technique = skill("skillTechnique", "skill_technique");
+  const takeoff = skill("skillTakeoff", "skill_takeoff");
+  const landing = skill("skillLanding", "skill_landing");
+  const condition = skill("skillCondition", "skill_condition");
+  const averageSkill = (technique + takeoff + landing + condition) / 4;
+
+  const hillK = Number(hill?.kPoint ?? hill?.k_point);
+  const distanceNoise = (rng() * 2 - 1) * BOT_JUMP_MODEL.distanceNoiseMeters;
+  const distance = Number((
+    hillK +
+    (averageSkill - BOT_JUMP_MODEL.skillReference) * BOT_JUMP_MODEL.metersPerSkillPoint +
+    distanceNoise
+  ).toFixed(1));
+
+  const distancePoints = calculateDistancePoints(hillK, distance);
+  const windValue = Number(wind);
+  const windPoints = calculateWindPoints(windValue);
+
+  const judgeBase = BOT_JUMP_MODEL.judgeBaseNote +
+    (((technique + landing) / 2) - BOT_JUMP_MODEL.skillReference) *
+    BOT_JUMP_MODEL.judgeSkillInfluence;
+  const fell = options.fell === true;
+  const judgeScores = Array.from({ length: 5 }, () => {
+    const variation = randomInteger(rng, -BOT_JUMP_MODEL.judgeNoiseHalfPoints, BOT_JUMP_MODEL.judgeNoiseHalfPoints) / 2;
+    const note = Math.max(0, Math.min(20, roundToHalf(judgeBase + variation - (fell ? BOT_JUMP_MODEL.fallDeduction : 0))));
+    return note;
+  });
+
+  const sortedJudges = [...judgeScores].sort((a, b) => a - b);
+  const judgeTotal = Number(sortedJudges.slice(1, 4).reduce((sum, note) => sum + note, 0).toFixed(1));
+  const totalPoints = Number((distancePoints + windPoints + judgeTotal).toFixed(1));
+
+  return {
+    distance,
+    distancePoints,
+    wind: windValue,
+    windPoints,
+    judgeScores,
+    judgeTotal,
+    totalPoints,
+    fell
+  };
 }
