@@ -134,7 +134,7 @@ function renderLeaderboard(rows) {
   for (const result of rows) {
     const row = document.createElement('tr');
     if (completedStartNumber != null && Number(completedStartNumber) === Number(result.start_number)) row.classList.add('is-current');
-    const values = [String(result.place) + '.', result.start_number, [result.first_name, result.last_name].filter(Boolean).join(' '), result.nationality || '—', result.distance_m == null ? '—' : `${formatNumber(result.distance_m)} m`, formatNumber(result.total_points)];
+    const values = [String(result.place) + '.', result.start_number, [result.first_name, result.last_name].filter(Boolean).join(' '), result.nationality || '—', result.distance_m == null ? '—' : `${formatNumber(result.distance_m)} m`, `${formatNumber(result.total_points)} pkt`];
     for (const value of values) {
       const cell = document.createElement('td');
       cell.textContent = String(value);
@@ -204,19 +204,19 @@ function renderStatus(state) {
   setText(elements.nationality, current.nationality || "—");
 
   setText(elements.wind, current.wind_ms == null ? "—" : `${formatNumber(current.wind_ms, 1, true)} m/s`);
-  setText(elements.windPoints, current.wind_points == null ? "—" : formatNumber(current.wind_points));
+  setText(elements.windPoints, current.wind_points == null ? "—" : `${formatNumber(current.wind_points)} pkt`);
   setText(elements.distance, current.distance_m == null ? "—" : `${formatNumber(current.distance_m)} m`);
-  setText(elements.distancePoints, current.distance_points == null ? "—" : formatNumber(current.distance_points));
+  setText(elements.distancePoints, current.distance_points == null ? "—" : `${formatNumber(current.distance_points)} pkt`);
 
-  setText(elements.judgeA, current.judge_a == null ? "—" : formatNumber(current.judge_a));
-  setText(elements.judgeB, current.judge_b == null ? "—" : formatNumber(current.judge_b));
-  setText(elements.judgeC, current.judge_c == null ? "—" : formatNumber(current.judge_c));
-  setText(elements.judgeD, current.judge_d == null ? "—" : formatNumber(current.judge_d));
-  setText(elements.judgeE, current.judge_e == null ? "—" : formatNumber(current.judge_e));
-  setText(elements.judgeTotal, current.judge_total == null ? "—" : formatNumber(current.judge_total));
-  setText(elements.totalPoints, current.total_points == null ? "—" : formatNumber(current.total_points));
+  setText(elements.judgeA, current.judge_a == null ? "—" : `${formatNumber(current.judge_a)} pkt`);
+  setText(elements.judgeB, current.judge_b == null ? "—" : `${formatNumber(current.judge_b)} pkt`);
+  setText(elements.judgeC, current.judge_c == null ? "—" : `${formatNumber(current.judge_c)} pkt`);
+  setText(elements.judgeD, current.judge_d == null ? "—" : `${formatNumber(current.judge_d)} pkt`);
+  setText(elements.judgeE, current.judge_e == null ? "—" : `${formatNumber(current.judge_e)} pkt`);
+  setText(elements.judgeTotal, current.judge_total == null ? "—" : `${formatNumber(current.judge_total)} pkt`);
+  setText(elements.totalPoints, current.total_points == null ? "—" : `${formatNumber(current.total_points)} pkt`);
   setText(elements.eventTotalLabel, state.round.round_number === 1 ? "Suma po I serii" : "Suma konkursu");
-  setText(elements.eventTotalPoints, current.event_total_points == null ? "—" : formatNumber(current.event_total_points));
+  setText(elements.eventTotalPoints, current.event_total_points == null ? "—" : `${formatNumber(current.event_total_points)} pkt`);
   setText(elements.place, current.place == null ? "—" : `${current.place}. miejsce`);\n\n  if (current.total_points != null && current.judge_total != null) {\n    completedStartNumber = current.start_number;\n  }
 
   if (current.fell === true) {
