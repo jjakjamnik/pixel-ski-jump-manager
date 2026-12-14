@@ -19,4 +19,4 @@ jobs:
         with:
           node-version: 22
       - name: Uruchom testy reguł
-        run: node --test tests/competition-rules.test.mjs
+        run: node --test tests/*.test.mjs
