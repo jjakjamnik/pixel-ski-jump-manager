@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pixel Ski Jump Manager — wyniki i retransmisja</title><link rel="stylesheet" href="../assets/css/style.css"></head>
+<body><div id="top"><div id="BODY">
+<div id="LOGO"><img src="../assets/images/inne/banner.png" alt="Pixel Ski Jump Manager"></div>
+<div id="LINKI"><ul><li><a href="../index.html">HOME</a></li><li><a href="kalendarz.html">KALENDARZ</a></li><li><a href="transmisja.html">TRANSMISJA LIVE</a></li></ul></div>
+<div id="TRESC"><div class="NAGLOWEK" id="TRESC_NAGLOWEK">Świat » Wyniki zawodów</div><div class="ZAWARTOSC">
+<p><a href="kalendarz.html">← Wróć do kalendarza</a></p><p id="event-results-meta">Wczytywanie wyników…</p>
+<section class="replay-panel">
+<div class="replay-heading"><div><span class="replay-kicker">ARCHIWUM ZAWODÓW</span><h2>RETRANSMISJA</h2></div><strong id="replay-state">GOTOWA</strong></div>
+<p class="replay-help">Odtwarzamy zapisane skoki w kolejności startowej. Retransmisja nie wpływa na wyniki ani trwające zawody.</p>
+<div class="replay-controls"><button id="replay-play" type="button">▶ ODTWÓRZ</button><button id="replay-restart" type="button">↺ OD POCZĄTKU</button><label for="replay-speed">Prędkość</label><select id="replay-speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+<input id="replay-seek" class="replay-seek" type="range" min="0" max="1" value="0" step="1" aria-label="Pozycja retransmisji">
+<div class="replay-progress-label"><span id="replay-progress-text">0 / 0 skoków</span><span id="replay-clock">00:30</span></div>
+<div class="replay-athlete"><div class="replay-athlete-top"><span id="replay-round">SERIA —</span><span>NR STARTOWY <strong id="replay-start-number">—</strong></span></div>
+<h2 id="replay-athlete-name">Wybierz odtworzenie</h2><p id="replay-nationality">—</p>
+<div class="replay-stats"><div><span>WIATR</span><strong id="replay-wind">—</strong></div><div><span>ODLEGŁOŚĆ</span><strong id="replay-distance">—</strong></div><div><span>PUNKTY ZA ODLEGŁOŚĆ</span><strong id="replay-distance-points">—</strong></div><div><span>PUNKTY ZA WIATR</span><strong id="replay-wind-points">—</strong></div></div>
+<h3>NOTY SĘDZIOWSKIE</h3><div class="replay-judges"><span id="replay-judge-a">A —</span><span id="replay-judge-b">B —</span><span id="replay-judge-c">C —</span><span id="replay-judge-d">D —</span><span id="replay-judge-e">E —</span></div>
+<div class="replay-total"><span id="replay-commentary">Zawodnik przygotowuje się do skoku.</span><strong id="replay-total-points">—</strong></div></div></section>
+<h2>KLASYFIKACJA KOŃCOWA</h2><div class="replay-table-wrap"><table class="replay-results-table"><thead><tr><th>M.</th><th>Nr</th><th>Zawodnik</th><th>Kraj</th><th>Odległość</th><th>Wiatr</th><th>Za odległość</th><th>Za wiatr</th><th>Noty A/B/C/D/E</th><th>Jury</th><th>Nota łączna</th><th>Upadek</th></tr></thead><tbody id="event-results-body"><tr><td colspan="12">Wczytywanie…</td></tr></tbody></table></div>
+</div></div><div id="STOPKA">© Pixel Ski Jump Manager</div></div></div>
+<script type="module" src="../assets/js/event-replay.js"></script></body></html>
