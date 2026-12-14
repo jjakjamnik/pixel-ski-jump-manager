@@ -558,3 +558,111 @@ a img {
   .live-athlete-card { padding: 6px; }
   .live-judges th, .live-judges td { padding: 6px 1px; font-size: 10px; }
 }
+
+
+/* Wspólny wygląd tabel — klasyfikacje, trening i zestawienia. */
+#TRESC .ZAWARTOSC table.data-table,
+#TRESC .ZAWARTOSC table.training-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 8px 0 14px;
+  font-size: 11px;
+  color: #222;
+}
+#TRESC .ZAWARTOSC table.data-table thead th,
+#TRESC .ZAWARTOSC table.training-table thead th {
+  padding: 8px 7px;
+  background: #222;
+  color: #fff;
+  text-align: center;
+  font-weight: bold;
+}
+#TRESC .ZAWARTOSC table.data-table tbody td,
+#TRESC .ZAWARTOSC table.data-table tbody th,
+#TRESC .ZAWARTOSC table.training-table tbody td,
+#TRESC .ZAWARTOSC table.training-table tbody th {
+  padding: 8px 7px;
+  border-bottom: 1px solid #c9c9c9;
+  background: #f5f5f5;
+  color: #222;
+  text-align: center;
+  vertical-align: middle;
+}
+#TRESC .ZAWARTOSC table.data-table tbody tr:nth-child(even) td,
+#TRESC .ZAWARTOSC table.data-table tbody tr:nth-child(even) th,
+#TRESC .ZAWARTOSC table.training-table tbody tr:nth-child(even) td,
+#TRESC .ZAWARTOSC table.training-table tbody tr:nth-child(even) th { background: #e7e7e7; }
+#TRESC .ZAWARTOSC table.data-table tbody th,
+#TRESC .ZAWARTOSC table.training-table tbody th { text-align: left; }
+
+/* Profil zawodnika — układ kart zamiast łamliwej tabeli z rowspanami. */
+.player-profile { width: 100%; max-width: 100%; margin: 2px auto 12px; color: #222; text-align: left; }
+.profile-identity {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 0 0 12px; padding: 16px;
+  background: linear-gradient(135deg,#242424,#515151); color: #fff;
+  border: 1px solid #111;
+}
+.profile-eyebrow { margin: 0 0 5px; color: #ffb34d; font-size: 9px; font-weight: bold; letter-spacing: 1.4px; }
+.profile-identity h1 { margin: 0; color: #fff; font-size: 21px; line-height: 1.2; }
+.profile-country { margin: 7px 0 0; color: #eee; font-size: 12px; }
+.profile-identity-meta { display: flex; gap: 8px; flex-shrink: 0; }
+.profile-identity-meta > div { min-width: 74px; padding: 8px; background: #111; text-align: center; }
+.profile-identity-meta span, .profile-stat-highlight span { display: block; color: #ccc; font-size: 9px; }
+.profile-identity-meta strong { display: block; margin-top: 5px; color: #fff; font-size: 15px; }
+.profile-identity-meta .player-id { color: #ffb34d; letter-spacing: 1px; }
+.profile-layout { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 10px; align-items: stretch; }
+.profile-side { display: grid; gap: 10px; }
+.profile-panel { min-width: 0; margin: 0 0 10px; padding: 10px; border: 1px solid #aaa; background: #f4f4f4; }
+.profile-panel h2 { margin: -10px -10px 9px; padding: 7px 9px; background: #b4b4b4; color: #222; font-size: 12px; }
+.profile-panel-note { margin: -2px 0 9px; color: #666; font-size: 10px; line-height: 1.4; }
+.profile-gear-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; align-items: end; }
+.profile-gear-item { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; padding: 7px 3px; background: #e7e7e7; text-align: center; }
+.profile-gear-item img { display: block; width: auto; max-width: 100%; height: 74px; object-fit: contain; }
+.profile-gear-item.gear-head img { height: 48px; }
+.profile-gear-item.gear-skis img { height: 74px; }
+.profile-gear-item span { font-size: 9px; font-weight: bold; }
+.profile-bonus-line, .profile-stat-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; padding: 8px; background: #e7e7e7; font-size: 10px; }
+.profile-bonus-line strong, .profile-stat-row strong { white-space: nowrap; color: #8b5200; }
+.profile-facts { margin: 0; }
+.profile-facts > div { display: grid; grid-template-columns: minmax(80px,.8fr) minmax(0,1.2fr); gap: 8px; padding: 7px 5px; border-bottom: 1px solid #ddd; }
+.profile-facts > div:last-child { border-bottom: 0; }
+.profile-facts dt { color: #666; }
+.profile-facts dd { margin: 0; font-weight: bold; text-align: right; overflow-wrap: anywhere; }
+.profile-skills-panel { margin-bottom: 10px; }
+.profile-skills-table { margin: 0 !important; }
+.profile-skills-table tbody th { width: 42%; }
+.profile-bottom-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.profile-bottom-grid .profile-panel { margin-bottom: 0; }
+.profile-stat-highlight { padding: 10px; background: #222; text-align: center; }
+.profile-stat-highlight strong { display: block; margin-top: 5px; color: #fff; font-size: 18px; }
+.profile-panel .profile-stat-row { margin-top: 7px; }
+.menu-logout { margin-top: 28px !important; }
+@media (max-width: 700px) {
+  #top { width: 100%; }
+  #BODY { width: auto; margin: 0 6px; }
+  #MENU { width: 125px; }
+  #TRESC { width: calc(100% - 125px); }
+  .profile-layout { grid-template-columns: 1fr; }
+  .profile-bottom-grid { grid-template-columns: 1fr; }
+  .profile-identity { align-items: flex-start; flex-direction: column; }
+  .profile-identity-meta { width: 100%; }
+  .profile-identity-meta > div { flex: 1; }
+  .profile-gear-item img { height: 58px; }
+  .profile-gear-item.gear-head img { height: 42px; }
+}
+@media (max-width: 440px) {
+  #MENU { float: none; width: 100%; }
+  #MENU .MENU { display: inline-block; width: 48%; vertical-align: top; }
+  #MENU .NAGLOWEK { margin-right: 4px; }
+  #MENU .ZAWARTOSC { margin-right: 4px; }
+  #TRESC { float: none; width: 100%; }
+  .profile-identity h1 { font-size: 18px; }
+  .profile-gear-grid { gap: 3px; }
+  .profile-gear-item { padding: 5px 1px; }
+  .profile-gear-item img { height: 48px; }
+  .profile-gear-item.gear-head img { height: 34px; }
+  .profile-gear-item span { font-size: 8px; }
+  #TRESC .ZAWARTOSC table.data-table th, #TRESC .ZAWARTOSC table.data-table td { padding: 6px 4px; font-size: 10px; }
+}
