@@ -53,3 +53,6 @@ button,a,input,select{accent-color:var(--ps-blue)}
 #LINKI .psjm-clock{margin-left:auto!important;padding:8px 14px!important;color:#163650;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:1px}
 #LINKI ul{width:100%!important}
 @media(max-width:600px){#LINKI .psjm-clock{margin-left:0!important;padding:8px 12px!important}}
+
+/* LIVE — oznaczenie zawodników z matematycznie zapewnionym awansem */
+.qualification-row-marker{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;margin-left:7px;padding:0 5px;border:1px solid #a87b18;border-radius:3px;background:linear-gradient(180deg,#ffe49a,#e5b83f);color:#392805;font-size:10px;font-weight:1000;line-height:1;vertical-align:1px;box-shadow:0 1px 2px #071b3033}
