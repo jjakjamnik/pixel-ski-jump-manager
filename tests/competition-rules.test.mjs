@@ -71,6 +71,8 @@ test("transmisja ujawnia kolejne dane w określonych sekundach", () => {
 test("częstotliwość i skutki zdarzeń losowych odpowiadają ustalonym regułom", () => {
   assert.equal(RANDOM_EVENT_RULES.ankle_sprain.targetOccurrences, 2);
   assert.equal(RANDOM_EVENT_RULES.ankle_sprain.withinSeasons, 3);
+  assert.equal(RANDOM_EVENT_RULES.ankle_sprain.moraleChange, -1);
+  assert.equal(RANDOM_EVENT_RULES.ankle_sprain.formChange, -1);
   assert.equal(RANDOM_EVENT_RULES.quadriceps_strain.absenceWeekends, 2);
   assert.equal(RANDOM_EVENT_RULES.acl_tear.minOccurrences, 1);
   assert.equal(RANDOM_EVENT_RULES.acl_tear.maxOccurrences, 2);
