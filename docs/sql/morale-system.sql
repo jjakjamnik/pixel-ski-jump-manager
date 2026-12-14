@@ -85,11 +85,14 @@ begin
     and week_number = v_sunday.week_number
     and event_type = 'qualification';
 
-  select id, host_country into v_saturday_id, v_host_country
-  from public.competition_events
-  where season_id = v_sunday.season_id
-    and week_number = v_sunday.week_number
-    and event_type = 'saturday';
+  select e.id, coalesce(e.host_country, v_sunday.host_country, q.host_country)
+    into v_saturday_id, v_host_country
+  from public.competition_events e
+  left join public.competition_events q
+    on q.season_id = e.season_id and q.week_number = e.week_number and q.event_type = 'qualification'
+  where e.season_id = v_sunday.season_id
+    and e.week_number = v_sunday.week_number
+    and e.event_type = 'saturday';
 
   if v_friday_id is null or v_saturday_id is null then
     return jsonb_build_object('status', 'not_ready', 'reason', 'weekend_events_missing');
@@ -308,11 +311,24 @@ language plpgsql
 security definer
 set search_path = ''
 as $function$
+declare
+  v_sunday_id uuid;
 begin
-  if new.status = 'completed'
-     and old.status is distinct from new.status
-     and new.event_type = 'sunday' then
-    perform public.process_weekend_morale(new.id);
+  if new.status = 'completed' and old.status is distinct from new.status then
+    if new.event_type = 'sunday' then
+      v_sunday_id := new.id;
+    else
+      select e.id into v_sunday_id
+      from public.competition_events e
+      where e.season_id = new.season_id
+        and e.week_number = new.week_number
+        and e.event_type = 'sunday'
+        and e.status = 'completed';
+    end if;
+
+    if v_sunday_id is not null then
+      perform public.process_weekend_morale(v_sunday_id);
+    end if;
   end if;
   return new;
 end;
