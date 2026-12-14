@@ -54,3 +54,25 @@ test("equal scores are ordered deterministically by start number", () => {
   ]);
   assert.deepEqual(ranked.map((row) => row.startNumber), [1, 3, 2]);
 });
+
+test("wind stays in the agreed range and changes by no more than 0.4 m/s per jumper", async () => {
+  const { generateWindSequence } = await import("../assets/js/competition-engine.mjs");
+  let seed = 41;
+  const rng = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const wind = generateWindSequence(72, { rng, initialWind: 0.7 });
+  assert.equal(wind.length, 72);
+  for (let index = 0; index < wind.length; index += 1) {
+    assert.ok(wind[index] >= -2 && wind[index] <= 2);
+    assert.ok(Math.abs(wind[index] * 10 - Math.round(wind[index] * 10)) < 1e-8);
+    if (index > 0) assert.ok(Math.abs(wind[index] - wind[index - 1]) <= 0.4 + 1e-8);
+  }
+});
+
+test("wind generator rejects invalid initial wind and invalid sample values", async () => {
+  const { generateWindSequence } = await import("../assets/js/competition-engine.mjs");
+  assert.throws(() => generateWindSequence(3, { initialWind: 2.1 }), /Wiatr musi/);
+  assert.throws(() => generateWindSequence(3, { rng: () => 1 }), /Generator losowy/);
+});
