@@ -230,7 +230,7 @@ function updateBroadcastClock() {
   const seconds = elapsed % 60;
   const remaining = 60 - seconds;
   if (elements.progress) elements.progress.value = seconds;
-  setText(elements.clock, `00:${String(remaining).padStart(2, "0")}`);
+  setText(elements.clock, `${String(Math.floor(remaining / 60)).padStart(2, "0")}:${String(remaining % 60).padStart(2, "0")}`);
 }
 
 async function pollBroadcast() {
