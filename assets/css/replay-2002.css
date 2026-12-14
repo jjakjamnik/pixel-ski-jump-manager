@@ -127,3 +127,6 @@ body.replay-page{margin:0;padding:22px 12px 34px;background:linear-gradient(180d
 .live-leaderboard tbody tr td:nth-child(3){text-align:left}
 @media(max-width:700px){.live-judges-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.live-clock-progress{flex-wrap:wrap}.live-total-panel{flex-wrap:wrap}.live-player-turn{align-items:flex-start;flex-direction:column}.live-player-turn-order{align-items:flex-start;text-align:left}}
 @media(prefers-reduced-motion:reduce){.live-badge,.live-panel-indicator{animation:none}}
+
+.live-badge:not(.is-on-air){animation:none;background:linear-gradient(#637989,#30485b);border-color:#aab8c2;color:#edf4f8;text-shadow:none}
+.live-badge:not(.is-on-air)::before{background:#a9bac5;box-shadow:none}
