@@ -51,6 +51,7 @@ async function init(){
  const {data:calendar}=await supabase.rpc("get_public_season_calendar",{p_season_number:null});
  const event=calendar?.find(item=>item.event_id===eventId);
  const eventName=event?(event.city+" · "+event.hill_name+" K-"+event.k_point+" · "+({qualification:"Kwalifikacje",saturday:"Konkurs sobotni",sunday:"Konkurs niedzielny"}[event.event_type]||"Zawody")):"Zapisane wydarzenie";
+ text("event-title",eventName.toLocaleUpperCase("pl-PL"));
  text("event-results-meta",eventName+" · "+new Set(state.jumps.map(j=>j.round_number)).size+" serii · "+new Set(state.jumps.map(j=>j.start_number)).size+" zawodników · "+(state.jumps.length*30)+" sekund retransmisji w tempie 1×");
  $("replay-seek").max=String(Math.max(0,state.jumps.length-1));renderTable();bind();renderJump();
 }
