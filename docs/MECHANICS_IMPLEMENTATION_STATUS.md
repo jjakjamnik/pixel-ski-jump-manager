@@ -345,7 +345,7 @@ Ta sekcja jest nadrzędna wobec starszych notatek historycznych w tym pliku. Opi
 - Harmonogramy kontuzji, zdarzeń losowych i sponsorów przeliczono na 15 tygodni sezonu.
 - Pierwszy tydzień ma zapisane zdarzenia losowe; sponsor gracza jest zaplanowany w sezonie 2, tygodniu 9.
 - Nagrody konkursowe są wypłacane w poniedziałek, z ochroną przed powtórną wypłatą. Sponsor zapewnia 25 000$ i +2 morale.
-- Fan Club nie został jeszcze wdrożony, ponieważ nie ma zatwierdzonej kwoty jednorazowego wejścia ani reguły wyliczania liczby członków.
+- Fan Club: start 0 osób; co 5 punktów Pucharu Świata zdobytych w weekend dochodzi 1 nowy członek (niewykorzystane punkty przechodzą na kolejny weekend). Nowi członkowie są naliczani w poniedziałkowym update. Jednorazowa opłata wynosi 150 zł od nowego fana; zawodnik otrzymuje 150 zł za każdego fana pozyskanego w danym sezonie po zakończeniu 14-dniowej pauzy. Profil pokazuje liczbę członków i oczekującą premię.
 
 ### Przejście między sezonami
 - Po ukończeniu dokładnie 45 wydarzeń sezon otrzymuje status `completed`; zapisuje się koniec 14-dniowej pauzy.
@@ -358,7 +358,7 @@ Ta sekcja jest nadrzędna wobec starszych notatek historycznych w tym pliku. Opi
 - `pages/pucharswiata.html` pokazuje klasyfikację sezonu i wyniki ostatniego konkursu przez publiczne RPC. Nie pokazuje już statycznych, nieaktualnych tabel.
 
 ### Pozostałe decyzje przed pełnym testem
-- Fan Club: potrzebna jest dokładna stała opłata za jednorazowe dołączenie oraz zasada, jak liczba członków rośnie.
+- Fan Club: wdrożony i gotowy do testu. Kurs wzrostu: 1 nowy fan za każde 5 punktów PŚ z weekendu; opłata jednorazowa 150 zł; saldo fanów startuje od zera.
 - Forma po zdarzeniach: obecny kod mapuje ujemne delty na spadek kategorii; wartości ułamkowe, np. -1,5, wymagają potwierdzenia.
 - Parametry losowego dystansu i upadków pozostają testowe i będą kalibrowane podczas próbnego sezonu.
 
