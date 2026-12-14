@@ -50,6 +50,7 @@
   grid-column: 2;
   grid-row: 1 / span 4;
   align-self: stretch;
+  align-items: flex-end;
 }
 .skier-figure img {
   display: block;
@@ -64,7 +65,7 @@
 .skier-goggles img { max-width: 72%; max-height: 42px; transform: translateY(-7px) scale(2.1); transform-origin: center; z-index: 4; }
 .skier-suit img { max-width: 100%; max-height: 130px; transform: scale(1.5); transform-origin: center; z-index: 2; }
 .skier-pants img { max-width: 100%; max-height: 112px; transform: translateY(6px) scaleX(1.62) scaleY(2.2); transform-origin: center top; z-index: 2; }
-.skier-skis img { max-width: 100%; max-height: 100%; transform: scaleX(1.8) scaleY(2.16); transform-origin: center; z-index: 1; }
+.skier-skis img { max-width: 100%; max-height: 100%; transform: translateX(8px) scaleX(1.8) scaleY(2.16); transform-origin: center bottom; z-index: 1; }
 @media (max-width: 700px) {
   .profile-skier-layout { grid-template-columns: minmax(150px, 210px) minmax(0, 1fr); gap: 8px; }
   .skier-figure { min-height: 560px; max-width: 300px; padding: 7px; }
