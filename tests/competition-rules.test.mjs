@@ -20,6 +20,7 @@ import {
   SEASON_START_DATE,
   generateSeasonCalendar,
   calculateFormLevel,
+  calculateOverallPotential,
   FORM_RULES
 } from "../assets/js/competition-rules.mjs";
 
@@ -184,4 +185,30 @@ test("komentator poprawnie odmienia liczbę zwycięstw", () => {
   const twelve = generateLiveCommentary({ worldCupWins: 12 }, { rng: () => 0 });
   assert.ok(two.includes("2 zwycięstwa"));
   assert.ok(twelve.includes("12 zwycięstw"));
+});
+
+
+test("potencjał całkowity waży umiejętności, strój, formę i morale 60/20/15/5", () => {
+  const baseline = calculateOverallPotential({
+    skill_technique: 10, skill_takeoff: 10, skill_landing: 10, skill_condition: 10,
+    form_level: "medium", morale: 5
+  });
+  assert.equal(baseline.totalPotential, 10.15);
+  assert.equal(baseline.gearBonusPercent, 0);
+  assert.equal(baseline.skillsContribution, 6);
+  assert.equal(baseline.gearContribution, 2);
+  assert.equal(baseline.formContribution, 1.5);
+  assert.equal(baseline.moraleContribution, 0.65);
+
+  const maximum = calculateOverallPotential({
+    skill_technique: 20, skill_takeoff: 20, skill_landing: 20, skill_condition: 20,
+    gear_helmet_level: 4, gear_goggles_level: 4, gear_suit_level: 4,
+    gear_pants_level: 4, gear_skis_level: 4,
+    form_level: "high", morale: 7
+  });
+  assert.equal(maximum.totalPotential, 20);
+  assert.throws(() => calculateOverallPotential({
+    skill_technique: 10, skill_takeoff: 10, skill_landing: 10, skill_condition: 10,
+    gear_helmet_level: 5
+  }), RangeError);
 });
