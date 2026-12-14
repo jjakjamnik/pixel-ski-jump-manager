@@ -47,7 +47,6 @@ declare
   v_processed integer:=0;
   v_now timestamptz:=coalesce(p_now,clock_timestamp());
 begin
-  if to_char(v_now at time zone 'Europe/Warsaw','HH24:MI')<>'00:05' then return 0; end if;
   for v_transition in
     select t.id from public.competition_season_transitions t
     where t.age_updated_at is null and t.offseason_ends_at<=v_now
@@ -68,7 +67,7 @@ revoke all on function public.process_due_competition_offseasons(timestamptz)
 grant execute on function public.process_due_competition_offseasons(timestamptz)
   to service_role;
 
--- Cron invokes the function every minute; the function itself only acts at 00:05 Warsaw time.
+-- Cron invokes the function every minute; age advances as soon as the 14-day break has elapsed.
 do $schedule$
 begin
   if exists(select 1 from pg_extension where extname='pg_cron') then
