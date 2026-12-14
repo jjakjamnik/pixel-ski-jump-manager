@@ -28,7 +28,7 @@ export const SEASON_START_DATE = "2026-12-18";
 export const COMPETITION_START_TIME = "16:00";
 
 export function generateSeasonCalendar(startDate = SEASON_START_DATE) {
-  if (typeof startDate !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(startDate)) {
+  if (typeof startDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(startDate)) {
     throw new TypeError("Data startu sezonu musi mieć format YYYY-MM-DD.");
   }
 
