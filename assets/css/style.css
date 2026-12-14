@@ -488,16 +488,16 @@ a img {
 .live-nationality { margin: 3px 0 12px; text-align: center; }
 .live-clock-panel {
   display: grid;
-  grid-template-columns: 58px 1fr;
+  grid-template-columns: 50px 1fr;
   align-items: center;
-  gap: 5px 10px;
-  margin: 10px 0;
-  padding: 8px;
+  gap: 4px 8px;
+  margin: 8px 0;
+  padding: 6px;
   background: #222;
   color: #fff;
 }
-.live-clock-panel strong { grid-row: span 2; font-size: 22px; text-align: center; font-variant-numeric: tabular-nums; }
-.live-clock-panel progress { width: 100%; height: 12px; accent-color: #ff8a00; }
+.live-clock-panel strong { grid-row: span 2; font-size: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.live-clock-panel progress { width: 100%; height: 10px; accent-color: #ff8a00; }
 .live-clock-panel span { color: #ddd; font-size: 10px; }
 .live-score-grid {
   display: grid;
