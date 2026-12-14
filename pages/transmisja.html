@@ -124,8 +124,8 @@ setInterval(function() {
     <p id="live-nationality" class="live-nationality">—</p>
 
     <div class="live-clock-panel">
-      <strong id="live-clock">00:12</strong>
-      <progress id="live-progress" max="12" value="0"></progress>
+      <strong id="live-clock">00:25</strong>
+      <progress id="live-progress" max="25" value="0"></progress>
       <span>pozostały czas skoku</span>
     </div>
 
@@ -162,7 +162,18 @@ setInterval(function() {
     </div>
   </div>
 
-  <p class="live-footnote">Transmisja synchronizuje się z zegarem serwera. Każdy skok trwa 12 sekund (tryb testowy).</p>
+  <section class="live-leaderboard-panel" aria-live="polite">
+    <h3>Klasyfikacja na żywo</h3>
+    <p class="live-leaderboard-note">Tabela pokazuje wyłącznie zawodników, którzy oddali już skok w tej serii.</p>
+    <div class="live-table-wrap">
+      <table class="live-leaderboard">
+        <thead><tr><th>M.</th><th>Nr</th><th>Zawodnik</th><th>Kraj</th><th>Pkt</th></tr></thead>
+        <tbody id="live-leaderboard-body"><tr><td colspan="5">Klasyfikacja pojawi się po pierwszym skoku.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="live-footnote">Transmisja synchronizuje się z zegarem serwera. Każdy skok trwa 25 sekund (tryb testowy).</p>
 </section>
 <!--/TRESC-->
 		</div>
