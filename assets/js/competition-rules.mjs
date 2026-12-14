@@ -5,6 +5,80 @@ export const POTENTIAL_WEIGHTS = Object.freeze({
   morale: 0.05
 });
 
+export const GEAR_AERODYNAMICS_BY_LEVEL = Object.freeze([0, 5, 10, 15, 25]);
+export const GEAR_ITEM_WEIGHTS = Object.freeze({
+  helmet: 0.05,
+  goggles: 0.05,
+  suit: 0.30,
+  pants: 0.30,
+  skis: 0.30
+});
+
+export function calculateOverallPotential(athlete) {
+  const readSkill = (camel, snake) => {
+    const value = Number(athlete?.[camel] ?? athlete?.[snake]);
+    if (!Number.isFinite(value) || value < 0 || value > 20) {
+      throw new RangeError("Umiejętności zawodnika muszą mieścić się w zakresie 0–20.");
+    }
+    return value;
+  };
+
+  const skillsAverage = (
+    readSkill("skillTechnique", "skill_technique") +
+    readSkill("skillTakeoff", "skill_takeoff") +
+    readSkill("skillLanding", "skill_landing") +
+    readSkill("skillCondition", "skill_condition")
+  ) / 4;
+
+  const readGear = (camel, snake) => {
+    const value = Number(athlete?.[camel] ?? athlete?.[snake] ?? 0);
+    if (!Number.isInteger(value) || value < 0 || value > 4) {
+      throw new RangeError("Poziom każdego elementu stroju musi mieścić się w zakresie 0–4.");
+    }
+    return GEAR_AERODYNAMICS_BY_LEVEL[value];
+  };
+
+  const gearBonusPercent =
+    readGear("gearHelmetLevel", "gear_helmet_level") * GEAR_ITEM_WEIGHTS.helmet +
+    readGear("gearGogglesLevel", "gear_goggles_level") * GEAR_ITEM_WEIGHTS.goggles +
+    readGear("gearSuitLevel", "gear_suit_level") * GEAR_ITEM_WEIGHTS.suit +
+    readGear("gearPantsLevel", "gear_pants_level") * GEAR_ITEM_WEIGHTS.pants +
+    readGear("gearSkisLevel", "gear_skis_level") * GEAR_ITEM_WEIGHTS.skis;
+
+  const formLevel = String(athlete?.formLevel ?? athlete?.form_level ?? "medium");
+  const formScore = ({ low: 0, medium: 10, high: 20 })[formLevel];
+  if (formScore == null) throw new RangeError("Nieznany poziom formy.");
+
+  const morale = Number(athlete?.morale ?? 5);
+  if (!Number.isInteger(morale) || morale < 1 || morale > 7) {
+    throw new RangeError("Morale musi być liczbą całkowitą od 1 do 7.");
+  }
+  const moraleBonus = ({ 1: -10, 2: -5, 3: -3, 4: 0, 5: 3, 6: 5, 7: 10 })[morale];
+  const moraleScore = moraleBonus + 10;
+  const gearScore = 10 + gearBonusPercent * 0.4;
+
+  const skillsContribution = skillsAverage * POTENTIAL_WEIGHTS.skills;
+  const gearContribution = gearScore * POTENTIAL_WEIGHTS.gear;
+  const formContribution = formScore * POTENTIAL_WEIGHTS.form;
+  const moraleContribution = moraleScore * POTENTIAL_WEIGHTS.morale;
+  const totalPotential = Number((
+    skillsContribution + gearContribution + formContribution + moraleContribution
+  ).toFixed(3));
+
+  return {
+    skillsAverage: Number(skillsAverage.toFixed(3)),
+    gearBonusPercent: Number(gearBonusPercent.toFixed(3)),
+    gearScore: Number(gearScore.toFixed(3)),
+    formScore,
+    moraleScore,
+    skillsContribution: Number(skillsContribution.toFixed(3)),
+    gearContribution: Number(gearContribution.toFixed(3)),
+    formContribution: Number(formContribution.toFixed(3)),
+    moraleContribution: Number(moraleContribution.toFixed(3)),
+    totalPotential
+  };
+}
+
 export const WEEKLY_GAME_SCHEDULE = Object.freeze([
   { day: "monday", time: "00:00", event: "weekly_update" },
   { day: "wednesday", time: "03:00", event: "training" },
