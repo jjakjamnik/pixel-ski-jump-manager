@@ -203,7 +203,7 @@ function renderStatus(state) {
     show(elements.card, false);
     show(elements.progress, false);
     show(elements.next, false);
-    setText(elements.status, "Transmisja jeszcze się nie rozpoczęła.");
+    setLiveStatus("Oczekiwanie na start transmisji");
     setText(elements.roundMeta, `Następne wydarzenie: tydzień ${state.event.week_number} · ${formatSchedule(state.event.scheduled_at)}`);
     setText(elements.clock, "—");
     return;
@@ -213,7 +213,7 @@ function renderStatus(state) {
     show(elements.card, false);
     show(elements.progress, false);
     show(elements.next, false);
-    setText(elements.status, "Przerwa między seriami. Oczekiwanie na rozpoczęcie kolejnej serii.");
+    setLiveStatus("PRZERWA MIĘDZY SERIAMI");
     setText(elements.roundMeta, `Seria ${state.round.round_number} będzie następna.`);
     setText(elements.clock, "—");
     return;
@@ -223,7 +223,7 @@ function renderStatus(state) {
     show(elements.card, false);
     show(elements.progress, false);
     show(elements.next, false);
-    setText(elements.status, "Wszystkie skoki tej serii zostały pokazane. Oczekiwanie na zatwierdzenie wyników.");
+    setLiveStatus("SERIA ZAKOŃCZONA · OCZEKIWANIE NA WYNIKI");
     setText(elements.roundMeta, `Zakończono serię ${state.round.round_number} · ${state.round.participants} skoczków`);
     setText(elements.clock, "00:00");
     return;
@@ -232,7 +232,7 @@ function renderStatus(state) {
   if (state.state !== "live" || !state.current || !state.round) {
     show(elements.card, false);
     show(elements.progress, false);
-    setText(elements.status, "Brak aktywnej transmisji.");
+    setLiveStatus("BRAK AKTYWNEJ TRANSMISJI");
     setText(elements.roundMeta, "Gdy rozpoczną się zawody, transmisja pojawi się tutaj.");
     setText(elements.clock, "—");
     return;
@@ -240,8 +240,8 @@ function renderStatus(state) {
 
   show(elements.card, true);
   show(elements.progress, true);
-  setText(elements.status, "TRANSMISJA NA ŻYWO");
-  setText(elements.roundMeta, `Seria ${state.round.round_number} · Skoczek ${state.round.jump_number} z ${state.round.participants}`);
+  setLiveStatus("LIVE", true);
+  setText(elements.roundMeta, `Seria ${state.round.round_number} · Skoczek ${state.round.jump_number} z ${state.round.participants}`);\n  setText(byId("live-round-label"), `SERIA ${state.round.round_number} · LIVE`);
 
   const current = state.current;
   const key = `${state.round.id}:${state.round.jump_number}`;
@@ -353,7 +353,7 @@ async function pollBroadcast() {
       renderLeaderboard(leaderboardResult.data);
     }
   } catch (error) {
-    setText(elements.status, "Nie udało się pobrać stanu transmisji. Ponawiam próbę…");
+    setLiveStatus("BŁĄD POŁĄCZENIA · PONAWIAM");
     console.error("LIVE broadcast:", error);
   } finally {
     pollInProgress = false;
