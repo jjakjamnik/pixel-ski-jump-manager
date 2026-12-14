@@ -26,7 +26,7 @@ function renderTable(force=false){
   .sort((a,b)=>Number(b.event_total_points??b.total_points??0)-Number(a.event_total_points??a.total_points??0)||a.start_number-b.start_number);
  if(!ranked.length){
   const tr=document.createElement("tr"),td=document.createElement("td");
-  td.colSpan=12;td.textContent="Tabela na żywo — klasyfikacja pojawi się po pierwszym zakończonym skoku w tej serii.";
+  td.colSpan=6;td.textContent="Tabela na żywo — klasyfikacja pojawi się po pierwszym zakończonym skoku w tej serii.";
   tr.append(td);body.append(tr);return;
  }
  ranked.forEach((r,i)=>{
@@ -34,7 +34,7 @@ function renderTable(force=false){
   const vals=[i+1,r.start_number,r.first_name+" "+r.last_name];
   vals.forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});
   const country=document.createElement("td");const flag=flagPaths[r.nationality];if(flag)country.append(flagImage(r.nationality));country.append(document.createTextNode(" "+(r.nationality||"—")));tr.append(country);
-  [r.distance_m==null?"—":fmt(r.distance_m)+" m",r.wind_ms==null?"—":fmt(r.wind_ms)+" m/s",fmt(r.distance_points),fmt(r.wind_points),[r.judge_a,r.judge_b,r.judge_c,r.judge_d,r.judge_e].map(v=>fmt(v)).join(" / "),fmt(r.judge_total),fmt(r.event_total_points??r.total_points),r.fell?"UPADEK":"—"].forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});
+  [r.distance_m==null?"—":fmt(r.distance_m)+" m",fmt(r.event_total_points??r.total_points)+" pkt"].forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});
   body.append(tr);
  });
 }
@@ -71,7 +71,7 @@ async function init(){
  if(!eventId){text("event-results-meta","Brak identyfikatora wydarzenia.");return;}
  const {data,error}=await supabase.rpc("get_public_competition_event_replay",{p_event_id:eventId});
  if(error){text("event-results-meta","Nie udało się pobrać wyników wydarzenia.");console.error(error);return;}
- if(!data?.length){text("event-results-meta","Wyniki będą dostępne po zakończeniu zawodów i zapisaniu wszystkich serii.");$("event-results-body").innerHTML='<tr><td colspan="12">Brak zapisanych wyników.</td></tr>';return;}
+ if(!data?.length){text("event-results-meta","Wyniki będą dostępne po zakończeniu zawodów i zapisaniu wszystkich serii.");$("event-results-body").innerHTML='<tr><td colspan="6">Brak zapisanych wyników.</td></tr>';return;}
  state.jumps=data.map(r=>({...r,start_number:Number(r.start_number),round_number:Number(r.round_number)}));
  const {data:calendar}=await supabase.rpc("get_public_season_calendar",{p_season_number:null});
  const event=calendar?.find(item=>item.event_id===eventId);
