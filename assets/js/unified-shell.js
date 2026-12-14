@@ -34,7 +34,7 @@
  const utility=document.querySelector("#LINKI");
  if(utility){
   utility.innerHTML='<ul><li><a href="'+root+'pages/mailbox.html">WIADOMOŚCI</a></li><li><a href="'+root+'pages/transmisja.html">TRANSMISJA LIVE</a></li><li class="psjm-clock"><span id="psjm-site-clock"></span></li></ul>';
-  utility.querySelectorAll("a[href]").forEach(a=>{if(new URL(a.href,location.href).pathname.replace(/\\/+$/,"")===currentPath){a.setAttribute("aria-current","page");a.classList.add("is-active-page");}});
+  utility.querySelectorAll("a[href]").forEach(a=>{if(new URL(a.href,location.href).pathname.replace(/\/+$/,"")===currentPath){a.setAttribute("aria-current","page");a.classList.add("is-active-page");}});
   const clock=utility.querySelector("#psjm-site-clock");
   const updateClock=()=>{if(clock)clock.textContent=new Date().toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit",second:"2-digit"});};
   updateClock();setInterval(updateClock,1000);
