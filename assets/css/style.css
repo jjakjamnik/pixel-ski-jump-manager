@@ -717,3 +717,31 @@ a img {
   .skier-figure { height:285px; }
   .profile-details .profile-bottom-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+
+/* Korekta sylwetki zawodnika: widoczny kask i gogle, strój bazowy w czerni i bieli. */
+.skier-figure { isolation:isolate; }
+.skier-figure img { filter:grayscale(1) contrast(1.08); }
+.skier-head {
+  left:31%; top:3%; width:35%; height:18%;
+  z-index:5;
+}
+.skier-helmet {
+  left:0; top:0; width:100%; height:100%;
+  z-index:2;
+}
+.skier-goggles {
+  left:9%; top:53%; width:82%; height:42%;
+  z-index:3;
+}
+.skier-suit { z-index:3; }
+.skier-pants { z-index:2; }
+.skier-skis { z-index:1; }
+.profile-details .profile-bottom-grid {
+  grid-template-columns:minmax(0,1fr);
+}
+@media (max-width:540px) {
+  .profile-details .profile-bottom-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+}
