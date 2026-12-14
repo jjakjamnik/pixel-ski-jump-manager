@@ -105,3 +105,40 @@ body{margin:0!important;padding:22px 12px 34px!important;background:linear-gradi
  #BODY>#TRESC{width:100%!important} #TRESC .ZAWARTOSC{padding:13px 11px 20px!important}
 }
 @media(max-width:420px){#MENU{grid-template-columns:minmax(0,1fr)!important}#LINKI a:link,#LINKI a:visited{padding:9px 6px!important;font-size:8px!important;letter-spacing:.2px!important}}
+
+
+/* SKLEP — osiem wariantów w dwóch rzędach po cztery */
+.shop-level-grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px!important;
+  align-items:stretch;
+}
+.shop-variant-card{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:7px;
+  padding:10px 8px!important;
+  text-align:center;
+  border-radius:4px;
+}
+.shop-variant-card img{
+  display:block;
+  width:100%;
+  height:150px;
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+.shop-variant-card strong,.shop-variant-card small{display:block}
+.shop-variant-card .shop-action{width:100%;margin-top:auto}
+.shop-level-section{margin:0 0 18px}
+.shop-level-section h3{padding:9px 12px;margin:0 0 10px}
+@media(max-width:620px){
+  .shop-level-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+  .shop-variant-card{padding:6px 3px!important;gap:5px;font-size:10px}
+  .shop-variant-card img{height:92px}
+  .shop-variant-card .shop-action{padding:6px 2px;font-size:10px}
+}
