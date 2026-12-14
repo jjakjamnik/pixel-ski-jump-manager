@@ -53,6 +53,20 @@ Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wc
 - Tendencja jest oparta na serii kolejnych wyników: liczy się konsekwentna poprawa albo pogorszenie.
 - Szczegółowa reguła przejścia między poziomami wymaga implementacji i testów; nie dopisywać progów bez podstawy.
 
+### Mechanika 6 — forma (14.12.2026)
+- Dodano funkcję `calculateFormLevel()` i stałe `FORM_RULES` do `assets/js/competition-rules.mjs`.
+- Reguła robocza do testów: analizuje maksymalnie 5 ostatnich konkursów sobotnich/niedzielnych (miejsca 1–50); średnia 1–17 oznacza bazowo wysoką formę, 18–33 średnią, 34–50 niską.
+- Seria czterech kolejnych poprawiających się miejsc podnosi poziom o jeden stopień; seria czterech kolejnych pogarszających obniża o jeden stopień. Poziom jest ograniczony do high/medium/low.
+- Brak wyników oznacza średnią formę. Mniej niż 4 wyniki wystarcza do wyznaczenia poziomu z dostępnej średniej, ale nie do wykrycia serii.
+- Progi i długość serii są jawnie wyodrębnione w `FORM_RULES`, aby można je było łatwo skorygować po teście sezonu.
+- W Supabase dodano `players.form_level` (start medium), kontrolę wartości i tabelę `competition_weekend_form` z historią pięciu miejsc, średnią, trendem i zmianą poziomu.
+- Boty zachowują istniejące `form_level`; wszystkie 72 startują z medium.
+- Funkcja `process_weekend_form(uuid)` rozlicza formę raz po ukończeniu całego weekendu i zapisuje historię. Trigger próbuje ponownie, jeśli wydarzenia zakończą się w innej kolejności; unikalność sezon/tydzień/zawodnik blokuje podwójne naliczenie.
+- Test transakcyjny całego weekendu: 72 wpisy historii, 50 uczestników z wynikami sobotnio-niedzielnymi, 33 zmiany poziomu; ponowne wywołanie zwróciło `already_processed`.
+- Test zakończono `ROLLBACK`: 0 zapisanych wpisów historii, 0 wydarzeń testowych, sezon pozostał `setup`, żaden bot nie zachował zmienionej formy.
+- Profil gracza wyświetla teraz opisową nazwę formy i morale.
+- Forma jest zapisywana i aktualizowana, ale nie została jeszcze włączona do obliczania dystansu/potencjału skoku. Integracja wymaga wspólnej, zatwierdzonej skali potencjału dla umiejętności, stroju, formy i morale.
+
 ### Mechanika 7 — morale
 - Nowy zawodnik zaczyna z morale 5,00 (Dobre).
 - Morale jest ograniczone do przedziału 1,00–7,00.
