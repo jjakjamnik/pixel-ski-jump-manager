@@ -197,7 +197,8 @@ function renderStatus(state) {
 
   const current = state.current;
   const key = `${state.round.id}:${state.round.jump_number}`;
-  if (key !== commentaryKey) resetJumpFields();
+  const newJump = key !== commentaryKey;
+  if (newJump) { resetJumpFields(); commentaryKey = key; }
   setText(elements.startNumber, current.start_number);
   setText(elements.athleteName, [current.first_name, current.last_name].filter(Boolean).join(" "));
   setText(elements.nationality, current.nationality || "—");
@@ -223,23 +224,8 @@ function renderStatus(state) {
     show(elements.fall, true);
   }
 
-  if (commentaryKey !== key) {
-    setText(elements.commentary, `Na belce ${current.first_name} ${current.last_name}. Rozpoczyna się jego próba na skoczni Ještěd. Za chwilę poznamy odległość i noty sędziowskie.`);
-    commentaryKey = key;
-  }
-
-  if (current.total_points != null && !elements.commentary?.dataset?.finalCommentary) {
-    setText(elements.commentary, generateLiveCommentary({
-      firstName: current.first_name,
-      lastName: current.last_name,
-      age: current.age,
-      nationality: current.nationality,
-      wind: current.wind_ms,
-      distance: current.distance_m,
-      totalPoints: current.total_points,
-      place: current.place
-    }, { rng: seededRandom(key) }));
-    if (elements.commentary) elements.commentary.dataset.finalCommentary = key;
+  if (newJump) {
+    setText(elements.commentary, `Na belce ${current.first_name} ${current.last_name}. Rozpoczyna się jego próba na skoczni Ještěd. Obserwujemy lot zawodnika — za chwilę poznamy odległość i noty sędziowskie.`);
   }
 
   if (state.next) {
