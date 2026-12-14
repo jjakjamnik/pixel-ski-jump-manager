@@ -78,3 +78,42 @@ export function awardCompetitionPoints(finalResults) {
       : 0
   }));
 }
+
+export function generateWindSequence(count, options = {}) {
+  const total = Number(count);
+  if (!Number.isInteger(total) || total < 1) {
+    throw new RangeError("Liczba skoczków musi być dodatnią liczbą całkowitą.");
+  }
+
+  const rng = options.rng ?? Math.random;
+  if (typeof rng !== "function") throw new TypeError("Generator losowy musi być funkcją.");
+
+  const toTenths = (value) => {
+    const numeric = Number(value);
+    if (!Number.isFinite(numeric) || numeric < -2 || numeric > 2 ||
+        Math.abs(numeric * 10 - Math.round(numeric * 10)) > 1e-8) {
+      throw new RangeError("Wiatr musi mieścić się w zakresie -2.0 do +2.0 m/s, co 0.1 m/s.");
+    }
+    return Math.round(numeric * 10);
+  };
+
+  const randomInteger = (min, max) => {
+    const sample = Number(rng());
+    if (!Number.isFinite(sample) || sample < 0 || sample >= 1) {
+      throw new RangeError("Generator losowy musi zwracać wartości od 0 do mniej niż 1.");
+    }
+    return min + Math.floor(sample * (max - min + 1));
+  };
+
+  let current = options.initialWind == null
+    ? randomInteger(-20, 20)
+    : toTenths(options.initialWind);
+
+  const sequence = [current / 10];
+  for (let index = 1; index < total; index += 1) {
+    current = Math.max(-20, Math.min(20, current + randomInteger(-4, 4)));
+    sequence.push(current / 10);
+  }
+
+  return sequence;
+}
