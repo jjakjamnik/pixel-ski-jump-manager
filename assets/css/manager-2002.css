@@ -105,3 +105,14 @@ body{margin:0!important;padding:22px 12px 34px!important;background:linear-gradi
  #BODY>#TRESC{width:100%!important} #TRESC .ZAWARTOSC{padding:13px 11px 20px!important}
 }
 @media(max-width:420px){#MENU{grid-template-columns:minmax(0,1fr)!important}#LINKI a:link,#LINKI a:visited{padding:9px 6px!important;font-size:8px!important;letter-spacing:.2px!important}}
+
+/* Kalendarz sezonu — tabela wynikowa w oprawie retransmisji. */
+#TRESC .ZAWARTOSC .season-calendar-table{margin-top:16px;border:1px solid #71899b;box-shadow:0 3px 9px #102d451c;font-size:12px}
+#TRESC .ZAWARTOSC .season-calendar-table th{padding:12px 9px!important;background:linear-gradient(180deg,#174d75,#08243f)!important;border-right:1px solid #496a83!important;border-bottom:3px solid #ffc928!important;color:#fff!important;font-size:11px!important;font-weight:900!important;letter-spacing:.6px}
+#TRESC .ZAWARTOSC .season-calendar-table td{padding:11px 9px!important;background:#f7f9fa!important;border-right:1px solid #d1dbe1!important;border-bottom:1px solid #c7d1d8!important;color:#19354b!important;font-size:12px!important;font-weight:700!important}
+#TRESC .ZAWARTOSC .season-calendar-table tbody tr:nth-child(even) td{background:#e8eef2!important}
+#TRESC .ZAWARTOSC .season-calendar-table tbody td:first-child{color:#0b2e4c!important;font-weight:900!important;font-variant-numeric:tabular-nums}
+#TRESC .ZAWARTOSC .season-calendar-table tbody td:nth-child(2){font-weight:900!important;text-align:left!important}
+#TRESC .ZAWARTOSC .season-calendar-table tbody td:last-child{text-align:left!important}
+#TRESC .ZAWARTOSC .season-calendar-table tbody tr.calendar-season-opening td,#TRESC .ZAWARTOSC .season-calendar-table tbody tr.calendar-season-finale td{background:linear-gradient(90deg,#fff1b7,#f7d875)!important;color:#142d43!important;border-top:2px solid #bd8418!important;border-bottom:2px solid #bd8418!important;font-weight:900!important}
+@media(max-width:620px){#TRESC .ZAWARTOSC .season-calendar-table{display:table!important;min-width:560px}#TRESC .ZAWARTOSC:has(.season-calendar-table){overflow-x:auto}}
