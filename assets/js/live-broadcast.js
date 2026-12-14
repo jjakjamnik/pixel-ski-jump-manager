@@ -225,14 +225,14 @@ function updateBroadcastClock() {
   if (!Number.isFinite(startedAt)) return;
 
   const elapsed = Math.max(0, Math.floor((Date.now() + serverOffsetMs - startedAt) / 1000));
-  const jumpIndex = Math.floor(elapsed / 60);
+  const jumpIndex = Math.floor(elapsed / 12);
   if (jumpIndex + 1 !== latestState.round.jump_number) {
     if (elements.clock) elements.clock.textContent = "00:00";
     return;
   }
 
-  const seconds = elapsed % 60;
-  const remaining = 60 - seconds;
+  const seconds = elapsed % 12;
+  const remaining = 12 - seconds;
   if (elements.progress) elements.progress.value = seconds;
   setText(elements.clock, `${String(Math.floor(remaining / 60)).padStart(2, "0")}:${String(remaining % 60).padStart(2, "0")}`);
 }
