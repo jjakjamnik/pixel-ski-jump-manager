@@ -124,7 +124,7 @@ function renderLeaderboard(rows) {
   if (!Array.isArray(rows) || rows.length === 0) {
     const row = document.createElement('tr');
     const cell = document.createElement('td');
-    cell.colSpan = 5;
+    cell.colSpan = 6;
     cell.textContent = 'Klasyfikacja pojawi się po pierwszym skoku.';
     row.append(cell);
     body.append(row);
@@ -133,7 +133,7 @@ function renderLeaderboard(rows) {
   for (const result of rows) {
     const row = document.createElement('tr');
     if (latestState && latestState.current && latestState.current.start_number === result.start_number && latestState.current.total_points != null) row.classList.add('is-current');
-    const values = [String(result.place) + '.', result.start_number, [result.first_name, result.last_name].filter(Boolean).join(' '), result.nationality || '—', formatNumber(result.total_points)];
+    const values = [String(result.place) + '.', result.start_number, [result.first_name, result.last_name].filter(Boolean).join(' '), result.nationality || '—', result.distance_m == null ? '—' : `${formatNumber(result.distance_m)} m`, formatNumber(result.total_points)];
     for (const value of values) {
       const cell = document.createElement('td');
       cell.textContent = String(value);
