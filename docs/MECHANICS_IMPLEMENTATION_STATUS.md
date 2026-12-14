@@ -156,3 +156,14 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 
 - Dodano generator przebiegu wiatru dla serii: pierwszy pomiar losuje się w zakresie -2.0 do +2.0 m/s, a między kolejnymi skoczkami zmiana nie przekracza 0.4 m/s; wartości są zaokrąglane do 0.1 m/s.
 - Testy silnika konkursowego po rozszerzeniu: 8/8 zaliczone lokalnie w GitHub Actions (commit `58b179efa89373ed786692fcbca29049417a4a8e`, workflow `success`).
+
+
+### Mechanika 9 — symulacja skoków (14.12.2026)
+- Dodano serwerową funkcję `public.simulate_competition_round(uuid, numeric)`, która generuje wyniki dla wszystkich zawodników listy startowej (botów i graczy) na podstawie ich czterech umiejętności.
+- Dystans zależy od średniej czterech umiejętności oraz losowej zmienności; punkty za odległość i wiatr są osobnymi składnikami, a noty pięciu sędziów zaczynają się od 17,0 i zależą po równo od techniki oraz lądowania.
+- Funkcja stosuje zakres not 0–20 co 0,5 pkt, odrzuca dwie skrajne noty, a przy upadku odejmuje 7,0 od każdego sędziego.
+- Wiatru używa zgodnie z ustaleniami: -2.0 do +2.0 m/s, krok 0.1, maksymalna zmiana 0.4 m/s między skoczkami.
+- Model dystansu ma na razie jawne parametry testowe: 1 metr różnicy na punkt średniej umiejętności i losowa zmienność ±6 metrów. Domyślna szansa upadku wynosi roboczo 2%. Te parametry są do kalibracji w testowym sezonie.
+- Strój, forma i morale nie są jeszcze włączone do symulacji skoku; wymagają dopięcia wspólnej formuły potencjału.
+- Test transakcyjny: wygenerowano 72 skoki, wiatr pozostał w zakresie, a maksymalna zmiana między zawodnikami wyniosła 0.4 m/s. Po ROLLBACK baza pozostała bez wydarzeń, wyników i punktów sezonowych.
+- Funkcja symulacji jest zamknięta przed bezpośrednim wywołaniem przez `anon` i `authenticated`; nie jest jeszcze podpięta do automatycznego harmonogramu ani interfejsu LIVE.
