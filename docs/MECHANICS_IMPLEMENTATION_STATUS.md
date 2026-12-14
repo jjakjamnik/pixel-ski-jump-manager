@@ -123,7 +123,7 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 ### Mechanika 8 — roster sezonu i zasady awansów (14.12.2026)
 - Utworzono `public.competition_seasons`; sezon 1 ma status `setup` i nie uruchamia jeszcze automatycznie zawodów.
 - Utworzono `public.competition_roster`; sezon 1 ma dokładnie 72 obsadzone sloty z botami.
-- Trzy postacie specjalne (Jan Chochołek, Szymon Banan, Dawid Pyszny) są na razie chronione przed zastąpieniem, aby pozostały w świecie gry.
+- Trzy postacie specjalne (Jan Chochołek, Szymon Banan, Dawid Pyszny) są obecne w początkowej puli; zgodnie z zasadą losowego zastępowania każdy slot botów może zostać przejęty przez gracza, bez sztucznego limitu 69 graczy.
 - Dodano trigger po utworzeniu profilu gracza: przydziela gracza do losowego wolnego slotu bota w aktywnym sezonie; punkty sezonowe slotu pozostają bez zmian, a ID zastąpionego bota jest zachowane.
 - Dodano trigger przed usunięciem profilu: przywraca bota do slotu, jeżeli gracz zostanie usunięty.
 - Tabele sezonu i rosteru mają RLS; bezpośredni odczyt i zapis przez role `anon` i `authenticated` są odebrane.
