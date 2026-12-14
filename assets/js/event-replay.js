@@ -3,16 +3,36 @@ import { generateLiveCommentarySegment } from "./live-commentary.mjs";
 const $=id=>document.getElementById(id),eventId=new URLSearchParams(location.search).get("event");
 const flags={"Polska":"🇵🇱","Czechy":"🇨🇿","Niemcy":"🇩🇪","Austria":"🇦🇹","Francja":"🇫🇷","Japonia":"🇯🇵","Włochy":"🇮🇹","Rosja":"🇷🇺","USA":"🇺🇸","Norwegia":"🇳🇴","Słowenia":"🇸🇮","Finlandia":"🇫🇮","Kanada":"🇨🇦"};
 const phases=[[0,"opening"],[3,"approach"],[6,"takeoff"],[9,"flight"],[12,"distance"],[15,"wind"],[18,"style"],[21,"landing"],[24,"judges"],[27,"total"],[29,"ranking"]];
-const state={jumps:[],time:0,playing:false,speed:1,lastFrame:0,commentaryPhase:-1,timer:null};
+const state={jumps:[],time:0,playing:false,speed:1,lastFrame:0,commentaryPhase:-1,timer:null,renderedCompletedCount:-1};
 const fmt=(v,d=1)=>v==null?"—":Number(v).toLocaleString("pl-PL",{minimumFractionDigits:d,maximumFractionDigits:d});
 const text=(id,value)=>{const el=$(id);if(el)el.textContent=value??"—";};
 const duration=()=>state.jumps.length*30;
 function clock(s){const n=Math.max(0,Math.ceil(s));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
-function renderTable(){
- const body=$("event-results-body");body.replaceChildren();
+function completedJumpCount(){
+ if(!state.jumps.length||state.time<=0)return 0;
+ const index=Math.min(state.jumps.length-1,Math.floor(state.time/30));
+ const seconds=state.time>=duration()?30:Math.floor(state.time%30);
+ return Math.min(state.jumps.length,index+(seconds>=29?1:0));
+}
+function renderTable(force=false){
+ const body=$("event-results-body"),completed=completedJumpCount();
+ if(!force&&completed===state.renderedCompletedCount)return;
+ state.renderedCompletedCount=completed;
+ body.replaceChildren();
  const finalRound=Math.max(...state.jumps.map(j=>j.round_number));
- const ranked=state.jumps.filter(j=>j.round_number===finalRound).sort((a,b)=>Number(b.event_total_points??b.total_points??0)-Number(a.event_total_points??a.total_points??0)||a.start_number-b.start_number);
- ranked.forEach((r,i)=>{const tr=document.createElement("tr");const vals=[i+1,r.start_number,r.first_name+" "+r.last_name,(flags[r.nationality]||"🏳️")+" "+(r.nationality||"—"),r.distance_m==null?"—":fmt(r.distance_m)+" m",r.wind_ms==null?"—":fmt(r.wind_ms)+" m/s",fmt(r.distance_points),fmt(r.wind_points),[r.judge_a,r.judge_b,r.judge_c,r.judge_d,r.judge_e].map(v=>fmt(v)).join(" / "),fmt(r.judge_total),fmt(r.event_total_points??r.total_points),r.fell?"UPADEK":"—"];vals.forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});body.append(tr);});
+ const ranked=state.jumps.slice(0,completed).filter(j=>j.round_number===finalRound)
+  .sort((a,b)=>Number(b.event_total_points??b.total_points??0)-Number(a.event_total_points??a.total_points??0)||a.start_number-b.start_number);
+ if(!ranked.length){
+  const tr=document.createElement("tr"),td=document.createElement("td");
+  td.colSpan=12;td.textContent="Tabela na żywo — klasyfikacja pojawi się po pierwszym zakończonym skoku w tej serii.";
+  tr.append(td);body.append(tr);return;
+ }
+ ranked.forEach((r,i)=>{
+  const tr=document.createElement("tr");
+  const vals=[i+1,r.start_number,r.first_name+" "+r.last_name,(flags[r.nationality]||"🏳️")+" "+(r.nationality||"—"),r.distance_m==null?"—":fmt(r.distance_m)+" m",r.wind_ms==null?"—":fmt(r.wind_ms)+" m/s",fmt(r.distance_points),fmt(r.wind_points),[r.judge_a,r.judge_b,r.judge_c,r.judge_d,r.judge_e].map(v=>fmt(v)).join(" / "),fmt(r.judge_total),fmt(r.event_total_points??r.total_points),r.fell?"UPADEK":"—"];
+  vals.forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});
+  body.append(tr);
+ });
 }
 function renderJump(){
  if(!state.jumps.length)return;
@@ -29,6 +49,7 @@ function renderJump(){
  else{state.commentaryPhase=-1;text("replay-commentary","Zawodnik przygotowuje się do skoku.");}
  if(j.fell&&sec>=27)text("replay-commentary","UPADEK! Skok zakończony upadkiem.");
  $("replay-seek").value=String(Math.min(state.jumps.length-1,Math.floor(state.time/30)));
+ renderTable();
  const rows=$("event-results-body").rows;for(const row of rows)row.classList.remove("is-replay-current");
  const match=[...rows].find(row=>Number(row.cells[1]?.textContent)===Number(j.start_number));if(match)match.classList.add("is-replay-current");
 }
@@ -53,6 +74,6 @@ async function init(){
  const eventName=event?(event.city+" · "+event.hill_name+" K-"+event.k_point+" · "+({qualification:"Kwalifikacje",saturday:"Konkurs sobotni",sunday:"Konkurs niedzielny"}[event.event_type]||"Zawody")):"Zapisane wydarzenie";
  text("event-title",eventName.toLocaleUpperCase("pl-PL"));
  text("event-results-meta",eventName+" · "+new Set(state.jumps.map(j=>j.round_number)).size+" serii · "+new Set(state.jumps.map(j=>j.start_number)).size+" zawodników · "+(state.jumps.length*30)+" sekund retransmisji w tempie 1×");
- $("replay-seek").max=String(Math.max(0,state.jumps.length-1));renderTable();bind();renderJump();
+ $("replay-seek").max=String(Math.max(0,state.jumps.length-1));renderTable(true);bind();renderJump();
 }
 init();
