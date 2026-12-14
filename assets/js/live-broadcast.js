@@ -287,7 +287,8 @@ function renderStatus(state) {
   show(elements.card, true);
   show(elements.progress, true);
   setLiveStatus("LIVE", true);
-  setText(elements.roundMeta, `Seria ${state.round.round_number} · Skoczek ${state.round.jump_number} z ${state.round.participants}`);\n  setText(byId("live-round-label"), `TERAZ SKACZE · SERIA ${state.round.round_number}`);
+  setText(elements.roundMeta, `Seria ${state.round.round_number} · Skoczek ${state.round.jump_number} z ${state.round.participants}`);
+  setText(byId("live-round-label"), `TERAZ SKACZE · SERIA ${state.round.round_number}`);
 
   const current = state.current;
   const key = `${state.round.id}:${state.round.jump_number}`;
