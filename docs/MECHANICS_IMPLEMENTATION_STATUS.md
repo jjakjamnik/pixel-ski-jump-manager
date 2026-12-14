@@ -123,17 +123,17 @@ Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wc
 - Funkcja `process_weekly_competition_finances(date)` sumuje nagrody z sobotnich i niedzielnych konkursów zakończonych przed poniedziałkiem i dopisuje je do salda gracza.
 - Wypłata działa tylko w poniedziałek czasu polskiego. Cron sprawdza warunek co minutę w poniedziałki, a unikalny wpis `event_entry_id` uniemożliwia podwójną wypłatę.
 - Boty nie otrzymują salda gracza; wypłaty trafiają wyłącznie do gracza zapisanego w snapshotcie listy startowej danego konkursu.
-- Test transakcyjny: wymuszono pierwsze miejsce gracza w sobotę i niedzielę; poniedziałkowy update wypłacił łącznie 40 000$, utworzył 2 transakcje i zwiększył saldo testowe z 15 000$ do 55 000$. Drugie wywołanie wypłaciło 0$ i utworzyło 0 kolejnych transakcji.
+- Test transakcyjny: wymuszono pierwsze miejsce gracza w sobotę i niedzielę; poniedziałkowy update wypłacił łącznie 40 000zł, utworzył 2 transakcje i zwiększył saldo testowe z 15 000zł do 55 000zł. Drugie wywołanie wypłaciło 0zł i utworzyło 0 kolejnych transakcji.
 - Test zakończono `ROLLBACK`: saldo gracza, wydarzenia i transakcje pozostały bez zmian.
 - Fan Club: potwierdzona jest stała jednorazowa opłata wejściowa oraz dodatkowa wypłata na koniec sezonu zależna od liczby członków; dokładna kwota opłaty i algorytm przyrostu liczby członków nie są jeszcze zapisane jako wartości liczbowe.
-- System sponsorów wdrożono osobno: fikcyjna baza, losowy termin raz na dwa sezony, wypłata 25 000$ i +2 morale. Fan Club pozostaje do wdrożenia.
+- System sponsorów wdrożono osobno: fikcyjna baza, losowy termin raz na dwa sezony, wypłata 25 000zł i +2 morale. Fan Club pozostaje do wdrożenia.
 
 ### Mechanika 13 — losowe zdarzenie sponsorskie (14.12.2026)
 - Dodano 15 fikcyjnych sponsorów do tabeli `sponsors`.
 - Dla każdego gracza harmonogram losuje jeden sponsorowany tydzień w każdym dwuletnim cyklu sezonów (sezony 1–2, 3–4 itd.). Termin i sponsor są zapisywane, a unikalny klucz gracza/cyklu zapobiega ponownemu losowaniu.
-- W poniedziałkowym update sponsor wypłaca 25 000$ i podnosi morale o 2.00 (z ograniczeniem poziomu do 7.00). Aktywny sponsor jest wyświetlany w profilu zawodnika.
+- W poniedziałkowym update sponsor wypłaca 25 000zł i podnosi morale o 2.00 (z ograniczeniem poziomu do 7.00). Aktywny sponsor jest wyświetlany w profilu zawodnika.
 - Dodano historię zdarzeń sponsorskich z dostępem gracza wyłącznie do własnych wpisów. Cron działa w poniedziałki, a ponowne wywołanie nie dubluje wypłaty.
-- Test transakcyjny: pierwsze wywołanie wypłaciło 25 000$, podniosło morale z 5.00 do 7.00 i przypisało sponsora; drugie wywołanie wypłaciło 0$. Test zakończony `ROLLBACK`.
+- Test transakcyjny: pierwsze wywołanie wypłaciło 25 000zł, podniosło morale z 5.00 do 7.00 i przypisało sponsora; drugie wywołanie wypłaciło 0zł. Test zakończony `ROLLBACK`.
 - System kontuzji wdrożono w osobnej sekcji poniżej. Kłótnia z trenerem i zagubiony sprzęt pozostają do wdrożenia.
 
 ### Mechanika 13 — kontuzje (14.12.2026)
@@ -223,7 +223,7 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 ### Mechanika 8/9 — obsługa przebiegu konkursu po stronie bazy (14.12.2026)
 - Dodano wewnętrzną funkcję `prepare_competition_event(uuid)`: kwalifikacje otrzymują 72 sloty, a konkurs sobotni/niedzielny kopiuje zawodników z zakończonych kwalifikacji.
 - Dodano wewnętrzną funkcję `advance_competition_round(uuid)`: zapisuje miejsca, obsługuje awans wszystkich remisujących na granicy 50/30, tworzy II serię konkursu i kończy wydarzenie.
-- W finale zapisuje punkty PŚ i nagrody wyłącznie dla miejsc 1–30; 31. miejsce otrzymuje 0 punktów i 0$.
+- W finale zapisuje punkty PŚ i nagrody wyłącznie dla miejsc 1–30; 31. miejsce otrzymuje 0 punktów i 0zł.
 - Punkty i nagrody są liczone według tabeli z mechaniki; saldo gracza nie jest jeszcze wypłacane na bieżąco — rozliczenie ma nastąpić podczas tygodniowego update'u.
 - Funkcje pomocnicze SQL przechowują tabelę punktów PŚ i nagród. Funkcje sterujące nie są dostępne bezpośrednio dla `anon` ani `authenticated`; będą uruchamiane przez zaufany scheduler/backend.
 - Test transakcyjny całego fragmentu: 72 startujących w kwalifikacjach, remis na 50. miejscu dał 52 awanse; remis na 30. miejscu I serii dał 31 zawodników w II serii; w finale 30. miejsce dostało 1 pkt, 31. miejsce 0 pkt. Suma punktów PŚ w teście wyniosła 718.
@@ -344,11 +344,11 @@ Ta sekcja jest nadrzędna wobec starszych notatek historycznych w tym pliku. Opi
 ### Zdarzenia i finanse
 - Harmonogramy kontuzji, zdarzeń losowych i sponsorów przeliczono na 15 tygodni sezonu.
 - Pierwszy tydzień ma zapisane zdarzenia losowe; sponsor gracza jest zaplanowany w sezonie 2, tygodniu 9.
-- Nagrody konkursowe są wypłacane w poniedziałek, z ochroną przed powtórną wypłatą. Sponsor zapewnia 25 000$ i +2 morale.
+- Nagrody konkursowe są wypłacane w poniedziałek, z ochroną przed powtórną wypłatą. Sponsor zapewnia 25 000zł i +2 morale.
 - Fan Club: start 0 osób; co 5 punktów Pucharu Świata zdobytych w weekend dochodzi 1 nowy członek (niewykorzystane punkty przechodzą na kolejny weekend). Nowi członkowie są naliczani w poniedziałkowym update. Jednorazowa opłata wynosi 150 zł od nowego fana; zawodnik otrzymuje 150 zł za każdego fana pozyskanego w danym sezonie na koniec sezonu. Profil pokazuje liczbę członków i oczekującą premię. Cała waluta widoczna w profilu i sklepie jest prezentowana jako zł.
 
 ### Przejście między sezonami
-- Po ukończeniu dokładnie 45 wydarzeń sezon otrzymuje status `completed`; zapisuje się koniec 14-dniowej pauzy.
+- Po ukończeniu dokładnie 45 wydarzeń sezon otrzymuje status `completed`; ostatni weekend jest jeszcze rozliczany w Fan Clubie i następuje jednorazowa wypłata 150 zł za każdego nowego członka pozyskanego w sezonie. Następnie zapisuje się koniec 14-dniowej pauzy.
 - Funkcja `process_due_competition_offseasons()` po pauzie zwiększa wiek graczy i wszystkich botów dokładnie o rok, zapisuje liczbę aktualizacji i tworzy kolejny sezon.
 - Nowy sezon zaczyna się dokładnie w dniu zakończenia pauzy; pierwszy weekend konkursowy zaczyna się w najbliższy piątek. Tworzonych jest 45 wydarzeń i 72 sloty rosteru; aktywne zastępstwa kontuzjowanych są przenoszone do odpowiednich slotów.
 - Test transakcyjny potwierdził utworzenie sezonu 2, 45 wydarzeń, 72 slotów, przeniesienie 12 aktywnych zastępstw, aktualizację wieku o +1 oraz brak podwójnego naliczenia. Test zakończony `ROLLBACK`.
