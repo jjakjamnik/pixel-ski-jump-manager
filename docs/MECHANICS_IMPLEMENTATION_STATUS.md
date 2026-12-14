@@ -345,7 +345,7 @@ Ta sekcja jest nadrzędna wobec starszych notatek historycznych w tym pliku. Opi
 - Harmonogramy kontuzji, zdarzeń losowych i sponsorów przeliczono na 15 tygodni sezonu.
 - Pierwszy tydzień ma zapisane zdarzenia losowe; sponsor gracza jest zaplanowany w sezonie 2, tygodniu 9.
 - Nagrody konkursowe są wypłacane w poniedziałek, z ochroną przed powtórną wypłatą. Sponsor zapewnia 25 000zł i +2 morale.
-- Fan Club: start 0 osób; co 5 punktów Pucharu Świata zdobytych w weekend dochodzi 1 nowy członek (niewykorzystane punkty przechodzą na kolejny weekend). Nowi członkowie są naliczani w poniedziałkowym update. Jednorazowa opłata wynosi 150 zł od nowego fana; zawodnik otrzymuje 150 zł za każdego fana pozyskanego w danym sezonie na koniec sezonu. Profil pokazuje liczbę członków i oczekującą premię. Cała waluta widoczna w profilu i sklepie jest prezentowana jako zł.
+- Fan Club: start 0 osób; co 5 punktów Pucharu Świata zdobytych w weekend dochodzi 1 nowy członek (niewykorzystane punkty przechodzą na kolejny weekend). Nowi członkowie są naliczani w poniedziałkowym update. Jednorazowa opłata wynosi 150 zł od nowego fana; zawodnik otrzymuje 150 zł za każdego fana pozyskanego w danym sezonie na koniec sezonu. Profil pokazuje liczbę członków i oczekującą premię. Fan Club nie wpływa na morale, formę, potencjał ani wyniki sportowe. Cała waluta widoczna w profilu i sklepie jest prezentowana jako zł.
 
 ### Testy Fan Clubu
 - Test transakcyjny: weekend z 25 punktami PŚ dodał 5 fanów; ponowne uruchomienie poniedziałkowego update nie dodało ich drugi raz.
