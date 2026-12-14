@@ -1,5 +1,5 @@
 import { supabase } from "./supabase-client.js";
-import { calculateGearBonus, GEAR_ITEMS, gearImagePath } from "./gear.js";
+import { calculateGearBonus, GEAR_ITEMS, gearImagePath, gearColorFilter } from "./gear.js";
 
 const showError = (text) => {
   const content = document.querySelector("#TRESC .ZAWARTOSC");
@@ -104,11 +104,13 @@ function updateProfileTable(player, inventory = []) {
     const equipped = inventory.find((entry) => entry.item_key === item.key && entry.is_equipped);
     if (equipped) {
       image.src = gearImagePath(item, equipped.variant);
+      image.style.filter = gearColorFilter(equipped.variant);
       image.classList.add("is-color-gear");
       image.dataset.gearVariant = String(equipped.variant);
       image.title = `${item.label} — poziom ${equipped.gear_level}, wariant ${equipped.variant}`;
       image.setAttribute("aria-label", `${item.label}, poziom ${equipped.gear_level}, wariant ${equipped.variant}`);
     } else {
+      image.style.filter = "";
       image.classList.remove("is-color-gear");
       image.dataset.gearVariant = "0";
       image.title = `${item.label} — strój podstawowy`;
