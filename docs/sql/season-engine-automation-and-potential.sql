@@ -1583,6 +1583,201 @@ AS $function$
 $function$
 ;
 
+-- get_live_broadcast_state
+CREATE OR REPLACE FUNCTION public.get_live_broadcast_state()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_round record;
+  v_event record;
+  v_current record;
+  v_next record;
+  v_next_json jsonb := null;
+  v_participants integer := 0;
+  v_elapsed integer := 0;
+  v_jump_index integer := 0;
+  v_seconds integer := 0;
+  v_required integer := 0;
+begin
+  select
+    r.id as round_id,r.round_number,r.broadcast_started_at,
+    e.id as event_id,e.season_id,e.week_number,e.event_type,e.city,
+    e.hill_name,e.k_point,e.host_country,e.scheduled_at,e.status as event_status
+  into v_round
+  from public.competition_rounds r
+  join public.competition_events e on e.id=r.event_id
+  where r.status='live' and r.broadcast_started_at is not null
+  order by r.broadcast_started_at desc
+  limit 1;
+
+  if found then
+    if v_round.round_number=1 then
+      select count(*) into v_participants from public.competition_event_entries ee
+      where ee.event_id=v_round.event_id and ee.entry_status in ('entered','qualified');
+    else
+      select count(*) into v_participants from public.competition_event_entries ee
+      where ee.event_id=v_round.event_id and ee.entry_status='qualified';
+    end if;
+
+    v_required:=v_participants*60;
+    v_elapsed:=greatest(0,floor(extract(epoch from (clock_timestamp()-v_round.broadcast_started_at)))::integer);
+    v_jump_index:=floor(v_elapsed/60.0)::integer;
+    v_seconds:=mod(v_elapsed,60);
+
+    if v_jump_index>=v_participants then
+      return jsonb_build_object(
+        'state','ready_to_advance','server_now',clock_timestamp(),
+        'event',jsonb_build_object('id',v_round.event_id,'week_number',v_round.week_number,
+          'event_type',v_round.event_type,'city',v_round.city,'hill_name',v_round.hill_name,
+          'k_point',v_round.k_point,'host_country',v_round.host_country,'scheduled_at',v_round.scheduled_at),
+        'round',jsonb_build_object('id',v_round.round_id,'round_number',v_round.round_number,
+          'participants',v_participants,'elapsed_seconds',v_elapsed,'duration_seconds',v_required,
+          'broadcast_started_at',v_round.broadcast_started_at)
+      );
+    end if;
+
+    select
+      ee.id as entry_id,ee.start_number,
+      coalesce(p.first_name,b.first_name,'Zawodnik') as first_name,
+      coalesce(p.last_name,b.last_name,'') as last_name,
+      coalesce(p.nationality,b.nationality,'') as nationality,
+      coalesce(p.age,b.age)::integer as age,
+      jr.distance_m,jr.wind_ms,jr.distance_points,jr.wind_points,
+      jr.judge_a,jr.judge_b,jr.judge_c,jr.judge_d,jr.judge_e,
+      jr.judge_total,jr.total_points,jr.fell,
+      (select coalesce(sum(all_result.total_points),0)::numeric(8,1)
+       from public.competition_jump_results all_result
+       join public.competition_rounds all_round on all_round.id=all_result.round_id
+       where all_round.event_id=v_round.event_id
+         and all_round.round_number in (1,v_round.round_number)
+         and all_result.event_entry_id=ee.id
+      ) as event_total_points,
+      (
+        select count(*)+1
+        from (
+          select better_entry.id as entry_id,
+                 sum(better.total_points)::numeric(8,1) as event_total
+          from public.competition_jump_results better
+          join public.competition_rounds better_round on better_round.id=better.round_id
+          join public.competition_event_entries better_entry on better_entry.id=better.event_entry_id
+          where better_round.event_id=v_round.event_id
+            and better_round.round_number in (1,v_round.round_number)
+            and better_entry.start_number<ee.start_number
+            and (v_round.round_number=1 or better_entry.entry_status='qualified')
+          group by better_entry.id
+        ) better_totals
+        where better_totals.event_total >= (
+          select coalesce(sum(current_result.total_points),0)
+          from public.competition_jump_results current_result
+          join public.competition_rounds current_round on current_round.id=current_result.round_id
+          where current_round.event_id=v_round.event_id
+            and current_round.round_number in (1,v_round.round_number)
+            and current_result.event_entry_id=ee.id
+        )
+      )::integer as place
+    into v_current
+    from public.competition_event_entries ee
+    join public.competition_jump_results jr on jr.event_entry_id=ee.id and jr.round_id=v_round.round_id
+    left join public.players p on p.id=ee.participant_player_id
+    left join public.competition_bots b on b.id=ee.participant_bot_id
+    where ee.event_id=v_round.event_id and ee.entry_status in ('entered','qualified')
+    order by ee.start_number offset v_jump_index limit 1;
+
+    if v_seconds>=50 then
+      select ee.start_number,
+        coalesce(p.first_name,b.first_name,'Zawodnik') as first_name,
+        coalesce(p.last_name,b.last_name,'') as last_name,
+        coalesce(p.nationality,b.nationality,'') as nationality
+      into v_next
+      from public.competition_event_entries ee
+      left join public.players p on p.id=ee.participant_player_id
+      left join public.competition_bots b on b.id=ee.participant_bot_id
+      where ee.event_id=v_round.event_id and ee.entry_status in ('entered','qualified')
+      order by ee.start_number offset (v_jump_index+1) limit 1;
+
+      if found then
+        v_next_json:=jsonb_build_object('start_number',v_next.start_number,
+          'first_name',v_next.first_name,'last_name',v_next.last_name,
+          'nationality',v_next.nationality);
+      end if;
+    end if;
+
+    return jsonb_build_object(
+      'state','live','server_now',clock_timestamp(),
+      'event',jsonb_build_object('id',v_round.event_id,'week_number',v_round.week_number,
+        'event_type',v_round.event_type,'city',v_round.city,'hill_name',v_round.hill_name,
+        'k_point',v_round.k_point,'host_country',v_round.host_country,'scheduled_at',v_round.scheduled_at),
+      'round',jsonb_build_object('id',v_round.round_id,'round_number',v_round.round_number,
+        'participants',v_participants,'jump_number',v_jump_index+1,
+        'elapsed_seconds',v_elapsed,'seconds_in_jump',v_seconds,
+        'seconds_remaining',60-v_seconds,'duration_seconds',v_required,
+        'broadcast_started_at',v_round.broadcast_started_at),
+      'current',jsonb_build_object(
+        'start_number',v_current.start_number,'first_name',v_current.first_name,
+        'last_name',v_current.last_name,'nationality',v_current.nationality,'age',v_current.age,
+        'wind_ms',case when v_seconds>=10 then v_current.wind_ms end,
+        'wind_points',case when v_seconds>=15 then v_current.wind_points end,
+        'distance_m',case when v_seconds>=20 then v_current.distance_m end,
+        'distance_points',case when v_seconds>=25 then v_current.distance_points end,
+        'judge_a',case when v_seconds>=32 then v_current.judge_a end,
+        'judge_b',case when v_seconds>=34 then v_current.judge_b end,
+        'judge_c',case when v_seconds>=36 then v_current.judge_c end,
+        'judge_d',case when v_seconds>=38 then v_current.judge_d end,
+        'judge_e',case when v_seconds>=40 then v_current.judge_e end,
+        'judge_total',case when v_seconds>=45 then v_current.judge_total end,
+        'total_points',case when v_seconds>=50 then v_current.total_points end,
+        'event_total_points',case when v_seconds>=50 then v_current.event_total_points end,
+        'place',case when v_seconds>=50 then v_current.place end,
+        'fell',case when v_seconds>=50 then v_current.fell end
+      ),
+      'next',v_next_json
+    );
+  end if;
+
+  select e.id,e.week_number,e.event_type,e.city,e.hill_name,e.k_point,
+    e.host_country,e.scheduled_at,e.status,r.round_number as waiting_round
+  into v_event
+  from public.competition_events e
+  left join public.competition_rounds r on r.event_id=e.id and r.status='scheduled'
+  where e.status='live'
+  order by e.scheduled_at limit 1;
+
+  if found then
+    return jsonb_build_object('state','between_rounds','server_now',clock_timestamp(),
+      'event',jsonb_build_object('id',v_event.id,'week_number',v_event.week_number,
+        'event_type',v_event.event_type,'city',v_event.city,'hill_name',v_event.hill_name,
+        'k_point',v_event.k_point,'host_country',v_event.host_country,'scheduled_at',v_event.scheduled_at),
+      'round',jsonb_build_object('round_number',v_event.waiting_round));
+  end if;
+
+  select e.id,e.week_number,e.event_type,e.city,e.hill_name,e.k_point,
+    e.host_country,e.scheduled_at,e.status
+  into v_event
+  from public.competition_events e
+  join public.competition_seasons s on s.id=e.season_id
+  where s.status in ('setup','running') and e.status='scheduled'
+  order by e.scheduled_at nulls last,e.week_number,
+    case e.event_type when 'qualification' then 1 when 'saturday' then 2 else 3 end
+  limit 1;
+
+  if found then
+    return jsonb_build_object('state','waiting','server_now',clock_timestamp(),
+      'event',jsonb_build_object('id',v_event.id,'week_number',v_event.week_number,
+        'event_type',v_event.event_type,'city',v_event.city,'hill_name',v_event.hill_name,
+        'k_point',v_event.k_point,'host_country',v_event.host_country,'scheduled_at',v_event.scheduled_at));
+  end if;
+
+  return jsonb_build_object('state','idle','server_now',clock_timestamp());
+end;
+$function$
+;
+
+revoke all on function public.get_live_broadcast_state() from public;
+grant execute on function public.get_live_broadcast_state() to anon,authenticated,service_role;
+
 -- Keep the three named Polish prototype bots in the roster when players join.
 do $backfill$
 declare v_player record; v_season_id uuid; v_roster_id bigint;
