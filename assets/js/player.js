@@ -65,6 +65,16 @@ function updateProfileTable(player) {
   setText("#player-skill-takeoff", getSkillLevel(player.skill_takeoff));
   setText("#player-skill-landing", getSkillLevel(player.skill_landing));
 
+  const formLabels = { high: "Wysoka", medium: "Średnia", low: "Niska" };
+  setText("#player-form", formLabels[player.form_level] || "Średnia");
+
+  const moraleLabels = {
+    7: "Wzorowe", 6: "Bardzo dobre", 5: "Dobre", 4: "Przeciętne",
+    3: "Złe", 2: "Bardzo złe", 1: "Tragiczne"
+  };
+  const morale = Number(player.morale ?? 5);
+  setText("#player-morale", moraleLabels[Math.round(morale)] || "Dobre");
+
   const gearSelectors = {
     helmet: ".gear-head img[alt=\"Kask\"]",
     goggles: ".gear-head img[alt=\"Gogle\"]",
@@ -109,7 +119,7 @@ async function initProfile() {
 
   const { data: player, error } = await supabase
     .from("players")
-    .select("id, first_name, last_name, age, nationality, skill_technique, skill_takeoff, skill_landing, skill_condition, balance, gear_helmet_level, gear_goggles_level, gear_suit_level, gear_pants_level, gear_skis_level")
+    .select("id, first_name, last_name, age, nationality, skill_technique, skill_takeoff, skill_landing, skill_condition, balance, morale, form_level, gear_helmet_level, gear_goggles_level, gear_suit_level, gear_pants_level, gear_skis_level")
     .eq("user_id", session.user.id)
     .single();
 
