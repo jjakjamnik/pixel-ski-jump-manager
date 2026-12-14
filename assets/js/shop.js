@@ -9,7 +9,7 @@ const content = header?.nextElementSibling?.classList.contains("ZAWARTOSC")
   : null;
 
 const formatMoney = (amount) =>
-  `${new Intl.NumberFormat("pl-PL").format(Number(amount) || 0)}$`;
+  `${new Intl.NumberFormat("pl-PL").format(Number(amount) || 0)} zł`;
 
 function createPanel() {
   const panel = document.createElement("section");
