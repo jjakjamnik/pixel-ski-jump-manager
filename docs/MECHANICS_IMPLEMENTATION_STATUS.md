@@ -169,3 +169,12 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - Funkcja symulacji jest zamknięta przed bezpośrednim wywołaniem przez `anon` i `authenticated`; nie jest jeszcze podpięta do automatycznego harmonogramu ani interfejsu LIVE.
 
 - Dodatkowy test całego weekendu w transakcji: 72 skoki kwalifikacyjne, 50 sobotnich I serii, 30 sobotnich II serii, 50 niedzielnych I serii i 30 niedzielnych II serii — łącznie 232 skoki, 3 zakończone wydarzenia i 5 zakończonych serii. Rozliczenie przyznało testowo 1436 punktów PŚ. Po ROLLBACK baza wróciła do 0 wydarzeń/wyników i 0 punktów sezonowych.
+
+
+### Boty — automatyczny rozwój (14.12.2026)
+- Dodano cztery liczniki treningowe botów, odpowiadające technice, odbiciu, lądowaniu i kondycji. Liczniki startowe zostały dopasowane do najbliższego poziomu tabeli 70 treningów.
+- Funkcja `process_weekly_bot_training(date)` wybiera losowo jedną z umiejętności, która może jeszcze wzrosnąć, i nalicza przyrost według tej samej tabeli treningowej oraz efektywności wieku co u graczy.
+- Rozwój respektuje ograniczenie maksymalnej umiejętności zależne od wieku. Trenują wyłącznie boty nadal obecne w rosterze aktywnego sezonu.
+- Dodano cron `pixel-ski-weekly-bot-training`, który uruchamia funkcję w środy od 03:00 czasu `Europe/Warsaw`; idempotencja po dacie zapobiega wielokrotnemu treningowi w tym samym tygodniu.
+- Sezon 1 pozostaje w statusie `setup`, więc boty nie zaczęły jeszcze rozwijać się w realnych danych.
+- Test transakcyjny: 72 boty otrzymały po jednym losowym treningu, drugi przebieg tego samego dnia zwrócił 0; żaden bot nie przekroczył limitu wieku. Test zakończono ROLLBACK — wszystkie wartości produkcyjne pozostały bez zmian.
