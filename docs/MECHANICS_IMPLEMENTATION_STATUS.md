@@ -142,3 +142,14 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - Wszystkie nowe tabele mają RLS; role `anon` i `authenticated` nie mają bezpośredniego INSERT/UPDATE/SELECT.
 - Na razie nie utworzono wydarzeń kalendarzowych ani wyników. Sezon 1 pozostaje w statusie `setup`; nie wystartował żaden konkurs.
 - Weryfikacja schematu: 72 boty, 72 sloty rosteru, 0 wydarzeń, 0 startów, 0 serii i 0 wyników; wszystkie cztery nowe tabele mają RLS.
+
+
+### Mechanika 8/9 — obsługa przebiegu konkursu po stronie bazy (14.12.2026)
+- Dodano wewnętrzną funkcję `prepare_competition_event(uuid)`: kwalifikacje otrzymują 72 sloty, a konkurs sobotni/niedzielny kopiuje zawodników z zakończonych kwalifikacji.
+- Dodano wewnętrzną funkcję `advance_competition_round(uuid)`: zapisuje miejsca, obsługuje awans wszystkich remisujących na granicy 50/30, tworzy II serię konkursu i kończy wydarzenie.
+- W finale zapisuje punkty PŚ i nagrody wyłącznie dla miejsc 1–30; 31. miejsce otrzymuje 0 punktów i 0$.
+- Punkty i nagrody są liczone według tabeli z mechaniki; saldo gracza nie jest jeszcze wypłacane na bieżąco — rozliczenie ma nastąpić podczas tygodniowego update'u.
+- Funkcje pomocnicze SQL przechowują tabelę punktów PŚ i nagród. Funkcje sterujące nie są dostępne bezpośrednio dla `anon` ani `authenticated`; będą uruchamiane przez zaufany scheduler/backend.
+- Test transakcyjny całego fragmentu: 72 startujących w kwalifikacjach, remis na 50. miejscu dał 52 awanse; remis na 30. miejscu I serii dał 31 zawodników w II serii; w finale 30. miejsce dostało 1 pkt, 31. miejsce 0 pkt. Suma punktów PŚ w teście wyniosła 718.
+- Test wykonano w transakcji zakończonej `ROLLBACK`: po teście 0 wydarzeń, 0 startów, 0 serii, 0 wyników i 0 punktów w sezonie — baza pozostała czysta.
+- Advisor bezpieczeństwa nie wykazał nowych funkcji konkursowych dostępnych dla użytkowników. Zgłoszenia RLS bez polityk dotyczą nowych tabel celowo zamkniętych przez brak grantów; istniejący warning `purchase_gear` i ustawienie ochrony haseł nie były zmieniane.
