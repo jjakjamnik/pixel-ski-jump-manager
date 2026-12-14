@@ -1,8 +1,8 @@
 const OPENING_TEMPLATES = Object.freeze([
-  "{firstName} {lastName}, {age} lat. Reprezentacja: {nationality}.",
-  "Teraz na belce {firstName} {lastName}. Wiek zawodnika: {age} lat, narodowość: {nationality}.",
-  "Przed nami próba {firstName} {lastName}. Zawodnik ma {age} lat, a jego kraj to {nationality}.",
-  "{firstName} {lastName} jest gotowy do skoku. Ma {age} lat i reprezentuje kraj {nationality}."
+  "{firstName} {lastName}, {age} {ageWord}. Reprezentacja: {nationality}.",
+  "Teraz na belce {firstName} {lastName}. Wiek zawodnika: {age} {ageWord}, narodowość: {nationality}.",
+  "Przed nami próba {firstName} {lastName}. Zawodnik ma {age} {ageWord}, a jego kraj to {nationality}.",
+  "{firstName} {lastName} jest gotowy do skoku. Ma {age} {ageWord} i reprezentuje kraj {nationality}."
 ]);
 
 const PODIUM_TEMPLATES = Object.freeze([
@@ -47,6 +47,13 @@ function requiredText(value, fallback) {
   return text || fallback;
 }
 
+function ageWord(count) {
+  if (count === 1) return "rok";
+  const lastTwo = count % 100;
+  const last = count % 10;
+  return last >= 2 && last <= 4 && !(lastTwo >= 12 && lastTwo <= 14) ? "lata" : "lat";
+}
+
 function pluralWins(count) {
   if (count === 1) return "zwycięstwo";
   const lastTwo = count % 100;
@@ -64,6 +71,7 @@ export function generateLiveCommentary(context = {}, options = {}) {
   const lastName = requiredText(context.lastName ?? context.last_name, "");
   const ageValue = Number(context.age);
   const age = Number.isInteger(ageValue) && ageValue > 0 ? ageValue : "—";
+  const ageWordValue = Number.isInteger(ageValue) && ageValue > 0 ? ageWord(ageValue) : "lat";
   const nationality = requiredText(context.nationality, "nieznany kraj");
   const distance = numericText(context.distance ?? context.distance_m);
   const points = numericText(context.totalPoints ?? context.total_points);
@@ -88,6 +96,7 @@ export function generateLiveCommentary(context = {}, options = {}) {
     opening.replaceAll("{firstName}", firstName)
       .replaceAll("{lastName}", lastName)
       .replaceAll("{age}", String(age))
+      .replaceAll("{ageWord}", ageWordValue)
       .replaceAll("{nationality}", nationality)
       .replace(/\s+,/g, ",")
       .replace(/\s+\./g, ".")
