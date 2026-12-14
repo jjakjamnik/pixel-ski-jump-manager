@@ -1,3 +1,4 @@
+import { flagImage } from "./flag-assets.js";
 import { supabase } from "./supabase-client.js";
 import { calculateGearBonus, GEAR_ITEMS, gearImagePath } from "./gear.js";
 
@@ -30,15 +31,7 @@ function getSkillLevel(value) {
   return name;
 }
 
-const nationalityFlags = {
-  "Austria": "🇦🇹", "Bułgaria": "🇧🇬", "Czechy": "🇨🇿",
-  "Estonia": "🇪🇪", "Finlandia": "🇫🇮", "Francja": "🇫🇷",
-  "Japonia": "🇯🇵", "Kanada": "🇨🇦", "Kazachstan": "🇰🇿",
-  "Korea Południowa": "🇰🇷", "Niemcy": "🇩🇪", "Norwegia": "🇳🇴",
-  "Polska": "🇵🇱", "Rumunia": "🇷🇴", "Rosja": "🇷🇺",
-  "Słowenia": "🇸🇮", "Szwajcaria": "🇨🇭", "Turcja": "🇹🇷",
-  "Ukraina": "🇺🇦", "USA": "🇺🇸", "Włochy": "🇮🇹"
-};
+
 
 function updateProfileTable(player, inventory = []) {
   const setText = (selector, value) => {
@@ -69,8 +62,10 @@ function updateProfileTable(player, inventory = []) {
   const nationalityCell = document.querySelector("#player-nationality");
   if (nationalityCell) {
     const country = String(player.nationality || "").trim();
-    const flag = nationalityFlags[country] || "";
-    nationalityCell.textContent = flag ? `${flag} ${country}` : country || "—";
+    nationalityCell.replaceChildren();
+    const flag = flagImage(country, "nationality-flag player-identity-flag");
+    if (flag) nationalityCell.append(flag);
+    nationalityCell.append(document.createTextNode(country || "—"));
     nationalityCell.setAttribute("aria-label", country || "Brak narodowości");
   }
 

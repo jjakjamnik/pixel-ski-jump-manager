@@ -1,0 +1,55 @@
+/* PIXEL SKI JUMP MANAGER — wspólny system wizualny v1 */
+:root{
+ --ps-navy:#071b30;--ps-deep:#0b2945;--ps-blue:#174e78;--ps-mid:#2b6f9d;
+ --ps-ice:#dce7ef;--ps-silver:#b9c7d1;--ps-paper:#eef2f4;--ps-ink:#142638;
+ --ps-gold:#e5b83f;--ps-gold-bright:#ffd66b;--ps-line:#8298a8;--ps-white:#fff;
+ --ps-shadow:0 10px 28px rgba(5,22,39,.18);--ps-radius:4px;
+}
+*{box-sizing:border-box}
+html{background:#aebdca}
+body{background:radial-gradient(ellipse at 50% 0,#e7edf2 0,#c6d1da 52%,#aebdca 100%)!important;color:var(--ps-ink)!important}
+#top{border:1px solid #536d81!important;box-shadow:var(--ps-shadow)!important}
+#BODY{background:#f1f5f7!important}
+#LOGO{background:linear-gradient(115deg,#102f4c 0%,#071b30 62%,#174b70 100%)!important;border-bottom:3px solid var(--ps-gold)!important}
+#LINKI{background:linear-gradient(#edf2f5,#cbd6de)!important;border-bottom:1px solid #91a5b3!important}
+#MENU{background:linear-gradient(180deg,#dce6ec,#c5d2dc)!important}
+#MENU .MENU{border:1px solid #91a5b3!important;border-radius:3px!important;box-shadow:0 3px 8px #0b29451a!important}
+#MENU .NAGLOWEK{background:linear-gradient(100deg,#174d75,#08243f)!important;border-bottom:2px solid var(--ps-gold)!important;color:#fff!important}
+#MENU .ZAWARTOSC{background:linear-gradient(#f4f7f9,#e7edf1)!important}
+#MENU .ZAWARTOSC a[aria-current=page],#MENU .ZAWARTOSC a.is-active-page{background:#d4e2eb!important;border-left:3px solid var(--ps-gold)!important;color:#092b49!important;padding-left:5px!important}
+#BODY>#TRESC,#TRESC #TRESC{background:#f2f6f8!important}
+#TRESC .NAGLOWEK{background:linear-gradient(90deg,#0b2d4b,#1a557f 70%,#0b2d4b)!important;border-bottom:2px solid var(--ps-gold)!important}
+#TRESC .ZAWARTOSC{background:linear-gradient(180deg,#fbfcfd,#e9eff3)!important}
+#TRESC .ZAWARTOSC h2{background:linear-gradient(90deg,#174d75,#0a2b49)!important;border-left-color:var(--ps-gold)!important}
+#STOPKA{background:#071b30!important;border-top:3px solid var(--ps-gold)!important;color:#b6c8d4!important}
+#TRESC .ZAWARTOSC table:not(.live-judges) th{border-bottom-color:var(--ps-gold)!important}
+#TRESC .ZAWARTOSC table:not(.live-judges) tbody tr:hover td{background:#fff5d8!important}
+button,a,input,select{accent-color:var(--ps-blue)}
+:focus-visible{outline:2px solid var(--ps-gold)!important;outline-offset:2px}
+.nationality-flag{display:inline-block!important;width:24px!important;height:16px!important;min-width:24px;object-fit:cover!important;object-position:center;vertical-align:-3px!important;margin:0 6px 0 0!important;border:1px solid #718696!important;border-radius:1px!important;box-shadow:0 1px 2px #071b3040!important}
+.country-flag,.flag-icon{width:24px;height:16px;object-fit:cover;vertical-align:middle;border:1px solid #718696;box-shadow:0 1px 2px #071b3040}
+.player-identity-flag{width:30px;height:20px;vertical-align:-4px}
+.broadcast-shell{max-width:1440px!important;margin:0 auto!important;border:1px solid #536d81!important;box-shadow:var(--ps-shadow)!important}
+.broadcast-masthead{border-bottom:3px solid var(--ps-gold)!important}
+.psjm-broadcast-grid{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:stretch;background:#eef3f6}
+.psjm-broadcast-sidebar{padding:16px 10px 20px 14px;background:linear-gradient(180deg,#dce6ec,#c5d2dc);border-right:1px solid #91a5b3}
+.psjm-broadcast-sidebar .MENU{margin:0 0 12px;border:1px solid #91a5b3;background:#edf2f5;box-shadow:0 3px 8px #0b29451a}
+.psjm-broadcast-sidebar .NAGLOWEK{padding:9px 11px;background:linear-gradient(100deg,#174d75,#08243f);border-bottom:2px solid var(--ps-gold);color:white;font-size:11px;font-weight:900;letter-spacing:1px}
+.psjm-broadcast-sidebar ul{list-style:none;margin:0;padding:5px 7px 8px}
+.psjm-broadcast-sidebar a{display:block;padding:7px 8px;border-bottom:1px solid #d5dde2;color:#24445d;text-decoration:none;font-size:11px;font-weight:700}
+.psjm-broadcast-sidebar a:hover,.psjm-broadcast-sidebar a[aria-current=page]{background:#dce8f0;color:#092b49;border-left:3px solid var(--ps-gold);padding-left:5px}
+.psjm-broadcast-content{min-width:0}
+.psjm-broadcast-content .broadcast-nav{position:relative}
+@media(max-width:760px){
+ body{padding:10px 7px 20px!important}
+ #BODY{grid-template-columns:1fr!important;grid-template-areas:"brand" "nav" "side" "content" "foot"!important}
+ #MENU{border-right:0!important;border-bottom:1px solid #9aabb7!important;padding:10px!important}
+ #MENU .MENU{margin-bottom:8px!important}
+ .psjm-broadcast-grid{grid-template-columns:1fr}
+ .psjm-broadcast-sidebar{padding:10px;border-right:0;border-bottom:1px solid #91a5b3}
+ .psjm-broadcast-sidebar .MENU{margin-bottom:7px}
+}
+
+#LINKI .psjm-clock{margin-left:auto!important;padding:8px 14px!important;color:#163650;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:1px}
+#LINKI ul{width:100%!important}
+@media(max-width:600px){#LINKI .psjm-clock{margin-left:0!important;padding:8px 12px!important}}

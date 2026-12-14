@@ -1,4 +1,5 @@
 import { supabase } from "./supabase-client.js";
+import { flagImage } from "./flag-assets.js";
 import { generateLiveCommentarySegment } from "./live-commentary.mjs";
 
 const byId = (id) => document.getElementById(id);
@@ -50,31 +51,13 @@ let playerTurnEventId = null;
 let playerTurnStartNumber = null;
 let playerTurnLookupInProgress = false;
 
-const flagPaths = {
-  "Austria":"../assets/source/flags/AUT.png","Bułgaria":"../assets/source/flags/BUL.png","Estonia":"../assets/source/flags/EST.png","Korea Południowa":"../assets/source/flags/KOR.png","Rosja":"../assets/source/flags/RUS.png","Turcja":"../assets/source/flags/TUR.png","Ukraina":"../assets/source/flags/UKR.png","Czechy":"../assets/source/flags/CZE.png",
-  "Finlandia":"../assets/source/flags/FIN.png","Francja":"../assets/source/flags/FRA.png",
-  "Japonia":"../assets/images/flags/JPN.svg","Kanada":"../assets/source/flags/CAN.png",
-  "Niemcy":"../assets/images/flags/GER.svg","Norwegia":"../assets/source/flags/NOR.png",
-  "Polska":"../assets/source/flags/POL.png","Rumunia":"../assets/source/flags/ROM.png",
-  "Słowenia":"../assets/images/flags/SLO.svg","Szwajcaria":"../assets/source/flags/SUI.png",
-  "Szwecja":"../assets/images/flags/SWE.svg","USA":"../assets/source/flags/USA.png",
-  "Włochy":"../assets/source/flags/ITA.png"
-};
+
 
 function addFlag(container, nationality) {
   if (!container) return;
   container.replaceChildren();
-  const src = flagPaths[nationality];
-  if (src) {
-    const flag = document.createElement("img");
-    flag.className = "nationality-flag";
-    flag.src = src;
-    flag.alt = "Flaga: " + nationality;
-    flag.width = 24;
-    flag.height = 16;
-    flag.loading = "lazy";
-    container.append(flag);
-  }
+  const flag = flagImage(nationality);
+  if (flag) container.append(flag);
   container.append(document.createTextNode(nationality || "—"));
 }
 

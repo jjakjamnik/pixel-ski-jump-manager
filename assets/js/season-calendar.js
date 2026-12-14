@@ -1,3 +1,4 @@
+import { flagImage } from "./flag-assets.js";
 const byId=id=>document.getElementById(id);
 const events=[
 ["25.12.2026","Liberec","Czechy","Kwalifikacje"],
@@ -32,8 +33,9 @@ const events=[
 ["14.03.2027","Planica","Słowenia","Loty narciarskie · I konkurs"],
 ["15.03.2027","Planica","Słowenia","Loty narciarskie · II konkurs"]
 ];
-const flags={"Czechy":"🇨🇿","Polska":"🇵🇱","Niemcy":"🇩🇪","Austria":"🇦🇹","Francja":"🇫🇷","Japonia":"🇯🇵","Włochy":"🇮🇹","Rosja":"🇷🇺","USA":"🇺🇸","Norwegia":"🇳🇴","Finlandia":"🇫🇮","Słowenia":"🇸🇮"};
-function cell(row,value){const td=document.createElement("td");td.textContent=value;row.append(td);}
+
+function cell(row,value){const td=document.createElement("td");if(value instanceof Node)td.append(value);else td.textContent=value;row.append(td);}
+function countryLabel(country){const span=document.createElement("span");const flag=flagImage(country);if(flag)span.append(flag);span.append(document.createTextNode(country||"—"));return span;}
 function renderCalendar(){
  const body=byId("season-calendar-body");if(!body)return;
  body.replaceChildren();
@@ -41,7 +43,7 @@ function renderCalendar(){
   const row=document.createElement("tr");
   if(index===0)row.classList.add("calendar-season-opening");
   if(event[1]==="Planica")row.classList.add("calendar-season-finale");
-  cell(row,event[0]);cell(row,event[1]);cell(row,(flags[event[2]]||"🏳️")+" "+event[2]);cell(row,event[3]);
+  cell(row,event[0]);cell(row,event[1]);cell(row,countryLabel(event[2]));cell(row,event[3]);
   body.append(row);
  });
  const meta=byId("calendar-season-meta");
