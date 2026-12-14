@@ -49,6 +49,34 @@ let playerTurnEventId = null;
 let playerTurnStartNumber = null;
 let playerTurnLookupInProgress = false;
 
+const flagPaths = {
+  "Austria":"../assets/source/flags/AUT.png","Czechy":"../assets/source/flags/CZE.png",
+  "Finlandia":"../assets/source/flags/FIN.png","Francja":"../assets/source/flags/FRA.png",
+  "Japonia":"../assets/images/flags/JPN.svg","Kanada":"../assets/source/flags/CAN.png",
+  "Niemcy":"../assets/images/flags/GER.svg","Norwegia":"../assets/source/flags/NOR.png",
+  "Polska":"../assets/source/flags/POL.png","Rumunia":"../assets/source/flags/ROM.png",
+  "Słowenia":"../assets/images/flags/SLO.svg","Szwajcaria":"../assets/source/flags/SUI.png",
+  "Szwecja":"../assets/images/flags/SWE.svg","USA":"../assets/source/flags/USA.png",
+  "Włochy":"../assets/source/flags/ITA.png"
+};
+
+function addFlag(container, nationality) {
+  if (!container) return;
+  container.replaceChildren();
+  const src = flagPaths[nationality];
+  if (src) {
+    const flag = document.createElement("img");
+    flag.className = "nationality-flag";
+    flag.src = src;
+    flag.alt = "Flaga: " + nationality;
+    flag.width = 24;
+    flag.height = 16;
+    flag.loading = "lazy";
+    container.append(flag);
+  }
+  container.append(document.createTextNode(nationality || "—"));
+}
+
 function setText(element, value, fallback = "—") {
   if (element) element.textContent = value == null || value === "" ? fallback : String(value);
 }
@@ -180,9 +208,28 @@ function renderLeaderboard(rows) {
   }
   for (const result of rows) {
     const row = document.createElement('tr');
-    if (highlightedStartNumber != null && Number(highlightedStartNumber) === Number(result.start_number)) row.classList.add('is-current');
-    const values = [String(result.place) + '.', result.start_number, [result.first_name, result.last_name].filter(Boolean).join(' '), result.nationality || '—', result.distance_m == null ? '—' : `${formatNumber(result.distance_m)} m`, `${formatNumber(result.total_points)} pkt`];
+    const startNumber = Number(result.start_number);
+    if (highlightedStartNumber != null && Number(highlightedStartNumber) === startNumber) row.classList.add('is-current');
+    if (playerTurnStartNumber != null && playerTurnStartNumber === startNumber) row.classList.add('is-player');
+    const values = [String(result.place) + '.', result.start_number];
     for (const value of values) {
+      const cell = document.createElement('td');
+      cell.textContent = String(value);
+      row.append(cell);
+    }
+    const nameCell = document.createElement('td');
+    nameCell.textContent = [result.first_name, result.last_name].filter(Boolean).join(' ');
+    if (playerTurnStartNumber === startNumber) {
+      const marker = document.createElement('span');
+      marker.className = 'player-row-marker';
+      marker.textContent = 'TY';
+      nameCell.append(marker);
+    }
+    row.append(nameCell);
+    const countryCell = document.createElement('td');
+    addFlag(countryCell, result.nationality);
+    row.append(countryCell);
+    for (const value of [result.distance_m == null ? '—' : `${formatNumber(result.distance_m)} m`, `${formatNumber(result.total_points)} pkt`]) {
       const cell = document.createElement('td');
       cell.textContent = String(value);
       row.append(cell);
@@ -240,7 +287,7 @@ function renderStatus(state) {
   show(elements.card, true);
   show(elements.progress, true);
   setLiveStatus("LIVE", true);
-  setText(elements.roundMeta, `Seria ${state.round.round_number} · Skoczek ${state.round.jump_number} z ${state.round.participants}`);\n  setText(byId("live-round-label"), `SERIA ${state.round.round_number} · LIVE`);
+  setText(elements.roundMeta, `Seria ${state.round.round_number} · Skoczek ${state.round.jump_number} z ${state.round.participants}`);\n  setText(byId("live-round-label"), `TERAZ SKACZE · SERIA ${state.round.round_number}`);
 
   const current = state.current;
   const key = `${state.round.id}:${state.round.jump_number}`;
@@ -248,7 +295,7 @@ function renderStatus(state) {
   if (newJump) { resetJumpFields(); commentaryKey = key; highlightedStartNumber = null; }
   setText(elements.startNumber, current.start_number);
   setText(elements.athleteName, [current.first_name, current.last_name].filter(Boolean).join(" "));
-  setText(elements.nationality, current.nationality || "—");
+  addFlag(elements.nationality, current.nationality);
 
   setText(elements.wind, current.wind_ms == null ? "—" : `${formatNumber(current.wind_ms, 1, true)} m/s`);
   setText(elements.windPoints, current.wind_points == null ? "—" : `${formatNumber(current.wind_points)} pkt`);
