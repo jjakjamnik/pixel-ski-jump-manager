@@ -40,3 +40,71 @@ Uruchomienie testów w środowisku Node.js:
 node --test tests/competition-rules.test.mjs
 ```
 
+
+
+## Potwierdzone decyzje projektowe — 14.12.2026
+
+Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wcześniejszych propozycji roboczych.
+
+### Mechanika 6 — forma
+- Analizuje się 5 ostatnich konkursów.
+- Nowy zawodnik zaczyna ze średnią formą.
+- Poziom formy aktualizuje się raz w tygodniu, po całym weekendzie.
+- Tendencja jest oparta na serii kolejnych wyników: liczy się konsekwentna poprawa albo pogorszenie.
+- Szczegółowa reguła przejścia między poziomami wymaga implementacji i testów; nie dopisywać progów bez podstawy.
+
+### Mechanika 7 — morale
+- Nowy zawodnik zaczyna z morale 5,00 (Dobre).
+- Morale jest ograniczone do przedziału 1,00–7,00.
+- Zdarzenia morale w jednym weekendzie nie sumują się; stosuje się wyłącznie najwyższy bonus/karę wynikającą z wydarzeń weekendu.
+
+### Mechanika 8 — zawodnicy i Puchar Świata
+- Każdy konkurs ma pulę 72 uczestników, uzupełnianą botami.
+- Boty są generowane losowo, ale logicznie względem wieku; młody zawodnik nie może otrzymać maksymalnych umiejętności.
+- Boty rozwijają się automatycznie i symulacyjnie; wzrost umiejętności jest losowy, z ograniczeniami wieku.
+- Nowy gracz zastępuje losowego bota. Umiejętności gracza są generowane niezależnie od umiejętności zastępowanego bota.
+- Jeżeli gracz dołącza w trakcie sezonu, przejmuje miejsce zastępowanego bota w klasyfikacji generalnej, ale nie jego umiejętności.
+- Remisy na granicy awansu oznaczają awans wszystkich zawodników ex aequo. W konkursie po drugiej serii zawodnicy poza miejscem 30 nie otrzymują punktów PŚ.
+
+### Mechanika 9 — punktacja
+- Bazowa nota sędziowska wynosi 17,0.
+- Punkty za odległość, wiatr i belkę są osobnymi składnikami wyniku; sędziowie oceniają technikę i lądowanie.
+- W ocenie sędziowskiej technika i lądowanie mają równą wagę (50% / 50%).
+- Upadek odejmuje 7,0 punktów od noty każdego z pięciu sędziów.
+- Belka pozostaje początkowo stała; rekompensata belki jest planowana na późniejszy etap.
+- Wiatr pozostaje w zakresie od -2,0 do +2,0 m/s, z krokiem 0,1 m/s. Między kolejnymi skoczkami może zmienić się maksymalnie o 0,4 m/s w dowolną stronę.
+
+### Mechanika 10 — komentator LIVE
+- Komentarz łączy gotowe wypowiedzi i dynamiczne szablony.
+- Szablony mogą wykorzystywać imię, nazwisko, wiek, narodowość, wiatr, ostatni wynik oraz historyczne osiągnięcia zawodnika (np. wcześniejszy triumf w Pucharze Świata).
+- Powstanie rozbudowana baza komentarzy.
+
+### Mechanika 11 — ekonomia i Fan Club
+- Fan Club zależy głównie od wyników, a także wieku i historycznych sukcesów zawodnika.
+- Fan płaci stałą, jednorazową opłatę za dołączenie.
+- Na koniec sezonu zawodnik otrzymuje dodatkową wypłatę zależną od liczby członków Fan Clubu.
+- Nagrody konkursowe są wypłacane podczas cotygodniowego update'u.
+
+### Mechanika 13 — zdarzenia losowe
+- Kontuzja automatycznie wyklucza zawodnika z zawodów na wskazaną liczbę weekendów.
+- Po upływie okresu kontuzji zawodnik wraca automatycznie do pełnej dyspozycji.
+- Sponsorzy są fikcyjni, będą mieli własne nazwy i zostaną umieszczeni w bazie.
+- Sponsor pojawia się losowo, średnio raz na dwa sezony.
+
+### Mechaniki 14–15 — kalendarz i wiek
+- Powstaje nowy kalendarz 20-tygodniowego sezonu.
+- Nowy kalendarz ruszy od nowego sezonu.
+- W przerwie międzysezonowej wiek zwiększa się wszystkim zawodnikom jednocześnie o rok.
+
+### Kolejność wdrażania
+1. Wspólne modele danych i bezpieczne funkcje backendowe.
+2. Boty i pula 72 zawodników.
+3. Silnik konkursowy, remisy, awanse i klasyfikacja generalna.
+4. Punktacja skoków i testy matematyczne.
+5. Forma i morale po weekendzie.
+6. LIVE i baza komentarzy.
+7. Finanse, Fan Club i sponsorzy.
+8. Kontuzje, kalendarz i przejście między sezonami.
+9. Testy integracyjne całego cyklu sezonu.
+
+Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mechaniki. Status "wdrożono" nadawać dopiero po podłączeniu do przepływu gry i testach.
