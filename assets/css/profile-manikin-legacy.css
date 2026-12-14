@@ -7,7 +7,7 @@
   align-items: stretch;
   width: 100%;
   max-width: 330px;
-  min-height: 470px;
+  min-height: 590px;
   height: auto;
   margin: 0 auto;
   padding: 10px;
@@ -67,9 +67,9 @@
 .skier-skis img { max-width: 100%; max-height: 100%; transform: scaleX(1.5) scaleY(1.8); transform-origin: center; z-index: 1; }
 @media (max-width: 700px) {
   .profile-skier-layout { grid-template-columns: minmax(150px, 210px) minmax(0, 1fr); gap: 8px; }
-  .skier-figure { min-height: 430px; max-width: 300px; padding: 7px; }
+  .skier-figure { min-height: 560px; max-width: 300px; padding: 7px; }
 }
 @media (max-width: 440px) {
   .profile-skier-layout { grid-template-columns: 1fr; }
-  .skier-figure { min-height: 440px; max-width: 290px; }
+  .skier-figure { min-height: 570px; max-width: 290px; }
 }
