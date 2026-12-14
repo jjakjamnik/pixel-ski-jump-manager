@@ -163,7 +163,7 @@ test("komentator LIVE wstawia dane zawodnika, wiatr, wynik i historię", () => {
   assert.match(commentary, /134.5 m/);
   assert.match(commentary, /278.6 punktów/);
   assert.match(commentary, /2\. miejsce/);
-  assert.match(commentary, /3 zwycięstw w Pucharze Świata/);
+  assert.match(commentary, /3 zwycięstwa w Pucharze Świata/);
   assert.match(commentary, /7\. miejsce/);
   assert.equal(LIVE_COMMENTARY_TEMPLATE_COUNTS.opening, 4);
 });
@@ -173,4 +173,12 @@ test("komentator LIVE ma bezpieczne wartości zastępcze i waliduje generator lo
   assert.ok(!commentary.includes("undefined"));
   assert.ok(!commentary.includes("NaN"));
   assert.throws(() => generateLiveCommentary({}, { rng: () => 1 }), RangeError);
+});
+
+
+test("komentator poprawnie odmienia liczbę zwycięstw", () => {
+  const two = generateLiveCommentary({ worldCupWins: 2 }, { rng: () => 0 });
+  const twelve = generateLiveCommentary({ worldCupWins: 12 }, { rng: () => 0 });
+  assert.ok(two.includes("2 zwycięstwa"));
+  assert.ok(twelve.includes("12 zwycięstw"));
 });
