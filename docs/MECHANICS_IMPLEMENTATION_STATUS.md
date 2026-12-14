@@ -153,3 +153,6 @@ Nie traktować samego dodania stałych/konfiguracji jako pełnego wdrożenia mec
 - Test transakcyjny całego fragmentu: 72 startujących w kwalifikacjach, remis na 50. miejscu dał 52 awanse; remis na 30. miejscu I serii dał 31 zawodników w II serii; w finale 30. miejsce dostało 1 pkt, 31. miejsce 0 pkt. Suma punktów PŚ w teście wyniosła 718.
 - Test wykonano w transakcji zakończonej `ROLLBACK`: po teście 0 wydarzeń, 0 startów, 0 serii, 0 wyników i 0 punktów w sezonie — baza pozostała czysta.
 - Advisor bezpieczeństwa nie wykazał nowych funkcji konkursowych dostępnych dla użytkowników. Zgłoszenia RLS bez polityk dotyczą nowych tabel celowo zamkniętych przez brak grantów; istniejący warning `purchase_gear` i ustawienie ochrony haseł nie były zmieniane.
+
+- Dodano generator przebiegu wiatru dla serii: pierwszy pomiar losuje się w zakresie -2.0 do +2.0 m/s, a między kolejnymi skoczkami zmiana nie przekracza 0.4 m/s; wartości są zaokrąglane do 0.1 m/s.
+- Testy silnika konkursowego po rozszerzeniu: 8/8 zaliczone lokalnie w GitHub Actions (commit `58b179efa89373ed786692fcbca29049417a4a8e`, workflow `success`).
