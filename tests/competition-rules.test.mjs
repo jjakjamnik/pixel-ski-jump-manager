@@ -15,7 +15,9 @@ import {
   SEASON_LENGTH_WEEKS,
   OFFSEASON_LENGTH_WEEKS,
   CAREER_START_AGE,
-  AGE_INCREMENT_PER_SEASON
+  AGE_INCREMENT_PER_SEASON,
+  SEASON_START_DATE,
+  generateSeasonCalendar
 } from "../assets/js/competition-rules.mjs";
 
 test("punkty za odległość używają stawek przypisanych do punktu K", () => {
@@ -91,4 +93,24 @@ test("harmonogram tygodnia, format konkursu i wiek kariery są zgodne ze specyfi
   assert.equal(OFFSEASON_LENGTH_WEEKS, 2);
   assert.equal(CAREER_START_AGE, 16);
   assert.equal(AGE_INCREMENT_PER_SEASON, 1);
+});
+
+
+test("kalendarz sezonu rozpoczyna się 18.12.2026 i obejmuje 20 weekendów", () => {
+  const calendar = generateSeasonCalendar();
+  assert.equal(SEASON_START_DATE, "2026-12-18");
+  assert.equal(calendar.length, 60);
+  assert.deepEqual(calendar.slice(0, 3).map((event) => [event.date, event.eventType]), [
+    ["2026-12-18", "qualification"],
+    ["2026-12-19", "saturday"],
+    ["2026-12-20", "sunday"]
+  ]);
+  assert.deepEqual(calendar.slice(-3).map((event) => [event.date, event.eventType]), [
+    ["2027-04-30", "qualification"],
+    ["2027-05-01", "saturday"],
+    ["2027-05-02", "sunday"]
+  ]);
+  assert.ok(calendar.every((event) => event.startTime === "16:00"));
+  assert.throws(() => generateSeasonCalendar("2026-12-19"), RangeError);
+  assert.throws(() => generateSeasonCalendar("2026-02-30"), RangeError);
 });
