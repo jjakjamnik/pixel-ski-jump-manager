@@ -51,6 +51,7 @@ function updateProfileTable(player) {
   setText("#player-last-name", player.last_name);
   setText("#player-id", String(player.id).padStart(3, "0"));
   setText("#player-age", String(player.age));
+  setText("#player-sponsor", player.active_sponsor?.name || "Brak");
 
   const nationalityCell = document.querySelector("#player-nationality");
   if (nationalityCell) {
@@ -119,7 +120,7 @@ async function initProfile() {
 
   const { data: player, error } = await supabase
     .from("players")
-    .select("id, first_name, last_name, age, nationality, skill_technique, skill_takeoff, skill_landing, skill_condition, balance, morale, form_level, gear_helmet_level, gear_goggles_level, gear_suit_level, gear_pants_level, gear_skis_level")
+    .select("id, first_name, last_name, age, nationality, skill_technique, skill_takeoff, skill_landing, skill_condition, balance, morale, form_level, active_sponsor:sponsors(name), gear_helmet_level, gear_goggles_level, gear_suit_level, gear_pants_level, gear_skis_level")
     .eq("user_id", session.user.id)
     .single();
 
