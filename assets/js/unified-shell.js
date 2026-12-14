@@ -1,5 +1,13 @@
 /* Wspólna nawigacja boczna dla ekranów transmisji i archiwum. */
 (() => {
+ const root=location.pathname.includes("/pages/")?"../":"";
+ const utility=document.querySelector("#LINKI");
+ if(utility){
+  utility.innerHTML=`<ul><li><a href="${root}pages/mailbox.html">WIADOMOŚCI</a></li><li><a href="${root}pages/transmisja.html">TRANSMISJA LIVE</a></li><li class="psjm-clock"><span id="psjm-site-clock"></span></li></ul>`;
+  const clock=utility.querySelector("#psjm-site-clock");
+  const updateClock=()=>{if(clock)clock.textContent=new Date().toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit",second:"2-digit"});};
+  updateClock();setInterval(updateClock,1000);
+ }
  const shell=document.querySelector(".broadcast-shell");
  if(!shell || shell.querySelector(".psjm-broadcast-grid")) return;
  const nav=shell.querySelector(".broadcast-nav");
