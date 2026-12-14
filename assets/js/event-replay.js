@@ -24,16 +24,13 @@ function renderTable(force=false){
   .sort((a,b)=>Number(b.event_total_points??b.total_points??0)-Number(a.event_total_points??a.total_points??0)||a.start_number-b.start_number);
  if(!ranked.length){
   const tr=document.createElement("tr"),td=document.createElement("td");
-  td.colSpan=4;td.textContent="Tabela na żywo — klasyfikacja pojawi się po pierwszym zakończonym skoku w tej serii.";
+  td.colSpan=12;td.textContent="Tabela na żywo — klasyfikacja pojawi się po pierwszym zakończonym skoku w tej serii.";
   tr.append(td);body.append(tr);return;
  }
  ranked.forEach((r,i)=>{
   const tr=document.createElement("tr");
-  const rank=document.createElement("td");rank.className="rank-cell";rank.textContent=String(i+1)+".";
-  const athlete=document.createElement("td");athlete.className="athlete-cell";athlete.textContent=r.first_name+" "+r.last_name+"  "+(flags[r.nationality]||"🏳️");
-  const meter=document.createElement("td");meter.className="meter-cell";meter.textContent=r.distance_m==null?"—":fmt(r.distance_m);
-  const points=document.createElement("td");points.className="points-cell";points.textContent=fmt(r.event_total_points??r.total_points);
-  tr.append(rank,athlete,meter,points);
+  const vals=[i+1,r.start_number,r.first_name+" "+r.last_name,(flags[r.nationality]||"🏳️")+" "+(r.nationality||"—"),r.distance_m==null?"—":fmt(r.distance_m)+" m",r.wind_ms==null?"—":fmt(r.wind_ms)+" m/s",fmt(r.distance_points),fmt(r.wind_points),[r.judge_a,r.judge_b,r.judge_c,r.judge_d,r.judge_e].map(v=>fmt(v)).join(" / "),fmt(r.judge_total),fmt(r.event_total_points??r.total_points),r.fell?"UPADEK":"—"];
+  vals.forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});
   body.append(tr);
  });
 }
@@ -54,7 +51,7 @@ function renderJump(){
  $("replay-seek").value=String(Math.min(state.jumps.length-1,Math.floor(state.time/30)));
  renderTable();
  const rows=$("event-results-body").rows;for(const row of rows)row.classList.remove("is-replay-current");
- const match=[...rows].find(row=>row.cells[1]?.textContent?.includes(j.first_name+" "+j.last_name));if(match)match.classList.add("is-replay-current");
+ const match=[...rows].find(row=>Number(row.cells[1]?.textContent)===Number(j.start_number));if(match)match.classList.add("is-replay-current");
 }
 function tick(now){if(!state.playing)return;const delta=Math.max(0,(now-state.lastFrame)/1000);state.lastFrame=now;state.time=Math.min(duration(),state.time+delta*state.speed);if(state.time>=duration()){state.playing=false;$("replay-play").textContent="▶ ODTWÓRZ PONOWNIE";text("replay-state","ZAKOŃCZONA");}renderJump();}
 function start(){if(!state.jumps.length)return;if(state.time>=duration())state.time=0;state.playing=true;state.lastFrame=performance.now();$("replay-play").textContent="Ⅱ PAUZA";text("replay-state","ODTWARZANIE");}
@@ -70,7 +67,7 @@ async function init(){
  if(!eventId){text("event-results-meta","Brak identyfikatora wydarzenia.");return;}
  const {data,error}=await supabase.rpc("get_public_competition_event_replay",{p_event_id:eventId});
  if(error){text("event-results-meta","Nie udało się pobrać wyników wydarzenia.");console.error(error);return;}
- if(!data?.length){text("event-results-meta","Wyniki będą dostępne po zakończeniu zawodów i zapisaniu wszystkich serii.");$("event-results-body").innerHTML='<tr><td colspan="4">Brak zapisanych wyników.</td></tr>';return;}
+ if(!data?.length){text("event-results-meta","Wyniki będą dostępne po zakończeniu zawodów i zapisaniu wszystkich serii.");$("event-results-body").innerHTML='<tr><td colspan="12">Brak zapisanych wyników.</td></tr>';return;}
  state.jumps=data.map(r=>({...r,start_number:Number(r.start_number),round_number:Number(r.round_number)}));
  const {data:calendar}=await supabase.rpc("get_public_season_calendar",{p_season_number:null});
  const event=calendar?.find(item=>item.event_id===eventId);
