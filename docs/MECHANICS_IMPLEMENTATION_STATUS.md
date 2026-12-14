@@ -16,7 +16,7 @@ Backup przed tym etapem: `backup/przed-wdrozeniem-pozostalych-mechanik-2026-12-1
 | 7. Morale | Wdrożone: start 5,00, tygodniowe rozliczenie po weekendzie, historia zmian i blokada podwójnego naliczenia. |
 | 8. Weekend / Puchar Świata | Dodano stałe formatu 72 uczestników, 50 kwalifikujących się i 30 w II serii; brak backendu konkursowego i wspólnego zestawu botów/graczy. |
 | 9. Punktacja | Dodano jawne reguły punktów za odległość, wiatr oraz punkty i nagrody za miejsca 1–30. Ocena sędziowska i pełna suma skoku wymagają doprecyzowania. |
-| 10. LIVE | Dodano oś czasu ujawniania informacji w 60-sekundowym skoku; brak podpiętej transmisji do rzeczywistych skoków. |
+| 10. LIVE | Oś czasu 60-sekundowego skoku oraz silnik dynamicznych komentarzy w języku polskim; pozostaje podpięcie do transmisji rzeczywistych wyników. |
 | 11. Finanse | Nagrody konkursowe wypłacane automatycznie w poniedziałkowym update; historia transakcji i ochrona przed duplikatami. Fan Club i sponsorzy pozostają do wdrożenia. |
 | 12. Sklep | Wdrożony zakup wyposażenia przez kontrolowaną funkcję bazodanową. |
 | 13. Zdarzenia losowe | Dodano konfigurację częstotliwości i skutków; brak losowania, historii i obsługi kontuzji w zawodach/treningu. |
@@ -92,6 +92,14 @@ Poniższe decyzje pochodzą z rund pytań użytkownika i są nadrzędne wobec wc
 - Komentarz łączy gotowe wypowiedzi i dynamiczne szablony.
 - Szablony mogą wykorzystywać imię, nazwisko, wiek, narodowość, wiatr, ostatni wynik oraz historyczne osiągnięcia zawodnika (np. wcześniejszy triumf w Pucharze Świata).
 - Powstanie rozbudowana baza komentarzy.
+
+### Mechanika 10 — baza komentarzy LIVE (14.12.2026)
+- Dodano `assets/js/live-commentary.mjs` z 16 wariantami komentarza: 4 otwarcia oraz po 3 warianty dla podium, TOP 10, TOP 30 i miejsc poza TOP 30.
+- Komentarz wykorzystuje imię, nazwisko, wiek, narodowość, wiatr, odległość, sumę punktów i miejsce po skoku.
+- Opcjonalnie dodaje ostatnie miejsce zawodnika oraz liczbę wcześniejszych zwycięstw Pucharu Świata.
+- Generator przyjmuje wstrzykiwany RNG, dzięki czemu jest testowalny i powtarzalny w testach. Brakujące dane otrzymują bezpieczne wartości zastępcze.
+- Dodano testy danych dynamicznych, wartości zastępczych i polskiej odmiany liczby zwycięstw.
+- Komentarz nie jest jeszcze podłączony do interfejsu LIVE ani do automatycznego odtwarzania 60-sekundowego skoku.
 
 ### Mechanika 11 — ekonomia i Fan Club
 - Fan Club zależy głównie od wyników, a także wieku i historycznych sukcesów zawodnika.
