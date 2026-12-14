@@ -1,5 +1,5 @@
 import { supabase } from "./supabase-client.js";
-import { calculateGearBonus, GEAR_ITEMS } from "./gear.js";
+import { calculateGearBonus, GEAR_ITEMS, gearImagePath } from "./gear.js";
 
 const showError = (text) => {
   const content = document.querySelector("#TRESC .ZAWARTOSC");
@@ -40,7 +40,7 @@ const nationalityFlags = {
   "Ukraina": "🇺🇦", "USA": "🇺🇸", "Włochy": "🇮🇹"
 };
 
-function updateProfileTable(player) {
+function updateProfileTable(player, inventory = []) {
   const setText = (selector, value) => {
     const element = document.querySelector(selector);
     if (element) element.textContent = value ?? "—";
@@ -101,9 +101,27 @@ function updateProfileTable(player) {
     const image = document.querySelector(gearSelectors[item.key]);
     if (!image) continue;
     const level = Number(player[item.field] ?? 0);
+    const equipped = inventory.find((entry) => entry.item_key === item.key && entry.is_equipped);
+    if (equipped) {
+      image.src = gearImagePath(item, equipped.variant);
+      image.classList.add("is-color-gear");
+      image.dataset.gearVariant = String(equipped.variant);
+      image.title = `${item.label} — poziom ${equipped.gear_level}, wariant ${equipped.variant}`;
+      image.setAttribute("aria-label", `${item.label}, poziom ${equipped.gear_level}, wariant ${equipped.variant}`);
+    } else {
+      image.classList.remove("is-color-gear");
+      image.dataset.gearVariant = "0";
+      image.title = `${item.label} — strój podstawowy`;
+      image.setAttribute("aria-label", `${item.label}, strój podstawowy`);
+    }
     image.dataset.gearLevel = String(level);
-    image.title = `${item.label} — poziom ${level}`;
-    image.setAttribute("aria-label", `${item.label}, poziom ${level}`);
+  }
+  const outfitNote = document.querySelector(".skier-default-note");
+  if (outfitNote) {
+    const equippedCount = inventory.filter((entry) => entry.is_equipped).length;
+    outfitNote.textContent = equippedCount
+      ? `Założone elementy: ${equippedCount}/5 · wyposażenie zapisane w profilu`
+      : "Strój podstawowy · poziom 0";
   }
 
   const outfitRating = document.querySelector("#player-gear-rating");
@@ -142,7 +160,14 @@ async function initProfile() {
     return;
   }
 
-  updateProfileTable(player);
+  const { data: inventory, error: inventoryError } = await supabase
+    .from("player_gear_inventory")
+    .select("id,item_key,gear_level,variant,is_equipped")
+    .eq("player_id", player.id);
+  if (inventoryError) {
+    showError("Nie udało się wczytać ekwipunku. Profil pozostał dostępny ze strojem podstawowym.");
+  }
+  updateProfileTable(player, inventory || []);
 
   const logout = document.querySelector("#logout-button");
   logout?.addEventListener("click", async (event) => {
