@@ -666,3 +666,53 @@ a img {
   .profile-gear-item span { font-size: 8px; }
   #TRESC .ZAWARTOSC table.data-table th, #TRESC .ZAWARTOSC table.data-table td { padding: 6px 4px; font-size: 10px; }
 }
+
+
+/* Profil zawodnika — sylwetka z bazowych, szarych grafik sklepu (poziom 0). */
+.player-profile { width:100%; max-width:100%; margin:0 auto 14px; color:#222; text-align:left; }
+.profile-skier-layout { display:grid; grid-template-columns:minmax(190px, 250px) minmax(0,1fr); gap:14px; align-items:start; }
+.skier-figure-panel { min-width:0; padding:10px; border:1px solid #aaa; background:#eee; text-align:center; }
+.skier-figure-panel h2 { margin:-10px -10px 8px; padding:7px; background:#222; color:#fff; font-size:12px; }
+.skier-figure { position:relative; width:100%; max-width:220px; height:292px; margin:0 auto; overflow:hidden; background:linear-gradient(#f7f7f7,#e2e2e2); border:1px solid #ccc; }
+.skier-figure img { display:block; width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
+.skier-head,.skier-suit,.skier-pants,.skier-skis { position:absolute; }
+.skier-helmet { position:absolute; z-index:3; left:31%; top:3%; width:35%; height:17%; }
+.skier-goggles { position:absolute; z-index:4; left:34%; top:12%; width:29%; height:9%; }
+.skier-suit { left:24%; top:20%; width:48%; height:39%; }
+.skier-pants { left:29%; top:58%; width:39%; height:34%; }
+.skier-skis { right:5%; top:21%; width:17%; height:72%; }
+.skier-default-note { margin:8px 0 0; color:#555; font-size:10px; font-weight:bold; }
+.profile-details { min-width:0; display:grid; gap:10px; }
+.profile-details .profile-panel { min-width:0; margin:0; padding:10px; border:1px solid #aaa; background:#f4f4f4; }
+.profile-details .profile-panel h2 { margin:-10px -10px 9px; padding:7px 9px; background:#b4b4b4; color:#222; font-size:12px; }
+.profile-identity-panel { background:linear-gradient(135deg,#242424,#515151) !important; color:#fff; }
+.profile-identity-panel .profile-eyebrow { margin:0 0 5px; color:#ffb34d; font-size:9px; font-weight:bold; letter-spacing:1px; }
+.profile-identity-panel h1 { margin:0; color:#fff; font-size:20px; line-height:1.2; }
+.profile-identity-panel > p:not(.profile-eyebrow) { margin:5px 0; color:#eee; font-size:11px; }
+.profile-id-age { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.profile-id-age span { padding:6px 9px; background:#171717; color:#ddd; font-size:10px; }
+.profile-id-age strong { margin-left:4px; color:#ffb34d; }
+.profile-details .profile-facts { margin:0; }
+.profile-details .profile-facts > div { display:grid; grid-template-columns:minmax(80px,.8fr) minmax(0,1.2fr); gap:8px; padding:6px 4px; border-bottom:1px solid #ddd; }
+.profile-details .profile-facts > div:last-child { border-bottom:0; }
+.profile-details .profile-facts dt { color:#666; font-size:11px; }
+.profile-details .profile-facts dd { margin:0; font-size:11px; font-weight:bold; text-align:right; overflow-wrap:anywhere; }
+.profile-details .profile-skills-table { width:100%; margin:0 !important; }
+.profile-details .profile-bottom-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.profile-details .profile-stat-highlight { padding:9px; background:#222; text-align:center; }
+.profile-details .profile-stat-highlight span { display:block; color:#ccc; font-size:9px; }
+.profile-details .profile-stat-highlight strong { display:block; margin-top:4px; color:#fff; font-size:17px; }
+.profile-details .profile-bonus-line { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:7px 0 0; padding:7px; background:#e7e7e7; font-size:10px; }
+.profile-details .profile-bonus-line strong { color:#8b5200; white-space:nowrap; }
+.profile-details .profile-panel-note { margin:7px 0 0; color:#666; font-size:10px; line-height:1.4; }
+@media (max-width:760px) {
+  .profile-skier-layout { grid-template-columns:minmax(145px, 200px) minmax(0,1fr); gap:8px; }
+  .skier-figure { height:260px; }
+  .profile-details .profile-bottom-grid { grid-template-columns:1fr; }
+}
+@media (max-width:540px) {
+  .profile-skier-layout { grid-template-columns:1fr; }
+  .skier-figure-panel { max-width:260px; width:100%; margin:0 auto; }
+  .skier-figure { height:285px; }
+  .profile-details .profile-bottom-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
