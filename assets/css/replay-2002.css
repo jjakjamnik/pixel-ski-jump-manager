@@ -78,18 +78,23 @@ body.replay-page{margin:0;padding:22px 12px 34px;background:linear-gradient(180d
 .results-titlebar{margin-bottom:0}
 .results-intro{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:linear-gradient(#edf2f5,#cbd6de);border-bottom:1px solid #a1b0ba;color:#1b3b55;font-size:9px;font-weight:900;letter-spacing:.8px}
 .results-intro span{color:#a35f0c}
-.replay-table-wrap{width:100%;overflow:auto;background:#fff}
-.replay-results-table{width:100%;min-width:970px;border-collapse:collapse;border-spacing:0;color:#162d40;font-size:10px;font-variant-numeric:tabular-nums}
-.replay-results-table thead th{position:sticky;top:0;padding:9px 6px;background:linear-gradient(#1c527b,#0a2b49);border-right:1px solid #496a83;border-bottom:2px solid var(--yellow);color:#fff;font-size:9px;font-weight:900;letter-spacing:.3px;text-align:center;white-space:nowrap}
-.replay-results-table thead th:nth-child(3){text-align:left}
-.replay-results-table tbody td{padding:8px 6px;border-right:1px solid #d5dde2;border-bottom:1px solid #c7d1d8;background:#f7f9fa;text-align:center;white-space:nowrap}
-.replay-results-table tbody tr:nth-child(even) td{background:#e8eef2}
-.replay-results-table tbody td:nth-child(3){min-width:155px;text-align:left;font-weight:700}
-.replay-results-table tbody td:nth-child(1){font-weight:900;color:#173c5b}
-.replay-results-table tbody td:nth-child(11){font-weight:900;color:#0b2e4c}
+.replay-table-wrap{width:100%;overflow-x:auto;background:#11165f;padding:1px}
+.replay-results-table{width:100%;min-width:560px;border-collapse:separate;border-spacing:0 2px;color:#fff;font-size:clamp(12px,1.35vw,17px);font-variant-numeric:tabular-nums;background:#10145e}
+.replay-results-table thead th{padding:9px 10px;background:linear-gradient(180deg,#245b9b 0%,#153c82 100%);border-right:1px solid #536eae;border-bottom:2px solid #7d91c4;color:#fff;font-size:clamp(11px,1.15vw,15px);font-weight:700;text-align:center;white-space:nowrap;text-shadow:0 1px 2px #07143c}
+.replay-results-table thead th:nth-child(2){text-align:left}
+.replay-results-table thead th.rank-col{width:7%;min-width:48px}
+.replay-results-table thead th:nth-child(2){width:59%}
+.replay-results-table thead th:nth-child(3),.replay-results-table thead th:nth-child(4){width:17%}
+.replay-results-table tbody td{padding:9px 10px;background:linear-gradient(180deg,#20257f 0%,#171b70 100%);border-right:1px solid #4d5ca0;border-top:1px solid #5365aa;border-bottom:1px solid #101452;text-align:center;white-space:nowrap;color:#f5f6ff}
+.replay-results-table tbody td:first-child{border-left:1px solid #4d5ca0}
+.replay-results-table tbody td.rank-cell{color:#ffd13d;font-size:1.12em;font-weight:900;text-align:center}
+.replay-results-table tbody td.athlete-cell{text-align:left;font-size:1.12em;font-weight:700;letter-spacing:.1px}
+.replay-results-table tbody td.meter-cell,.replay-results-table tbody td.points-cell{font-size:1.12em;font-weight:700}
+.replay-results-table tbody td.points-cell{background:linear-gradient(180deg,#171d70,#11165e)}
 .replay-results-table tbody tr.is-replay-current td,.replay-results-table tbody tr.is-replay-current:nth-child(even) td{background:#ffe17a!important;color:#172c3c;border-top:2px solid #c37b0d;border-bottom:2px solid #c37b0d;font-weight:900}
-.replay-results-table tbody tr.is-replay-current td:first-child{border-left:4px solid #bd7410}
-.replay-results-table tbody tr.is-replay-current td:last-child{border-right:3px solid #bd7410}
+.replay-results-table tbody tr.is-replay-current td.rank-cell{color:#9a6500}
+.replay-results-table tbody tr.is-current td{background:#ffe17a!important;color:#172c3c;border-top:2px solid #c37b0d;border-bottom:2px solid #c37b0d;font-weight:900}
+.replay-results-table tbody tr.is-current td.rank-cell{color:#9a6500}
 .table-footnote{padding:7px 9px;background:#d3dce2;color:#506476;font-size:8px;font-weight:900;letter-spacing:.8px}
 .backline{display:flex;justify-content:space-between;gap:12px;margin-top:15px;padding:9px 2px;border-top:1px solid #aab8c2;color:#536879;font-size:9px;font-weight:900;letter-spacing:.7px}
 .backline a{color:#123c5d;text-decoration:none}
