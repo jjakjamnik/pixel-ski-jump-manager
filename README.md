@@ -1,21 +1,33 @@
 # Pixel Ski Jump Manager
 
-Przeglądarkowy menedżer skoków narciarskich. Projekt jest przebudowywany etapami na bazie wcześniejszych makiet.
+Przeglądarkowy menedżer skoków narciarskich inspirowany klasycznymi managerami skoków.
 
-## Start
-Strona główna: `index.html`. Frontend HTML/CSS/JavaScript jest statyczny i może być publikowany przez GitHub Pages.
+## Uruchomienie
+
+Strona główna: [index.html](index.html)
+
+Projekt jest publikowany jako statyczna strona przez GitHub Pages. Część funkcji korzysta z Supabase (uwierzytelnianie, dane zawodnika, wyposażenie i obsługa zawodów), więc do ich działania wymagane jest połączenie z backendem.
 
 ## Struktura
+
 - `pages/` — podstrony gry.
-- `assets/css/` — wspólny arkusz stylów.
-- `assets/js/` — wspólne skrypty interfejsu.
-- `assets/images/` — gotowe grafiki.
-- `assets/source/` — materiały źródłowe i PSD.
-- `docs/INVENTORY.md` — inwentaryzacja i lista problemów.
-- `legacy/` — oryginalne pliki poprzedniej wersji.
+- `assets/css/` — style i układ interfejsu.
+- `assets/js/` — logika frontendu, sklepu, profilu, treningu, kalendarza i transmisji.
+- `assets/images/` — grafiki wykorzystywane przez stronę.
+- `assets/source/` — materiały źródłowe i grafiki wyposażenia.
+- `docs/` — dokumentacja, status mechanik i materiały techniczne.
+- `legacy/` — zachowane pliki wcześniejszej wersji.
 
-## Status
-Uporządkowano strukturę, wspólny szablon stron, style i skrypty interfejsu. Widoki zawierają zachowane dane z poprzedniej wersji. Logowanie, backend, zapis kariery i mechanika zawodów nie są jeszcze wdrożone.
+## Aktualny stan
 
-## Zasada pracy
-Zmiany wprowadzamy etapami. Oryginalne materiały pozostają w `legacy/`; danych i zasad gry nie korygujemy bez uzgodnienia.
+- Profil zawodnika, sklep z wyposażeniem, trening, kalendarz, Puchar Świata i widok transmisji mają przygotowane widoki oraz skrypty.
+- Integracja sklepu obsługuje pięć kategorii wyposażenia. W repozytorium znajdują się obecnie grafiki wariantów 00–08 dla każdej kategorii (45 plików); dalsze poziomy i brakujące warianty wymagają odzyskania materiałów źródłowych.
+- Sylwetka w profilu korzysta z osobnych warstw wyposażenia poziomu podstawowego.
+- Szczegółowy opis wdrożonych mechanik, ograniczeń i decyzji projektowych znajduje się w `docs/MECHANICS_IMPLEMENTATION_STATUS.md`.
+- Automatyczne kontrole GitHub Actions obejmują testy reguł mechanik oraz budowanie strony GitHub Pages.
+
+Dokumentacja opisuje stan kodu i nie zastępuje testów całej gry z poziomu przeglądarki ani weryfikacji operacji na koncie Supabase.
+
+## Zasady pracy
+
+Zmiany wprowadzamy etapami i wykonujemy kopię zapasową przed większymi porządkami. Nie usuwamy plików tylko dlatego, że wyglądają na nieużywane — najpierw sprawdzamy odwołania. Nie zmieniamy zasad gry, cen, bonusów ani danych backendu bez uzgodnienia.
